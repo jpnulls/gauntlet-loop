@@ -4,6 +4,8 @@
 
 **[Open the visual usage guide](https://jpnulls.github.io/gauntlet-loop/)** to install the skill, choose a run length, and copy a prompt for your project.
 
+[![Gauntlet Loop visual usage guide](docs/assets/guide-preview.jpg)](https://jpnulls.github.io/gauntlet-loop/)
+
 An agent skill that builds, reviews, and repairs a deliverable until four critics meet the agreed quality bar—or a real execution limit is reached.
 
 **Design · Content · Language · Visual QA**
@@ -111,13 +113,27 @@ No measured speedup is claimed. Elapsed time depends on the artifact, scope, hos
 
 The bundled adapters incorporate **Emil Design Engineering**, **Emil's Apple Design interpretation**, **Unslop**, **Humanizer**, and **Ponytail**. Cinematic quality means deliberate visual direction and pacing where appropriate. Frequent operational work should remain immediate.
 
-The package keeps one controller rather than nesting five separate skill workflows. External plugins and their global hooks are not required. [Sources and attribution](skills/gauntlet-loop/references/sources.md) identify authors, licenses, adaptations, and primary engineering references. No affiliation with upstream authors or Apple is implied.
+Version 1.1 adds selective capabilities without changing the four critics:
+
+| Capability | Its job in Gauntlet |
+| --- | --- |
+| **Agent-Reach** | Retrieve missing source material when native tools are insufficient. Content still checks the claims. |
+| **Hallmark** | Add relevant interface and visual-audit checks inside Design and Visual QA. |
+| **Hairline** | Add a restrained line illustration only when it provides useful meaning or character. |
+| **Anatomy** | Explain a necessary mechanism when a simpler explanation is insufficient and the work fits the budget. |
+| **Caveman compression** | Keep internal role packets concise while preserving exact constraints, uncertainty, and evidence. |
+
+The default compression adapter works during normal dispatch. The actual `caveman-compress` operation requires an installed capability, an explicitly scoped file, and a provider authorized to receive that content. The package distinguishes **adapted guidance** from **actual tool execution**. It does not claim that upstream tools ran merely because their principles were applied.
+
+The package keeps one controller. External plugins and their global hooks are not required. [Selective integrations](skills/gauntlet-loop/references/integrations.md) explain triggers and boundaries. [Sources and attribution](skills/gauntlet-loop/references/sources.md) identify authors, licenses, adaptations, and primary engineering references. No affiliation with upstream authors or Apple is implied.
 
 ## Verification and limits
 
 The Python helper verifies report structure, criterion arithmetic, round limits, evidence references, and content fingerprints. It rejects stale files, missing proof, invalid numbers, and partial/cached review as grounds for approval. It does not determine artistic truth, inspect pixels, authenticate reviewers, or prove dependency coverage. The coordinator and critics are responsible for those judgments.
 
 The initial release was checked with 39 deterministic tests and a one-round plain-text task using four separate critic contexts. That exercise also identified and corrected unnecessary evidence-record overhead for plain text. This is functional validation, not a cross-model design benchmark or a measured speed comparison.
+
+The [1.1.0 validation record](docs/validation.md) adds four independent reviews of the instruction package, ten adversarial workflow cases, and browser checks of the visual guide. The [guide case study](examples/visual-guide/README.md) preserves its original source and three concrete review findings.
 
 Run the included tests:
 
@@ -138,9 +154,17 @@ The final result reports **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT
 | [Rubric](skills/gauntlet-loop/references/rubric.md) | Twenty criteria and anchored scoring. |
 | [Craft lenses](skills/gauntlet-loop/references/craft.md) | Design, content, language, and visual checks. |
 | [Engineering](skills/gauntlet-loop/references/engineering.md) | Ponytail adapter and behavior gates. |
+| [Selective integrations](skills/gauntlet-loop/references/integrations.md) | Research, audits, useful visual explanations, and internal compression. |
+| [Public distribution](skills/gauntlet-loop/references/distribution.md) | Documentation and launch work when the user requests it. |
 | [Protocol](skills/gauntlet-loop/references/protocol.md) | Evidence records, commands, and recovery. |
 | [Contract template](skills/gauntlet-loop/assets/contract.example.json) | Machine-readable starting configuration. |
 | [Verifier](skills/gauntlet-loop/scripts/gate.py) | Deterministic acceptance checks. |
+
+## Share a useful example
+
+The [creator kit](docs/creator-kit.md) includes a demo outline, a copyable prompt, attribution, and claim boundaries. The [contribution guide](CONTRIBUTING.md) explains how to report a defect or share a reproducible run. [Release notes](CHANGELOG.md) record changes.
+
+If Gauntlet helps your workflow, star the repository and share a small example of what it improved. Credit **Gauntlet Loop by Jeferson Propheta** and link to this repository. Citation metadata is available in [CITATION.cff](CITATION.cff).
 
 ## License
 

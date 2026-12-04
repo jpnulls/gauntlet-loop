@@ -1,0 +1,52 @@
+name: Share a run or example
+description: Share a useful result, limitation, or comparison others can reproduce.
+title: "[Example] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Useful examples include budget-limited and blocked runs. Share only material you are allowed to publish, with credentials and sensitive production data removed. Label simulations and edited timing.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version or commit
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Agent, model, and available capabilities
+      description: Mention browser access and whether the critics used independent agents.
+    validations:
+      required: true
+  - type: textarea
+    id: brief
+    attributes:
+      label: Brief and starting point
+      description: Include the goal, audience, requirements, and a public starting artifact or reproduction instructions.
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: Chosen budget and actual elapsed time
+      description: Include round count, time or cost limit, and unavailable measurements.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result and evidence
+      description: Link the deliverable and sanitized evidence. Include the actual four scores, terminal status, completed checks, and remaining issues.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Comparison method, if applicable
+      description: For speed, quality, or token claims, describe the baseline, equivalent task and coverage, measurements, and sample size.
+  - type: textarea
+    id: lesson
+    attributes:
+      label: What should change or be documented?
+      description: Explain the useful finding without requiring a positive outcome.

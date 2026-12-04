@@ -18,6 +18,8 @@ Freeze the entire contract, including the human acceptance conditions, caveats, 
 
 Store a small `state.json` with the current round, phase, start/elapsed time, best evaluated candidate, current candidate, open findings, dependency changes, and next action. Do not put secrets in state or screenshots. Keep run evidence private by default. Include `.gauntlet/` in the project's ignore rules only when consistent with its existing policy; never change tracking policy without considering the project.
 
+Also record capability decisions: source/version when known, `adapted`, `executed`, `skipped`, or `unavailable`, the reason, elapsed cost, and an execution receipt when applicable. Keep the canonical brief separate from any compact role packet. These records describe actual work and do not add scoring roles or imply that an upstream tool ran.
+
 ## 2. Verifier commands
 
 Python **3.10+**, standard library only. Resolve `SKILL_DIR` to this skill's actual directory and `PROJECT_DIR` to the artifact/evidence root. Paths in a manifest are relative POSIX paths under `PROJECT_DIR`. Use your own actual filenames; the following are examples.

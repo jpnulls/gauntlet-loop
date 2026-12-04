@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical guide to Gauntlet Loop. Install the skill, choose a round limit, and build a prompt for four focused critics.">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>How to use Gauntlet Loop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23282827'/%3E%3Cpath d='M23 13a8 8 0 1 0 0 7M23 8v6h-6' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f7f4;
+      --ink: #252624;
+      --muted: #61655e;
+      --line: #dcdfd6;
+      --accent: #365b39;
+      --accent-soft: #e9eee4;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font: 100%/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-optical-sizing: auto;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:hover { color: var(--accent); }
+    button, input, select, textarea { font: inherit; }
+    button, summary, input[type="radio"] + span { cursor: pointer; }
+    button, a, input, textarea, summary { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    button:active, .button:active { transform: scale(.98); }
+    :focus-visible { outline: 3px solid #67874b; outline-offset: 4px; }
+    ::selection { background: #dce8d1; color: var(--ink); }
+    .wrap { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
+    .skip { position: absolute; top: -100px; left: 20px; padding: 12px 18px; background: white; z-index: 10; }
+    .skip:focus { top: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding-block: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; letter-spacing: -.035em; font-size: 20px; }
+    .brand svg { width: 26px; height: 26px; }
+    .nav { display: flex; align-items: center; gap: 28px; font-size: 14px; }
+    .nav a { text-decoration: none; }
+    .nav .current { color: var(--muted); }
+    .hero { display: grid; grid-template-columns: 1fr 240px; gap: 56px; align-items: center; padding-block: 65px 74px; }
+    .eyebrow { margin: 0 0 19px; font-size: 13px; font-weight: 600; color: var(--accent); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(48px, 6.1vw, 76px); line-height: 1.03; letter-spacing: -.065em; font-weight: 650; margin-bottom: 25px; }
+    .intro { max-width: 540px; color: var(--muted); font-size: 18px; line-height: 1.6; margin-bottom: 29px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; padding: 11px 19px; border: 1px solid transparent; border-radius: 8px; background: var(--ink); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; transition: background .15s, transform .1s; }
+    .button:hover { color: white; background: #41453e; }
+    .button svg, .copy svg { width: 16px; height: 16px; flex: none; }
+    .target { margin: 0; padding-left: 31px; border-left: 1px solid var(--line); }
+    .target-label { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .target-number { display: flex; align-items: baseline; gap: 6px; line-height: 1.1; margin-bottom: 10px; }
+    .target-number strong { font-size: 90px; letter-spacing: -.08em; font-weight: 500; }
+    .target-number span { color: var(--muted); font-size: 23px; letter-spacing: -.04em; }
+    .target figcaption { font-size: 14px; line-height: 1.6; max-width: 160px; }
+    .target-track { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 20px; max-width: 164px; }
+    .target-track i { height: 6px; background: var(--accent); border-radius: 2px; }
+    .target-track i:last-child { background: #d9ddd3; }
+    .section { padding-block: 44px 48px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 235px 1fr; gap: 52px; }
+    .section-heading { display: flex; align-items: flex-start; gap: 15px; }
+    .step { color: var(--muted); font: 12px/1.5 var(--mono); padding-top: 6px; }
+    h2 { font-size: 25px; line-height: 1.2; font-weight: 600; letter-spacing: -.045em; margin-bottom: 15px; }
+    h3 { font-size: 17px; line-height: 1.3; letter-spacing: -.025em; font-weight: 600; margin-bottom: 6px; }
+    .body-text { color: var(--muted); margin-bottom: 20px; }
+    .command { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px 17px 20px; background: #fff; }
+    .command code { font: 12.5px/1.8 var(--mono); overflow-wrap: anywhere; }
+    .copy { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #fff; transition: background .15s, transform .1s; }
+    .copy:hover { background: #edf0e9; }
+    .small { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .install-note { margin: 12px 0 0; }
+    .install-note code { font-family: var(--mono); font-size: 12px; }
+    fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .segments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 5px; background: #eaece5; border: 1px solid #e2e5dc; border-radius: 10px; }
+    .segments label { position: relative; min-width: 0; }
+    .segments input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .segments span { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 45px; border-radius: 6px; font-size: 14px; font-weight: 550; transition: background .15s, box-shadow .15s; }
+    .segments input:checked + span { background: #fff; color: var(--ink); box-shadow: 0 1px 3px #25262414; }
+    .segments input:focus-visible + span { outline: 3px solid #67874b; outline-offset: 3px; }
+    .segments small { color: var(--muted); font-size: 10px; font-weight: 450; }
+    .mode-note { min-height: 74px; margin: 16px 0 22px; color: var(--muted); font-size: 14px; }
+    .budget-row { display: grid; grid-template-columns: 1fr 125px; gap: 24px; align-items: center; padding-block: 19px; border-block: 1px solid var(--line); }
+    .field-label { display: block; font-size: 14px; font-weight: 550; margin-bottom: 6px; }
+    .field-label .optional { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .budget-row .small { margin-bottom: 0; }
+    input[type="number"], input[type="text"], textarea { width: 100%; border: 1px solid #c6cbc0; border-radius: 7px; background: #fff; color: var(--ink); padding: 12px 13px; line-height: 1.5; }
+    input[type="number"] { font-size: 14px; }
+    input::placeholder, textarea::placeholder { color: #73796e; opacity: 1; }
+    textarea { resize: vertical; min-height: 98px; font-size: 15px; }
+    .budget-help { margin: 10px 0 0; }
+    .brief { margin-top: 30px; }
+    .brief > .small { margin-bottom: 10px; }
+    details { margin-top: 15px; }
+    summary { font-size: 13px; min-height: 36px; padding-block: 6px; color: var(--muted); width: fit-content; }
+    .extra { display: grid; gap: 17px; padding-block: 16px 8px; }
+    .extra input { font-size: 14px; }
+    .defaults { display: flex; flex-wrap: wrap; gap: 7px 18px; font-size: 12px; color: var(--accent); margin-block: 19px 22px; }
+    .defaults span { display: flex; gap: 6px; align-items: center; }
+    .defaults svg { width: 13px; height: 13px; }
+    .prompt-shell { background: #eef0e9; border: 1px solid #dce1d4; border-radius: 12px; padding: 22px; }
+    .prompt-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 17px; }
+    .prompt-header h3 { font-size: 13px; font-weight: 500; color: #4e5a46; margin: 0; letter-spacing: 0; }
+    .prompt-shell pre { margin: 0; font: 13px/1.8 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .prompt-shell .copy { border-color: #c6cfbd; background: #f9fbf6; }
+    .prompt-shell .copy:hover { background: #fff; }
+    .prompt-help { margin: 11px 0 0; }
+    .error { color: #a03228; font-size: 13px; margin: 8px 0 0; }
+    .error:empty { display: none; }
+    .critic-list { margin: 0; }
+    .critic { display: grid; grid-template-columns: 130px 1fr; gap: 28px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+    .critic:first-child { padding-top: 0; }
+    .critic dt { font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
+    .critic dd { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .approval { margin-top: 21px; display: flex; align-items: flex-start; gap: 11px; font-size: 14px; }
+    .approval svg { width: 18px; height: 18px; flex: none; color: var(--accent); margin-top: 2px; }
+    .approval p { margin: 0; }
+    .outcome { background: #ecefe6; padding: 28px 30px; border-radius: 12px; }
+    .outcome p { color: #555e4c; font-size: 14px; margin-bottom: 13px; }
+    .outcome p:last-child { margin-bottom: 0; }
+    .outcome strong { color: var(--ink); font-weight: 600; }
+    .status { display: inline-block; font: 11px/1.5 var(--mono); padding: 3px 6px; background: #fff; border-radius: 4px; color: var(--accent); margin-right: 4px; }
+    .footer { padding-block: 25px 34px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+    .footer p { margin: 0; }
+    .footer nav { display: flex; gap: 22px; }
+    .footer a { text-decoration: none; }
+    .notice { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 11px 18px; border-radius: 8px; background: var(--ink); color: white; font-size: 13px; box-shadow: 0 5px 20px #0002; max-width: calc(100% - 32px); z-index: 20; }
+    .notice:empty { display: none; }
+    noscript p { padding: 16px 20px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 900px) {
+      .wrap { width: calc(100% - 64px); }
+      .section { grid-template-columns: 180px 1fr; gap: 28px; }
+      .hero { grid-template-columns: 1fr 185px; gap: 35px; }
+      .target { padding-left: 24px; }
+      .target-number strong { font-size: 76px; }
+      .command { flex-wrap: wrap; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 40px); }
+      .topbar { padding-block: 22px; }
+      .brand { font-size: 18px; }
+      .nav { gap: 16px; font-size: 13px; }
+      .nav .current { display: none; }
+      .hero { grid-template-columns: 1fr; padding-block: 39px 38px; gap: 32px; }
+      h1 { font-size: clamp(43px, 10vw, 62px); letter-spacing: -.06em; }
+      .intro { font-size: 16px; margin-bottom: 25px; }
+      .target { display: grid; grid-template-columns: auto 1fr; gap: 0 17px; padding: 17px 0 0; border-left: 0; border-top: 1px solid var(--line); align-items: center; }
+      .target-label { grid-column: 2; margin: 0; align-self: end; font-size: 12px; }
+      .target-number { grid-row: 1 / 3; margin: 0; gap: 3px; }
+      .target-number strong { font-size: 57px; }
+      .target-number span { font-size: 17px; }
+      .target figcaption { grid-column: 2; max-width: none; font-size: 13px; align-self: start; }
+      .target-track { display: none; }
+      .section { grid-template-columns: 1fr; gap: 17px; padding-block: 32px 35px; }
+      .section-heading { gap: 12px; }
+      h2 { font-size: 25px; margin-bottom: 0; }
+      h2 br { display: none; }
+      .body-text { font-size: 15px; }
+      .command { padding: 15px; gap: 10px; }
+      .command code { font-size: 12px; }
+      .segments span { font-size: 13px; min-height: 45px; flex-direction: column; gap: 0; line-height: 1.4; }
+      .segments small { font-size: 9px; }
+      .mode-note { min-height: 94px; margin-bottom: 18px; }
+      .budget-row { grid-template-columns: 1fr 103px; gap: 15px; }
+      .field-label { font-size: 13px; }
+      .field-label .optional { display: block; }
+      .budget-row .small { font-size: 12px; }
+      input[type="number"], input[type="text"], textarea { font-size: 16px; }
+      .prompt-shell { padding: 17px; }
+      .prompt-shell pre { font-size: 12px; line-height: 1.85; }
+      .critic { grid-template-columns: 96px 1fr; gap: 16px; }
+      .critic dt, .critic dd { font-size: 13px; }
+      .outcome { padding: 23px; }
+      .footer { font-size: 11px; }
+      .footer nav { gap: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+      button:active, .button:active { transform: none; }
+    }
+    @media (prefers-contrast: more) {
+      :root { --muted: #383c34; --line: #8c9680; }
+      .segments { border-color: #8c9680; }
+    }
+    @media print {
+      .wrap { width: 100%; }
+      .topbar, .hero .button, .copy, .notice, .prompt-help, .footer nav { display: none; }
+      .hero { padding-top: 0; }
+      .section { break-inside: avoid; }
+      .prompt-shell, .outcome { background: #f2f3ef; }
+      body { font-size: 11pt; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="topbar wrap">
+    <a class="brand" href="https://github.com/jpnulls/gauntlet-loop" aria-label="Gauntlet Loop on GitHub">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M20 11.5a6.7 6.7 0 1 0 0 6M20 7v5h-5" stroke="#f7f7f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Gauntlet Loop
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <span class="current" aria-current="page">Usage guide</span>
+      <a href="https://github.com/jpnulls/gauntlet-loop">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">A practical guide</p>
+        <h1 id="title">How to use<br>Gauntlet Loop.</h1>
+        <p class="intro">Give your agent a goal and a limit. Four critics review the work and guide the next correction.</p>
+        <a class="button" href="#start">Build your prompt <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <figure class="target" aria-label="Default quality target: at least 9 out of 10 from every critic">
+        <p class="target-label">The default quality bar</p>
+        <div class="target-number" aria-hidden="true"><strong>9</strong><span>/ 10</span></div>
+        <figcaption>At least nine.<br>From every critic.</figcaption>
+        <div class="target-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </figure>
+    </section>
+
+    <section id="start" class="section" aria-labelledby="install-title">
+      <div class="section-heading"><span class="step" aria-hidden="true">01</span><h2 id="install-title">Install<br>the skill.</h2></div>
+      <div>
+        <p class="body-text">Run this command in your project folder, then choose your agent.</p>
+        <div class="command">
+          <code id="install-command">npx skills add jpnulls/gauntlet-loop --skill gauntlet-loop</code>
+          <button class="copy" type="button" id="copy-install" aria-label="Copy install command" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M12 4V3H3v9h1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Copy</button>
+        </div>
+        <p class="small install-note">Already installed? Ask your agent to use <code>$gauntlet-loop</code>.<br>Your client may use <code>/gauntlet-loop</code> or the name in plain text. <a href="https://github.com/jpnulls/gauntlet-loop#install">Installation details</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="run-title">
+      <div class="section-heading"><span class="step" aria-hidden="true">02</span><h2 id="run-title">Set the pace.<br>Bring a goal.</h2></div>
+      <div>
+        <p class="body-text">One round means one reviewed version. For a shorter run, choose one or two rounds and add a time limit.</p>
+        <form id="builder">
+          <fieldset aria-describedby="mode-note">
+            <legend class="visually-hidden">Round limit</legend>
+            <div class="segments">
+              <label><input type="radio" name="mode" value="until_pass" checked><span>Until pass <small>Default</small></span></label>
+              <label><input type="radio" name="mode" value="one"><span>1 round</span></label>
+              <label><input type="radio" name="mode" value="two"><span>2 rounds</span></label>
+            </div>
+          </fieldset>
+          <p id="mode-note" class="mode-note" aria-live="polite">Continue improving while useful progress is possible. Finish when every critic reaches the quality bar and the required checks pass.</p>
+          <div class="budget-row">
+            <div>
+              <label class="field-label" for="minutes">Time limit in minutes <span class="optional">(optional)</span></label>
+              <p class="small" id="time-help">Includes preparation, building, and review.</p>
+            </div>
+            <input id="minutes" type="number" min="1" step="1" inputmode="numeric" placeholder="No limit" aria-describedby="time-help time-error">
+          </div>
+          <p id="time-error" class="error" aria-live="polite"></p>
+          <p class="small budget-help">You can also ask for any number of rounds in your prompt.</p>
+
+          <div class="brief">
+            <label class="field-label" for="goal">What should this accomplish?</label>
+            <p class="small" id="goal-help">Replace the example with your own task.</p>
+            <textarea id="goal" rows="3" required aria-describedby="goal-help goal-error">Improve this product page so visitors understand the offer and start a trial.</textarea>
+            <p id="goal-error" class="error" aria-live="polite"></p>
+            <details>
+              <summary>Add an audience or requirements</summary>
+              <div class="extra">
+                <div><label class="field-label" for="audience">Who is it for?</label><input id="audience" type="text" placeholder="For example, small business owners"></div>
+                <div><label class="field-label" for="requirements">What must stay, be included, or be avoided?</label><textarea id="requirements" rows="2" placeholder="For example, preserve pricing, features, and brand colors."></textarea></div>
+              </div>
+            </details>
+          </div>
+          <div class="defaults" aria-label="Default settings">
+            <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>AAA craft</span>
+            <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>English throughout</span>
+            <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Every critic ≥ 9/10</span>
+          </div>
+        </form>
+
+        <div class="prompt-shell">
+          <div class="prompt-header"><h3>Copy this prompt into your agent</h3><button class="copy" type="button" id="copy-prompt" hidden>Copy prompt</button></div>
+          <pre id="prompt" tabindex="0" aria-label="Generated prompt">Use $gauntlet-loop.
+
+Goal: Improve this product page so visitors understand the offer and start a trial.
+Design: AAA craft, with a distinctive direction and purposeful motion.
+Budget: Continue until all four critics pass.
+Quality bar: At least 9/10 from every critic, with all required checks passed.
+
+Use English throughout. Ask only for missing essentials.</pre>
+        </div>
+        <p class="small prompt-help">Attach your project, content, or references in the same conversation. Your agent asks for anything essential that is missing.</p>
+        <noscript><p>The example prompt works without JavaScript. To customize it, copy the text and edit the goal, budget, and requirements in your agent.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="critics-title">
+      <div class="section-heading"><span class="step" aria-hidden="true">03</span><h2 id="critics-title">Know what<br>gets reviewed.</h2></div>
+      <div>
+        <dl class="critic-list">
+          <div class="critic"><dt>Design</dt><dd>Does the work look considered, distinctive, and consistent?</dd></div>
+          <div class="critic"><dt>Content</dt><dd>Does it give the audience accurate, complete, useful information?</dd></div>
+          <div class="critic"><dt>Language</dt><dd>Does the English sound clear, natural, and right for the reader?</dd></div>
+          <div class="critic"><dt>Visual QA</dt><dd>Does the result display correctly and remain usable in the required conditions?</dd></div>
+        </dl>
+        <div class="approval">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.4"/><path d="m6 10 3 3 5-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>Each critic scores from 0 to 10. Every score must reach the target. Required checks must pass, and serious issues must be resolved.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="result-title">
+      <div class="section-heading"><span class="step" aria-hidden="true">04</span><h2 id="result-title">Read<br>the result.</h2></div>
+      <div class="outcome">
+        <h3>The work, the scores, and what remains.</h3>
+        <p><span class="status">PASS</span> Every critic reached the target, required checks passed, and no serious issue remains.</p>
+        <p>If time or rounds run out, you receive the <strong>best reviewed version</strong> and its remaining issues. The agent also reports if progress stalls or a required capability is unavailable.</p>
+        <p><a href="https://github.com/jpnulls/gauntlet-loop#how-the-loop-works">Read the full workflow</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>Gauntlet Loop by <a href="https://github.com/jpnulls">Jeferson Propheta</a></p>
+    <nav aria-label="Further reading">
+      <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/gauntlet-loop/SKILL.md">Skill instructions</a>
+      <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/gauntlet-loop/references/sources.md">Sources &amp; credits</a>
+    </nav>
+  </footer>
+  <div id="notice" class="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      const form = document.getElementById('builder');
+      const goal = document.getElementById('goal');
+      const minutes = document.getElementById('minutes');
+      const audience = document.getElementById('audience');
+      const requirements = document.getElementById('requirements');
+      const prompt = document.getElementById('prompt');
+      const notice = document.getElementById('notice');
+      const notes = {
+        until_pass: 'Continue improving while useful progress is possible. Finish when every critic reaches the quality bar and the required checks pass.',
+        one: 'Create or refine one version, then review it. You receive that version and its actual scores. A repair after this review would need another round.',
+        two: 'Review the first version, repair it once if needed, then review again. If the first version passes, the agent stops there.'
+      };
+      const budgets = {
+        until_pass: 'Continue until all four critics pass',
+        one: 'At most 1 round',
+        two: 'At most 2 rounds'
+      };
+      let noticeTimer;
+      function showNotice(message) {
+        clearTimeout(noticeTimer);
+        notice.textContent = message;
+        noticeTimer = setTimeout(() => { notice.textContent = ''; }, 4200);
+      }
+      function update() {
+        const mode = form.elements.mode.value;
+        const validTime = minutes.validity.valid;
+        const validGoal = Boolean(goal.value.trim());
+        document.getElementById('mode-note').textContent = notes[mode];
+        document.getElementById('time-error').textContent = validTime ? '' : 'Enter a whole number of minutes greater than zero.';
+        document.getElementById('goal-error').textContent = validGoal ? '' : 'Add a goal before copying your prompt.';
+        minutes.setAttribute('aria-invalid', String(!validTime));
+        goal.setAttribute('aria-invalid', String(!validGoal));
+        const lines = ['Use $gauntlet-loop.', '', `Goal: ${goal.value.trim() || '[Add your goal]'}`];
+        if (audience.value.trim()) lines.push(`Audience: ${audience.value.trim()}`);
+        lines.push('Design: AAA craft, with a distinctive direction and purposeful motion.');
+        let budget = budgets[mode];
+        if (minutes.value && validTime) budget += `; at most ${Number(minutes.value)} minutes for the entire run`;
+        lines.push(`Budget: ${budget}.`);
+        lines.push('Quality bar: At least 9/10 from every critic, with all required checks passed.');
+        if (requirements.value.trim()) lines.push(`Requirements: ${requirements.value.trim()}`);
+        lines.push('', 'Use English throughout. Ask only for missing essentials.');
+        prompt.textContent = lines.join('\n');
+        return validTime && validGoal;
+      }
+      async function copyText(text, source, message) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showNotice(message);
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          source.focus();
+          showNotice('Text selected. Use your device’s Copy command.');
+        }
+      }
+      form.addEventListener('input', update);
+      form.addEventListener('change', update);
+      form.addEventListener('submit', event => event.preventDefault());
+      document.getElementById('copy-install').addEventListener('click', () => {
+        const source = document.getElementById('install-command');
+        copyText(source.textContent, source, 'Install command copied.');
+      });
+      document.getElementById('copy-prompt').addEventListener('click', () => {
+        if (!update()) {
+          (!goal.value.trim() ? goal : minutes).focus();
+          showNotice('Check your goal and time limit before copying.');
+          return;
+        }
+        copyText(prompt.textContent, prompt, 'Prompt copied.');
+      });
+      document.getElementById('copy-install').hidden = false;
+      document.getElementById('copy-prompt').hidden = false;
+      update();
+    })();
+  </script>
+</body>
+</html>

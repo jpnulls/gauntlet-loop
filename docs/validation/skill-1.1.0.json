@@ -1,0 +1,28 @@
+{
+  "candidate": "skill-1.1.0",
+  "sha256": "afab3e64493dc307988f74217bd67331048a5a4c55a219244de46a37f1ed8ae2",
+  "files": {
+    "LICENSE": "affaf45c8628ac41b7e31ebb1ba0ad8705f383dff908b7f3fb195e0592a1bba3",
+    "SKILL.md": "c9bc1f00008371f03ea79e44aac5be0bc6d3d7a70fb416568ee75bc642561b33",
+    "agents/openai.yaml": "384b02ad622c2c78ddeca56d69252ab00b385f0004d7ab5581a06357baa02842",
+    "assets/contract.example.json": "ec09a7247a73d3ebaac7729a072bb1b5de8ed0f8a04b744e3e028378cc7fd751",
+    "references/craft.md": "72dd46f50f03bc5e5c21cfddb5b8e04c202f464ffdde3ea5d33c379918b840e2",
+    "references/distribution.md": "513ceb6b1168e34854796af2a3546d1b04e7f099034f553230cde47fdb8197bc",
+    "references/engineering.md": "ac51ec5f1b8ce9bd6040a0733f38be4107954b98d43abeebf8d2c5a26cce7b3d",
+    "references/intake.md": "49f8a4aa74cdc39910c2f8966afbf627a6116b5e593370f71bae8e698dce4268",
+    "references/integrations.md": "82c9b38804c7156e6bb8b22834cad0e7a0e7e768b9544550ba176ba5f568a1ae",
+    "references/protocol.md": "4e1c501b2610e82204b529ea63e1f445a4708d3893a36b103776d40f378f2511",
+    "references/rubric.md": "8e55d81d53ee8493a2b0772a43d05abaf235abd33df74de264ca79773217de99",
+    "references/sources.md": "1027aebd92c3cbe088475da8ef137de892c250f2255c528e79c32d425dfdd33c",
+    "scripts/gate.py": "78f569c79067ad73fcb5b10795327409850f24c24d18ed7f604b86db767e9e2a",
+    "scripts/test_gate.py": "c5b80aef892e95321eb84c74bc87e5ffd6bfada1a9714d58a2fe9b16c9a97cea"
+  },
+  "scope": "Instruction package source review; not a gate.py snapshot",
+  "date": "2026-12-04",
+  "scores": {
+    "design": 10,
+    "content": 9.5,
+    "language": 9.5,
+    "visual_qa": 10
+  }
+}

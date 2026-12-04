@@ -1,0 +1,56 @@
+name: Report a reproducible problem
+description: Report a workflow, verification, installation, or guide failure.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share the smallest useful reproduction. Remove credentials, private customer material, and sensitive production data from text, files, and screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version or commit
+      placeholder: "For example, 1.1.0 or the full commit hash"
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Agent and model
+      description: Include the client version when known.
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Available tools
+      description: Note editing, terminal, browser, screenshots, independent agents, and any selected optional capability.
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: Run budget
+      placeholder: "For example, 2 rounds and 15 minutes; or until pass"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Provide a sanitized brief, starting revision or example, and the steps that expose the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and evidence
+      description: Include the reported status, relevant scores, and a minimal sanitized log or screenshot. Say if evidence was unavailable.
+    validations:
+      required: true

@@ -1,0 +1,43 @@
+# Validation record
+
+Reviewed on **December 4, 2026**. This record separates instruction review, executable checks, and browser observations. It does not establish a universal quality score or a measured speedup.
+
+## Skill 1.1.0
+
+Four separate critics reviewed the same 14-file instruction package in fresh contexts. They had the artifact and rubric, and did not receive one another's conclusions. Since the artifact was a text package, Design and Visual QA used the rubric's explicit nonvisual interpretation.
+
+| Role | Five criterion points, in rubric order | Total | Material findings |
+| --- | --- | ---: | --- |
+| Design | 2, 2, 2, 2, 2 | 10/10 | None observed. |
+| Content | 2, 1.5, 2, 2, 2 | 9.5/10 | None observed. |
+| Language | 1.5, 2, 2, 2, 2 | 9.5/10 | None observed. |
+| Visual QA / integrity | 2, 2, 2, 2, 2 | 10/10 | None observed. |
+
+The remaining minor suggestions were to clarify unmetered hard cost caps, separate duration from cost in one phrase, expose the text-evidence exception earlier, and pin more upstream revisions. They did not prevent the reviewed package from meeting its default threshold. Scores assess these instructions and the observed evidence; they do not certify future generated artifacts.
+
+The review-scope fingerprint is `afab3e64493dc307988f74217bd67331048a5a4c55a219244de46a37f1ed8ae2`. Its [file manifest](validation/skill-1.1.0.json) specifies the exact source. This identifier hashes a path-to-file-SHA map using Python's default JSON separators and sorted keys; it is deliberately labeled separately from a `gate.py` snapshot ID.
+
+## Executable checks
+
+The integrity reviewer ran these commands against the reviewed package using Python 3.12.16:
+
+```text
+python3 -B scripts/test_gate.py
+39 tests passed; exit 0.
+
+python3 -B scripts/gate.py contract-hash assets/contract.example.json
+b8d8552342b2435c7b7f20dd6a0b16becca176fb35c5ba2a400b577377c05811
+Exit 0.
+```
+
+All 12 local Markdown-link occurrences, covering 10 unique destinations, resolved. The installed candidate passed the skill format validator. The verifier checks declared records and file bytes; it does not inspect pixels or authenticate a reviewer's judgment.
+
+A separate source-based adversarial review checked ten cases: failing one-round output, a failed second candidate, stagnation, missing evidence at the round cap, missing mandatory or optional capabilities, partial Agent-Reach retrieval, conflicting Hallmark style advice, unnecessary Hairline decoration, Anatomy under a short budget, and compression of exact constraints and unknown facts. No material contradiction was found. That review did not execute the upstream integrations.
+
+## Visual guide
+
+The guide received an independent source review followed by actual desktop and 390 px browser checks. Copy controls, combined round/time budgets, invalid-minute handling, layout, and console errors were checked. The [case record](../examples/visual-guide/README.md) preserves the original source, concrete findings, and corrections.
+
+## Boundaries
+
+This release has no cross-model design benchmark, measured token-saving percentage, or comparison proving a speed improvement. Optional upstream capabilities are described accurately as adaptations or actual executions. The Lemo-Opuscar film is a labeled workflow walkthrough; it is not a recording of an autonomous agent run.
