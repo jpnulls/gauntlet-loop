@@ -4,6 +4,12 @@ Gauntlet Loop by **Jeferson Propheta** gives an agent four focused critics and a
 
 [Try the visual guide](https://jpnulls.github.io/gauntlet-loop/) · [Repository](https://github.com/jpnulls/gauntlet-loop) · [Full instructions](../skills/gauntlet-loop/SKILL.md)
 
+## Ready-to-share walkthrough
+
+[Watch the 40-second film](https://jpnulls.github.io/gauntlet-loop/#demo) or [download the MP4](assets/gauntlet-loop-demo.mp4). The [cover](assets/demo-cover.png), [English captions](assets/demo-en.srt), [validation record](assets/demo-validation.json), and [rebuildable source](../demo/README.md) are included.
+
+The film follows Lemo-Opuscar's production workflow and uses original motion design and music. It explains the process; it is not a recording of an autonomous run. Keep that distinction when sharing clips. The original film and cover are available under CC BY 4.0 with credit to **Jeferson Propheta (@jpnulls)**. [Credits and dependency licenses](../demo/CREDITS.md) explain the separate terms for the production kit and font.
+
 ## Record a real run
 
 Use a disposable copy of this repository and its `docs/index.html` as the starting page. Record the commit, installed skill version, agent and model, available tools, and elapsed time. Keep the original page so viewers can compare it with the delivered version.

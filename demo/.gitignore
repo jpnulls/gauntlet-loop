@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+out/
+stills/
+*.wav
+*.mp4
+cover.png
+poster.jpg
+subtitles_en.*
+validation.json

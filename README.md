@@ -14,6 +14,14 @@ The package and its workflow are **100% English**: instructions, intake question
 
 The default is **at least 9/10 in every category**, with working behavior and current evidence. Pick one round for a fast assessed version, two rounds for one repair opportunity, or keep going until it passes.
 
+## Watch the workflow
+
+[![Gauntlet Loop — 40-second workflow walkthrough](docs/assets/demo-poster.jpg)](https://jpnulls.github.io/gauntlet-loop/#demo)
+
+**[Watch the 40-second demo](https://jpnulls.github.io/gauntlet-loop/#demo)** · [Download MP4](docs/assets/gauntlet-loop-demo.mp4) · [Source and credits](demo/README.md)
+
+Made with Lemo-Opuscar's production workflow, original motion design, and original music. English captions are included. This is a workflow explanation with an example budget and quality target; it does not present invented execution results.
+
 ## Install
 
 With the [Agent Skills CLI](https://github.com/vercel-labs/skills):
@@ -135,6 +143,8 @@ The initial release was checked with 39 deterministic tests and a one-round plai
 
 The [1.1.0 validation record](docs/validation.md) adds four independent reviews of the instruction package, ten adversarial workflow cases, and browser checks of the visual guide. The [guide case study](examples/visual-guide/README.md) preserves its original source and three concrete review findings.
 
+A [one-round pricing-card example](examples/pricing-card/README.md) includes source facts, the delivered copy, actual timing, and an explicit disclosure of the same-agent fallback used when worker slots were full.
+
 Run the included tests:
 
 ```bash
@@ -168,4 +178,4 @@ If Gauntlet helps your workflow, star the repository and share a small example o
 
 ## License
 
-Copyright © 2026 **Jeferson Propheta**. Documentation and skill instructions: **CC BY 4.0**. Original Python code, tests, and JSON templates: **MIT**. See [LICENSE](LICENSE) and the [source attribution](skills/gauntlet-loop/references/sources.md). Retain upstream credits when sharing adaptations.
+Copyright © 2026 **Jeferson Propheta**. Documentation and skill instructions: **CC BY 4.0**. Original code, tests, and JSON templates: **MIT**. The original demo film, cover, and captions are **CC BY 4.0**; its included font retains the [SIL Open Font License](demo/fonts/OFL.txt). See [LICENSE](LICENSE) and the [source attribution](skills/gauntlet-loop/references/sources.md). Retain upstream credits when sharing adaptations.

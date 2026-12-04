@@ -1,0 +1,25 @@
+{
+  "terminal_state": "PASS",
+  "rounds_evaluated": 1,
+  "elapsed_seconds": 107.765765,
+  "time_limit_seconds": 300,
+  "scores": {
+    "design": 9.5,
+    "content": 10,
+    "language": 9.5,
+    "visual_qa": 10
+  },
+  "limitations": [
+    "The same agent performed all four review passes because every host worker slot was occupied.",
+    "Visual QA is text-mode formatting and integrity review; no browser, live product, trial signup, or conversion testing.",
+    "No actual cost or token telemetry is available."
+  ],
+  "example_type": "Synthetic writing task for a fictional product",
+  "review_method": "Four separate same-agent passes; not independent-agent validation",
+  "word_count": 40,
+  "verifier_result": "PASS",
+  "verifier_exit_code": 0,
+  "artifact_sha256": "82a78379ea43b70ac8d0f154f612c74a93aceebc893fdfde56f856e17cf4c376",
+  "source_sha256": "114c41ee9e178b7fae1c9271525a10be9e99c77e817e2064cd0efeef9aa3e123",
+  "remaining_minor_issue": "One warm invitation is broadly reusable rather than distinctive."
+}

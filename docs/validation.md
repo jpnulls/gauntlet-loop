@@ -38,6 +38,10 @@ A separate source-based adversarial review checked ten cases: failing one-round 
 
 The guide received an independent source review followed by actual desktop and 390 px browser checks. Copy controls, combined round/time budgets, invalid-minute handling, layout, and console errors were checked. The [case record](../examples/visual-guide/README.md) preserves the original source, concrete findings, and corrections.
 
+## Forward writing exercise
+
+A fresh task used the revised skill to produce a [fictional product's pricing card](../examples/pricing-card/README.md), with one round and a five-minute cap. It completed in 107.77 seconds with a 40-word artifact and a passing verifier result. Because all worker slots were occupied, it explicitly used four passes by one agent. This exercise checked the documented fallback and selective omission of unnecessary capabilities; its scores are not independent-agent validation.
+
 ## Boundaries
 
 This release has no cross-model design benchmark, measured token-saving percentage, or comparison proving a speed improvement. Optional upstream capabilities are described accurately as adaptations or actual executions. The Lemo-Opuscar film is a labeled workflow walkthrough; it is not a recording of an autonomous agent run.

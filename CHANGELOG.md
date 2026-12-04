@@ -3,6 +3,7 @@
 ## 1.1.0 · 2026-12-04
 
 - Added a visual usage guide with a round selector, optional time limit, and copyable prompt.
+- Added a 40-second Lemo-Opuscar workflow demo with English captions, original music, production source, and measured delivery checks.
 - Added selective capability guidance for Agent-Reach retrieval and Hallmark interface checks.
 - Added Hairline for useful line illustrations and Anatomy for necessary mechanism explanations, within the existing run budget.
 - Added compact internal dispatch inspired by Caveman, with exact requirements and evidence preserved. Distinguished this adaptation from executing the upstream file compressor.
