@@ -1,0 +1,23 @@
+name: Validate Gauntlet Loop
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test evidence and acceptance rules
+        run: python3 skills/gauntlet-loop/scripts/test_gate.py
+      - name: Validate the example contract
+        run: python3 skills/gauntlet-loop/scripts/gate.py contract-hash skills/gauntlet-loop/assets/contract.example.json
