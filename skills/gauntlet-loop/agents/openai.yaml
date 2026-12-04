@@ -1,4 +1,4 @@
 interface:
   display_name: "Gauntlet Loop"
   short_description: "Four critics, fast repairs, evidence before approval"
-  default_prompt: "Use $gauntlet-loop to refine this project until every critic scores at least 9/10, within my round or time budget."
+  default_prompt: "Use $gauntlet-loop to refine this project in English until every critic scores at least 9/10, within my round or time budget."

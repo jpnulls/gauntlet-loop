@@ -2,15 +2,15 @@
 
 Use one short conversation, not a questionnaire presented over many turns. Read known answers first. If the user has already specified a goal and says to use defaults, proceed. If interactive input is unavailable, record reasonable assumptions and work; ask later only if a material ambiguity blocks a complete outcome.
 
-## User-facing example (Portuguese)
+## User-facing example
 
-> O que vamos criar ou melhorar, para quem e com qual resultado? Pode enviar o projeto, conteúdo ou referências que já possui.
+> What should we create or improve, who is it for, and what should it accomplish? Share any existing project, content, or references.
 >
-> Vou usar acabamento AAA, direção visual própria e texto natural. Prefere algum estilo, marca ou referência? O visual cinematográfico será usado onde ajudar a experiência.
+> I will use AAA craftsmanship, a distinctive visual direction, and natural English writing. Do you have a preferred style, brand, or reference? Cinematic treatment will be used where it improves the experience.
 >
-> Quer **até passar nos quatro críticos** (padrão), **1 rodada**, **2 rodadas** ou outro limite? Se tiver pressa, indique também quantos minutos. Há algo que preciso preservar, incluir ou evitar?
+> Should I continue **until all four critics pass** (the default), use **1 round**, **2 rounds**, or another limit? If time matters, also specify a limit in minutes. What must I preserve, include, or avoid?
 
-Ask about locale, deliverable format, target devices, or critical constraints only when not apparent from context. Translate this example to the user's language. Users may reply in one sentence.
+Ask about the English variant, deliverable format, target devices, or critical constraints only when not apparent from context. Keep all questions, explanations, and outputs in English. Users may reply in one sentence.
 
 ## Capture in the brief
 
@@ -21,7 +21,7 @@ Ask about locale, deliverable format, target devices, or critical constraints on
 | Scope | Explicit pages, flows, or sections and what completion means; preserve existing features. |
 | Design | AAA craft; distinctive composition; cinematic treatment where suitable; restrained frequent interactions. |
 | References | One useful comparison if available; never claim to have inspected an inaccessible reference. |
-| Voice and locale | Match the user and the intended audience; use their sample if provided. |
+| Voice and locale | Write in English; match the intended audience and any supplied English voice sample. Use the requested English variant when specified. |
 | Existing assets | Prefer authorized brand materials and real product content. Clearly identify examples and synthetic data. |
 | Threshold | Each critic at least 9/10; no average and no silent lowering. |
 | Rounds | Until pass; optional positive integer. One round = one assessed candidate. |

@@ -6,6 +6,8 @@ An agent skill that builds, reviews, and repairs a deliverable until four critic
 
 **Design · Content · Language · Visual QA**
 
+The package and its workflow are **100% English**: instructions, intake questions, examples, reviews, reports, code comments, and generated deliverable text.
+
 The default is **at least 9/10 in every category**, with working behavior and current evidence. Pick one round for a fast assessed version, two rounds for one repair opportunity, or keep going until it passes.
 
 ## Install
@@ -37,11 +39,11 @@ Use $gauntlet-loop. Improve this project until all four critics pass.
 Use the defaults and ask only what is missing.
 ```
 
-Em português:
+For a quick pass:
 
 ```text
-Use $gauntlet-loop neste projeto. Quero acabamento AAA e texto natural.
-Faça no máximo 2 rodadas. Preserve as funções e os preços atuais.
+Use $gauntlet-loop on this project. Aim for AAA craftsmanship and natural English.
+Use at most 2 rounds. Preserve the existing features and prices.
 ```
 
 The skill asks about the outcome, audience/context, design/voice, budget, and caveats in one short batch. It reuses information already supplied. A sufficiently clear request or an instruction to use defaults starts execution immediately.
@@ -130,7 +132,7 @@ The final result reports **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT
 | File | Purpose |
 | --- | --- |
 | [SKILL.md](skills/gauntlet-loop/SKILL.md) | The operating workflow. |
-| [Intake](skills/gauntlet-loop/references/intake.md) | Brief, defaults, and a Portuguese question example. |
+| [Intake](skills/gauntlet-loop/references/intake.md) | Brief, defaults, and English intake questions. |
 | [Rubric](skills/gauntlet-loop/references/rubric.md) | Twenty criteria and anchored scoring. |
 | [Craft lenses](skills/gauntlet-loop/references/craft.md) | Design, content, language, and visual checks. |
 | [Engineering](skills/gauntlet-loop/references/engineering.md) | Ponytail adapter and behavior gates. |

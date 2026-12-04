@@ -5,16 +5,18 @@ description: Create, review, and refine user-facing apps, websites, interfaces, 
 
 # Gauntlet Loop
 
-Author: **Jeferson Propheta** · Version: **1.0.0**
+Author: **Jeferson Propheta** · Version: **1.0.1**
+
+Use **English throughout**: intake questions, planning, critic instructions, reviews, reports, examples, code comments, and generated deliverable text. Keep the workflow in English regardless of the language used to submit the request.
 
 Run the work, inspect the result, repair concrete defects, and stop at an honest terminal state. Produce the deliverable, not merely a prompt for another session. Treat AAA as exceptional craft within the agreed scope; it is not a certification or a promise of perfection.
 
 ## 1. Establish the brief once
 
-Start elapsed-time tracking at the first operation, including intake and reading. Read the user's request, available project instructions, current artifact, and any existing Gauntlet checkpoint. Reuse supplied answers. Ask only unresolved questions in one compact batch, in the user's language:
+Start elapsed-time tracking at the first operation, including intake and reading. Read the user's request, available project instructions, current artifact, and any existing Gauntlet checkpoint. Reuse supplied answers. Ask only unresolved questions in one compact batch, in English:
 
 1. **Outcome and context:** What should be created or improved, who uses it, and what must they achieve? What project, materials, brand, and references already exist?
-2. **Design and voice:** Keep the default AAA craft with deliberate, cinematic art direction where appropriate, or follow another direction? Which references and language should guide it?
+2. **Design and voice:** Keep the default AAA craft with deliberate, cinematic art direction where appropriate, or follow another direction? Which references and English writing style should guide it?
 3. **Budget and caveats:** Continue until all four critics pass, or use a round/time limit? What must be preserved, included, avoided, or delivered in a particular format?
 
 Offer **until pass (default), 1 round, or 2 rounds**. Accept any positive round count and an optional elapsed-time or cost cap. Explain that two rounds mean an initial evaluation plus one evaluated repair. Do not confuse rounds with minutes. Use [intake.md](references/intake.md) for the fuller brief and defaults.
@@ -97,7 +99,7 @@ Use terminal states **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT**, *
 
 ## 7. Deliver and retain a small checkpoint
 
-Return the artifact or its accessible link, terminal state, actual rounds and elapsed time, four scores, checks performed, and any specific limitation. For a budget stop, distinguish the delivered candidate from a newer failed or unreviewed experiment. State what remains and the smallest next step. Keep the user's language and avoid exposing internal orchestration details unless useful.
+Return the artifact or its accessible link, terminal state, actual rounds and elapsed time, four scores, checks performed, and any specific limitation. For a budget stop, distinguish the delivered candidate from a newer failed or unreviewed experiment. State what remains and the smallest next step. Write the entire response in English and avoid exposing internal orchestration details unless useful.
 
 Maintain `.gauntlet/<run-id>/` with the brief/contract, immutable round reports and evidence references, best candidate identifier, current blocker, and next action. Exclude credentials and sensitive production data. Keep it out of public commits unless deliberately sanitized for sharing. Resume from this state; revalidate changed dependencies rather than repeating the entire intake.
 

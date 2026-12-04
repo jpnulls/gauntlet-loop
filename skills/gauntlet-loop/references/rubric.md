@@ -18,7 +18,7 @@ Freeze task-specific interpretations before building. Keep these five identifier
 | Language | voice | Voice fits the audience, author, and context; supplied samples guide choices. |
 | Language | specificity | Wording adds information instead of filler or formulaic emphasis. |
 | Language | fidelity | Editing preserves names, quantities, uncertainty, caveats, and claim strength. |
-| Language | locale | Grammar, terminology, punctuation, units, and locale are natural and consistent. |
+| Language | locale | All generated text is in English; grammar, terminology, punctuation, units, and the specified English variant are natural and consistent. |
 | Visual QA | layout | No relevant clipping, overlap, awkward wrapping, or unintended overflow. |
 | Visual QA | adaptation | Required viewports, pages, locales, and themes remain usable. |
 | Visual QA | legibility | Text, assets, contrast, and focus cues remain understandable. |

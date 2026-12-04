@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "example-run",
+  "working_language": "en",
   "threshold": 9,
   "max_rounds": null,
   "visual_mode": "rendered",
@@ -12,7 +13,7 @@
     "scope": [],
     "acceptance_conditions": [],
     "direction": "AAA craft with product-specific art direction; cinematic where useful.",
-    "locale": "Match the intended audience.",
+    "locale": "en",
     "caveats": [],
     "references": [],
     "assumptions": []
@@ -21,7 +22,7 @@
     "surfaces": [],
     "viewports": [],
     "states": [],
-    "locales": []
+    "locales": ["en"]
   },
   "required_checks": ["delivery_integrity", "primary_outcome", "render_coverage"],
   "criteria": {

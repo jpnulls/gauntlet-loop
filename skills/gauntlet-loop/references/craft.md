@@ -20,9 +20,9 @@ AAA is a demanding craft target, not a certification. Judge fitness for the inte
 
 ## Language
 
-- Match the reader, locale and supplied voice samples. Prefer specific verbs and useful detail. Remove formulaic openings, empty intensifiers, repetitive conclusions, forced contrasts and patterned paragraph rhythms when they obscure meaning. Preserve intentional personality. [Humanizer]
+- Write natural English for the intended reader, English variant, and supplied English voice samples. Prefer specific verbs and useful detail. Remove formulaic openings, empty intensifiers, repetitive conclusions, forced contrasts and patterned paragraph rhythms when they obscure meaning. Preserve intentional personality. [Humanizer]
 - After rewriting, compare names, quantities, dates, qualifications, quotations, citations and claim strength with the source. Do not manufacture memories, emotions, firsthand experience or authority to make prose feel human. Avoid promises about AI-detector results. [Humanizer]
-- Anchor findings to exact spans and propose a replacement. Do not penalize isolated vocabulary mechanically or turn every passage into the same restrained voice. Check locale-specific spelling, punctuation, units and terminology.
+- Anchor findings to exact spans and propose an English replacement. Do not penalize isolated vocabulary mechanically or turn every passage into the same restrained voice. Check spelling, punctuation, units, and terminology for the specified English variant.
 
 ## Visual QA
 
