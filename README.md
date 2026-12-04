@@ -2,6 +2,8 @@
 
 **By [Jeferson Propheta](https://github.com/jpnulls)**
 
+**[Open the visual usage guide](https://jpnulls.github.io/gauntlet-loop/)** to install the skill, choose a run length, and copy a prompt for your project.
+
 An agent skill that builds, reviews, and repairs a deliverable until four critics meet the agreed quality bar—or a real execution limit is reached.
 
 **Design · Content · Language · Visual QA**

@@ -9,7 +9,8 @@ Legal terms: https://creativecommons.org/licenses/by/4.0/legalcode
 Retain the author credit and the mapped upstream attribution in
 references/sources.md. Indicate modifications. No endorsement is implied.
 
-Original Python code, tests, and JSON templates are licensed under MIT:
+Original Python code, tests, JSON templates, and the guide's HTML, CSS, and
+JavaScript implementation are licensed under MIT. Guide prose remains CC BY 4.0.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
