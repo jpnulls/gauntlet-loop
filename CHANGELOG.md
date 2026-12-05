@@ -6,6 +6,7 @@
 - Preserved the published cinematic audio stream while rerendering the picture. The film remains an explicitly fictional workflow example.
 - Corrected obsolete skill links, the creator kit’s invocation, upstream naming, and the root attribution path. Existing repository and Pages addresses remain compatible. Historical evidence is preserved.
 - The installed skill remains version 2.0.1; this is a presentation and documentation update.
+- A final currency audit verified the deployed guide and media, aligned the roadmap with completed tests, updated the issue-form version example, and separated browser playback evidence from offline film validation.
 
 ## 2.0.1 · 2026-12-05
 

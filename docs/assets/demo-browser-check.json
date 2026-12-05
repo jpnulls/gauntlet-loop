@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-05",
+  "observed_commit": "036e4ac3bd78d6fdce16a65c2c11432c1149b3be",
+  "provenance": "Recorded from the browser tool observations during the preceding publication verification; this entry is not a new playback run.",
+  "page_url": "https://jpnulls.github.io/gauntlet-loop/",
+  "video_url": "https://jpnulls.github.io/gauntlet-loop/assets/jp-proofcraft-demo.mp4",
+  "video_sha256": "dbf5a93e338fcdf59aff101baebf19e6660c9726687337d074574901d66907a8",
+  "observed_times_seconds": [
+    2.948905,
+    20.756043,
+    34.286201,
+    40
+  ],
+  "final_player_state": {
+    "current_time_seconds": 40,
+    "duration_seconds": 40,
+    "ended": true,
+    "paused": true,
+    "ready_state": 4,
+    "media_error": null
+  },
+  "visual_observations": [
+    "Current JP Proofcraft opening and invocation",
+    "Verification critic label",
+    "Current closing install selector --skill jp-proofcraft"
+  ],
+  "limits": [
+    "Playback progression and selected rendered frames were observed, not every animation frame individually",
+    "No independent listening assessment",
+    "Captions were disabled in this player observation; caption files were checked separately"
+  ]
+}

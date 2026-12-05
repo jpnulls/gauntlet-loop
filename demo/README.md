@@ -111,11 +111,14 @@ complete view of each text object. Its threshold is 15 non-space English
 characters per second plus 1.5 seconds. This is a layout/timing heuristic,
 not a viewer-comprehension measurement.
 
-Style frames, a transition strip, and final encoded contact sheets were
+For the current branding revision, all six source frames, the encoded
+20-frame contact sheet, and the final encoded frame and derived cover were
 visually reviewed. Automated checks cover full decoding, frame count, black
-intervals, web faststart, loudness, true peak, and text holds. Continuous
-audiovisual playback was not independently observed in the production
-environment; the validation file records that limit.
+intervals, web faststart, loudness, true peak, and text holds. The separate
+[post-publication browser check](../docs/assets/demo-browser-check.json)
+recorded playback reaching the end of the 40-second film without a media error.
+No independent listening assessment was performed. The offline production
+validation retains its original inspection scope.
 
 The historical [soundtrack revision record](../docs/assets/demo-audio-revision.json)
 describes the earlier music update. The current [branding revision record](../docs/assets/demo-brand-revision.json)

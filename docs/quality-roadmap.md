@@ -2,7 +2,9 @@
 
 This is planned evaluation work. The [validation record](validation.md) describes what has actually been checked. Passing verifier tests and reviewing the instructions establish useful foundations; they do not establish superior results across projects, models, or hosts.
 
-Version 2 adds seven task profiles, typed per-deliverable coverage, and explicit visual direction. Small backend, data, research, communication, and negative-evidence trials are recorded. The next goal is paired outcome evaluation across these domains, with actual visual rendering and human taste review where relevant. Broader claims should grow with that evidence.
+Version 2 adds seven task profiles, typed per-deliverable coverage, and explicit visual direction. The [December 5 campaign](../examples/validation-2026-12-05/README.md) executed all eight catalog scenarios, passed 73 verifier tests, and included three blind comparisons in writing, backend repair, and research. All three comparisons tied; no speed advantage was demonstrated. Actual browser inspections also compared distinct visual directions.
+
+The next evidence milestones are repeated and harder tasks, additional models and hosts, and human assessment. Full vertical coverage at 320 pixels, 200% zoom, broader document/media checks, and independent listening remain outside the completed campaign. The interface pilot below is future work on different tasks. Broader claims should grow with new evidence.
 
 ## 1. Run a small paired pilot
 

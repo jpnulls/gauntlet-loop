@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-05",
+  "product": "JP Proofcraft",
+  "skill_version": "2.0.1",
+  "inspected_commit": "036e4ac3bd78d6fdce16a65c2c11432c1149b3be",
+  "addresses_unchanged": true,
+  "package_files_checked": 25,
+  "installed_comparison": {
+    "exact_matches": 23,
+    "interface": "Same display name, description, invocation and normalized icon paths; the installed YAML also contains host policy fields",
+    "icon": "The installed host supplies a different generic icon. Neither icon contains an obsolete product name.",
+    "runtime_instructions_and_verifier": "Match the published package"
+  },
+  "live_http_checks": {
+    "responses": 7,
+    "all_status_200": true,
+    "all_match_published_source": true,
+    "checked": [
+      "Guide HTML",
+      "Current MP4",
+      "Compatibility MP4 alias",
+      "Cover",
+      "Poster",
+      "WebVTT captions",
+      "SRT captions"
+    ]
+  },
+  "metadata": "Public repository homepage, author description and default branch verified; existing repository name retained by user instruction.",
+  "documentation_repairs": [
+    "Roadmap now acknowledges the executed campaign, three ties and remaining evidence gaps",
+    "Issue form version example now uses 2.0.1",
+    "Demo documentation distinguishes current frame checks from separately recorded browser playback"
+  ],
+  "historical_material": "Original names, fixture requirements, upstream attribution, and original test evidence remain unchanged.",
+  "skill_behavior_changed": false,
+  "unresolved_active_branding_or_instruction_defects": []
+}
