@@ -1,6 +1,6 @@
 # Contextual craft lenses
 
-Apply these lenses inside the active Gauntlet round. Reuse its brief, scope, evidence and repair queue. Do not start another intake, approval sequence or revision loop. Preserve the user's brand, factual constraints and explicit caveats.
+Apply these lenses inside the active Proofcraft round. Reuse its brief, scope, evidence and repair queue. Do not start another intake, approval sequence or revision loop. Preserve the user's brand, factual constraints and explicit caveats.
 
 AAA is a demanding craft target, not a certification. Judge fitness for the intended audience and task, not the amount of decoration. Select a profile from [task-profiles.md](task-profiles.md) first. These lenses support its outcome; they do not turn every task into visual design.
 
@@ -9,7 +9,7 @@ For code, Design concerns architecture and behavior; for research it concerns re
 ## Design
 
 - Establish a product-specific visual idea: deliberate composition, a coherent type hierarchy, spacing rhythm, useful density and imagery with a reason to exist. Identify a recognizable detail that belongs to this product. Generic gradients, identical card grids and decorative badges do not establish identity. Existing good design needs targeted refinement, not automatic replacement. [Unslop]
-- Make cinematic treatment conditional on the task. Framing, pacing, lighting and transitions can create character without mandatory video, 3D or a prolonged entrance. Frequent work should stay immediate. Effects must earn their rendering cost and preserve usability. This is Gauntlet's interpretation of the requested aesthetic.
+- Make cinematic treatment conditional on the task. Framing, pacing, lighting and transitions can create character without mandatory video, 3D or a prolonged entrance. Frequent work should stay immediate. Effects must earn their rendering cost and preserve usability. This is Proofcraft's interpretation of the requested aesthetic.
 - Give motion a purpose; reduce it for repeated actions. Check press feedback, anchored popovers, coherent easing and transitions that preserve context. Prefer explicit animated properties over indiscriminate transitions. [Emil]
 - Gesture-driven movement should track input, preserve momentum where appropriate and allow interruption or reversal. Avoid blocking input while an animation finishes. Offer a meaningful reduced-motion experience. [Apple design]
 
@@ -35,7 +35,7 @@ For code, Design concerns architecture and behavior; for research it concerns re
 ## Visual QA
 
 - Inspect the rendered artifact at the agreed viewport sizes. Associate evidence with the candidate revision, route or page, viewport and interaction state. Source inspection alone cannot establish visual correctness.
-- Check overflow, clipping, alignment, image crops, font loading, hierarchy and contrast. Test keyboard focus, navigation, touch targets and the primary interaction.
+- Check overflow, clipping, alignment, image crops, font loading and fallback, unsupported glyphs, hierarchy and contrast. For essential icons, use a self-contained vector or verified font asset instead of assuming Unicode coverage; recheck the delivered render. Test keyboard focus, navigation, touch targets and the primary interaction.
 - Inspect relevant loading, empty, error, success and disabled states; long labels, localized content and reduced motion. Include dark mode or right-to-left layouts when required by the brief.
 - Name the exact element and observable failure. Recheck repaired states and affected neighbors. Missing runtime access or screenshots are evidence gaps, never an automatic pass.
 
@@ -47,7 +47,7 @@ Inspect actual playback. When speech intelligibility or musical fit matters, req
 
 ## Sources and credit
 
-Original Gauntlet synthesis; no upstream workflow is reproduced.
+Original JP Proofcraft synthesis; no upstream workflow is reproduced.
 
 - [Emil / Apple design](https://github.com/emilkowalski/skills): Emil Kowalski; [MIT license](https://github.com/emilkowalski/skills/blob/main/LICENSE).
 - [Unslop](https://github.com/heydamir/unslop): Damir Sokolovsky; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); selectively summarized above.

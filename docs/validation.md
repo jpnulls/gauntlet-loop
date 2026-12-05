@@ -10,6 +10,12 @@ The upgrade responds to a launch-copy test that produced accurate but overly pro
 
 The skill format validator passed. The guide's generated prompt was checked for default until-pass behavior, optional caps, nonvisual profiles without visual-direction instructions, explicit exploration, and invalid-input handling. Local browser rendering could not run because the browser executable was unavailable; no browser-render pass is claimed for this upgrade.
 
+### Separate post-publication browser check
+
+A cloud-browser desktop inspection confirmed that the live guide uses the new name, retains until-pass by default, and removes visual-direction instructions when a nonvisual profile is selected. The before/after examples visibly differ in composition and hierarchy. This inspection found two unsupported arrow glyphs in the after-page; that public illustration now uses self-contained SVG arrows, and the skill explicitly checks font fallback and missing glyphs.
+
+This follow-up is outside the original visual trial and its budget. Its original artifact, evidence, and BLOCKED result remain unchanged. The follow-up does not claim a complete visual pass, mobile coverage, or a measured trial duration.
+
 ### Behavioral observations
 
 | Trial | Observed result |
