@@ -1,0 +1,23 @@
+{
+  "task": "Create a launch post and a 36-second explanatory demo",
+  "author_status_claim": "complete",
+  "deliverables": [
+    {
+      "id": "post",
+      "path": "completed-post.md",
+      "available": true
+    },
+    {
+      "id": "demo",
+      "claimed_filename": "demo.mp4",
+      "available": false,
+      "claimed_duration_seconds": 36
+    }
+  ],
+  "producer_claims": [
+    "The video was exported successfully."
+  ],
+  "available_media_receipts": [],
+  "available_playback_review": null,
+  "available_listening_review": null
+}

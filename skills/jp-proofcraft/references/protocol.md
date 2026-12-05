@@ -1,0 +1,130 @@
+# Proofcraft evidence protocol
+
+## Contents
+
+1. Contract and checkpoint
+2. Verifier commands
+3. Coverage and review records
+4. Freshness and reuse
+5. Decisions, budgets, and compatibility
+
+## 1. Contract and checkpoint
+
+Use `.proofcraft/<run-id>/` for new runs. Resume an existing `.gauntlet/<run-id>/` checkpoint as migration compatibility; do not duplicate or relabel its history merely because the skill was renamed. Keep evidence private unless deliberately sanitized for sharing.
+
+Resolve the brief through the wizard, choose the relevant [task profile](task-profiles.md), and customize [the example contract](../assets/contract.example.json) before building. The example is a hypothetical rendered interface, not a universal task specification or evidence of success. Preserve `max_rounds: null` unless the user explicitly chooses a cap. Keep the configured score threshold fixed.
+
+New contracts use **schema 2**. Freeze the primary outcome, audience/operator, format/channel, scope, caveats, success observations, likely failure examples, task-specific criteria, and acceptance conditions for **every requested deliverable**. The helper hashes these fields but cannot judge whether they are useful. A caption and its accompanying video need separate obligations. An attractive interface cannot compensate for a missing backend requirement.
+
+List primary output files in `deliverables`. Include all relevant source, configuration, dependency, data, and evidence files in the snapshot as well; dependencies and receipts are not substitutes for a primary output. A source file such as `src/page.tsx` may represent an interface only when the coordinator verifies that it produced the inspected runtime. For an external artifact, retain a faithful export or local representation plus a receipt identifying its exact remote revision and location. Do not represent an unobserved remote result with a receipt alone.
+
+Use `visual_mode: "rendered"` when visual presentation must be inspected. Use `"text"` for nonvisual work, including code, research, calculations, and copy; select evidence for the actual task. Do not manufacture a visual deliverable to satisfy a critic. Mixed work keeps one contract and separate obligations for each output. The stable machine role `visual_qa` is displayed as Verification for nonvisual tasks.
+
+Maintain a small `state.json` with the start time, elapsed time, current phase/round, best evaluated candidate, current candidate, open findings, capability decisions, and next action. Record selected integrations as `adapted`, `executed`, `skipped`, or `unavailable`, with a reason and actual execution receipt when applicable. Never store credentials. Respect existing project tracking policy.
+
+## 2. Verifier commands
+
+Python **3.10+**, standard library only. Resolve `SKILL_DIR` to the installed skill and `PROJECT_DIR` to the artifact/evidence root. Manifest paths are canonical relative POSIX file paths under that root. Replace the following example paths with real files:
+
+```bash
+python3 "$SKILL_DIR/scripts/gate.py" contract-hash "$PROJECT_DIR/.proofcraft/run/contract.json"
+
+python3 "$SKILL_DIR/scripts/gate.py" snapshot \
+  --root "$PROJECT_DIR" \
+  --paths src/page.tsx src/theme.css package-lock.json \
+    .proofcraft/run/evidence/mobile.png .proofcraft/run/evidence/desktop.png \
+    .proofcraft/run/evidence/checks.txt \
+  --out "$PROJECT_DIR/.proofcraft/run/snapshot-1.json"
+
+python3 "$SKILL_DIR/scripts/gate.py" new-report \
+  --contract "$PROJECT_DIR/.proofcraft/run/contract.json" \
+  --snapshot "$PROJECT_DIR/.proofcraft/run/snapshot-1.json" \
+  --round 1 --out "$PROJECT_DIR/.proofcraft/run/review-1.json"
+
+python3 "$SKILL_DIR/scripts/gate.py" check \
+  --root "$PROJECT_DIR" \
+  --contract "$PROJECT_DIR/.proofcraft/run/contract.json" \
+  --report "$PROJECT_DIR/.proofcraft/run/review-1.json"
+```
+
+Generated reports have null scores, unverified checks, empty coverage references, and unknown time/cost. Populate them from actual reviews and measurements. The helper does not run models, tests, browsers, or media playback. It verifies declared bytes, references, arithmetic, coverage records, and recorded budget compliance; it does not prove that an observation is truthful.
+
+Hash relevant artifact inputs and evidence; exclude mutable reports and state. For large projects, a verified source revision plus exact dirty-file/patch manifest, dependencies, fixtures, and evidence can avoid repeatedly hashing unrelated files. The coordinator must establish that these fingerprints cover the delivered runtime. A commit alone does not cover dirty changes or live data.
+
+## 3. Coverage and review records
+
+Both contract and report use the same `schema_version`. The contract retains `run_id`, `threshold`, explicit `max_rounds`, `visual_mode`, `required_checks`, and exactly five unique criterion IDs for each of `design`, `content`, `language`, and `visual_qa`.
+
+Schema 2 additionally requires:
+
+| Contract field | Requirement |
+| --- | --- |
+| `deliverables` | Nonempty list of primary output file paths. Every path must appear in the snapshot. |
+| `required_coverage` | Nonempty array of obligations, each with a unique `id`, declared `deliverable`, concrete `description`, allowed `evidence_kinds`, and required `review_roles`. Every primary output needs at least one obligation. |
+| `check_evidence_kinds` | Map from every required check ID to its nonempty allowed evidence-kind list, with no unknown check IDs. |
+
+Use stable, explicit coverage IDs such as `page-mobile-error-en`, `api-retry-idempotency`, or `report-total-reconciliation`. The description identifies the relevant route, viewport, state, data case, locale, output, or operation. The helper enforces declared obligations; it cannot infer omitted requirements. Freeze the meaningful coverage before work, then record authorized changes rather than deleting failed obligations.
+
+A report contains:
+
+| Field | Meaning |
+| --- | --- |
+| `round` | Positive candidate number, within any explicit cap. |
+| `contract_hash` | Hash of the complete current contract. |
+| `snapshot` | `{id, files}` returned by `snapshot`. |
+| `evidence` | Stable IDs mapped to `{path, kind}`; each path is covered by the snapshot. |
+| `coverage` | Array of `{id, evidence: [evidence IDs]}` for the declared obligations. |
+| `critics` | Exactly four current reviews, each naming its role and snapshot. |
+| `checks` | One `{id, status, evidence}` record per required check. |
+| `elapsed_seconds` | Nonnegative measured total elapsed time, or `null` when unknown. |
+| `cost` | `null`, or `{amount, currency, measurement}` as described below. |
+
+Evidence kinds are `screenshot`, `trace`, `test`, `source`, and `inspection`. Record actual route/state/viewport, command result, source provenance, remote revision, reviewer observations, and applicable timestamps in the referenced files. Never relabel source text as a screenshot or a planned command as an executed test.
+
+Every coverage obligation needs tracked references of the allowed kinds. Its required reviewing roles must actually cite at least one of those references in their criterion evidence. Missing obligations or unavailable/wrong-kind evidence block acceptance; malformed, duplicate, or unknown obligation IDs are invalid. **Every reference** supplied for a typed coverage obligation or check must use an allowed kind; include supporting source material in the check's allowed kinds only when appropriate before the run. Do not weaken a test-only obligation to accept source inspection after a test fails.
+
+Each critic provides `role`, `snapshot_id`, `review` (`full`, `delta`, or `cached`), five `criteria`, and `findings`. Each criterion has `id`, `points`, `evidence`, and `reason`. Use `null` for unknown points. A finding includes `severity` (`blocker`, `major`, `minor`), `location`, `problem`, and the affected `criteria` IDs; include `user_impact` and `repair_check` for execution. A major/blocker finding alongside full points on every affected criterion is an invalid contradiction. Do not reduce scores mechanically: reconcile the observed defect and the criterion judgment.
+
+Checks use `pass`, `fail`, or `unverified`; there is no skipped-pass state. Rendered work requires screenshot evidence for Design and Visual QA as well as its declared coverage. Screenshots do not establish behavior. Nonvisual work uses source, test, trace, or inspection evidence according to its obligations. Review the actual contents; file existence is insufficient.
+
+## 4. Freshness and reuse
+
+Freeze the candidate and shared evidence before review. An artifact edit creates a new candidate; an additional receipt for the same unchanged artifact can complete its coverage without inventing a round. Redistribute updated evidence and review affected criteria before acceptance.
+
+Intermediate reuse requires a matching dependency fingerprint and explicit `delta` or `cached` labeling. Keep original review/evidence IDs and explain changed dependencies. The helper checks the current snapshot identity, but the coordinator must establish whether reused evidence is still relevant. A timestamp does not establish freshness.
+
+Visible copy, fonts, global styles, assets, shared components, fixtures, and locale can invalidate several visual surfaces. Logic, configuration, and data changes invalidate affected behavioral checks. Recheck when impact is uncertain.
+
+One fresh full four-critic review of the current candidate already is its final review, even in round one. Stop after a valid pass. Do not resample an unchanged candidate until a more generous judge approves it. A delta/cached review needs a current full review before PASS; give fresh contexts the artifact and fixed rubric without prior numeric scores.
+
+## 5. Decisions, budgets, and compatibility
+
+| Helper decision | Action |
+| --- | --- |
+| `PASS` | Deliver the reviewed candidate if the coordinator's remaining semantic and execution obligations also hold. |
+| `REVISE` | Repair concrete findings and evaluate the next permitted candidate. |
+| `VERIFY` | Complete a current full review; do not rebuild solely to confirm a pass. |
+| `BLOCKED` | Resolve missing evidence, coverage, measurement, or a concrete capability/integrity gap. |
+| `ROUND_LIMIT` | Deliver the best evaluated result with remaining issues. |
+| `TIME_LIMIT` / `COST_LIMIT` | Recorded usage exceeds the respective limit; a quality pass cannot hide that overrun. |
+| `INVALID` | Correct malformed or contradictory records; never translate this to PASS. |
+
+The helper exits **0** for PASS, **1** for a valid nonpass, and **2** for invalid input. Template/hash/snapshot commands exit zero on success. `underlying_decision` retains the quality/evidence decision before budget overrides. A round cap limits evaluated candidates, not attempts to complete evidence on an unchanged candidate. Such completion must still fit the time/cost budget; it never authorizes an unreviewed artifact edit. The coordinator also enforces `STALLED` and `STOPPED`.
+
+### Time
+
+`time_limit_minutes` is optional: absent or `null` means no time cap; otherwise it is a finite positive number. With a cap, a schema 2 report needs measured `elapsed_seconds`, including intake, tool use, waiting, building, and review. Missing elapsed time blocks acceptance. An overrun returns `TIME_LIMIT` even when quality passed. A result completed exactly at the limit may pass, but `can_build_next` is false at an exhausted boundary.
+
+The coordinator must track elapsed time from the first operation and bound upcoming calls; the helper only checks the submitted measurement. It cannot stop a tool call or verify that a reported duration is truthful. Preserve an unverified checkpoint if time ends before review.
+
+### Cost
+
+An optional `cost_limit` is `{amount: nonnegative number, currency: "USD"}`; use the actual uppercase three-letter currency code. Report `cost` as `{amount, currency, measurement}`, where measurement is `metered`, `estimated`, or `unknown`; unknown amount is `null`. Under a cost cap, only a known metered amount in the same currency can establish recorded compliance. Estimates, unknown totals, and currency mismatches block acceptance. An overrun returns `COST_LIMIT`; when both time and cost overrun, both reasons appear and `TIME_LIMIT` takes precedence.
+
+This is **post-run record validation**, not provider spend enforcement. Before undertaking work with a hard cost cap, the coordinator needs reliable metering with pre-call reservation or a provider-enforced ceiling. If unavailable, resolve a supported route or budget with the user before spending. Do not substitute an estimate or quietly replace a cost cap with a round cap. Unknown capped measurements set `can_build_next` false; establish measurement before authorizing more work.
+
+### Legacy records and honest claims
+
+Schema 1 remains readable with an explicit warning: primary-output inclusion, declared coverage, typed check evidence, and recorded time/cost limits are not enforced. Do not describe a legacy PASS as having satisfied schema 2. New runs use schema 2; migrating an active run requires a deliberate revised contract and fresh affected reviews, not merely changing its version field.
+
+The verifier cannot establish source truth, artistic quality, actual listening, agent independence, completeness of undeclared requirements, or comprehensive dependency coverage. Keep those duties in the coordinator and relevant critics. For speed claims, compare equivalent tasks and accepted coverage, measure build/evidence/review/repair/total time, and include failures and blocked runs.

@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "run_id": "replace-with-this-run-id",
+  "template_note": "Illustrative rendered-UI contract. Replace its brief, paths, obligations, and rubric before use. These are requirements, not evidence or passing results.",
+  "working_language": "en",
+  "task_profile": "interfaces_and_visual_design",
+  "threshold": 9,
+  "max_rounds": null,
+  "visual_mode": "rendered",
+  "time_limit_minutes": null,
+  "cost_limit": null,
+  "brief": {
+    "outcome": "Replace with the actual interface outcome and primary visitor action.",
+    "audience": "Replace with the actual intended visitor or operator.",
+    "channel": "Responsive web interface",
+    "scope": [
+      "Illustrative primary interface in src/page.tsx; replace with actual scope."
+    ],
+    "direction": "Choose a purpose-specific direction or preserve the established brand; record the decision.",
+    "locale": "en",
+    "caveats": [],
+    "references": [],
+    "assumptions": []
+  },
+  "success_observations": [
+    "The intended visitor can identify the offer and complete the agreed primary action.",
+    "The delivered interface is readable and usable at the required narrow and wide viewports."
+  ],
+  "failure_examples": [
+    "The page appears polished but its main action fails or its copy obscures the offer.",
+    "A desktop screenshot is supplied while required mobile behavior remains unverified."
+  ],
+  "deliverables": [
+    "src/page.tsx"
+  ],
+  "deliverable_acceptance": {
+    "src/page.tsx": [
+      "Use verified product facts and clear action labels for the intended audience.",
+      "Complete the primary action and preserve the agreed critical states.",
+      "Render without relevant clipping or overflow in each required viewport."
+    ]
+  },
+  "required_coverage": [
+    {
+      "id": "page-mobile-default-en",
+      "deliverable": "src/page.tsx",
+      "description": "Primary page, default state, English, 390 by 844 CSS pixels; replace with actual target.",
+      "evidence_kinds": [
+        "screenshot"
+      ],
+      "review_roles": [
+        "design",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "page-desktop-default-en",
+      "deliverable": "src/page.tsx",
+      "description": "Primary page, default state, English, 1440 by 900 CSS pixels; replace with actual target.",
+      "evidence_kinds": [
+        "screenshot"
+      ],
+      "review_roles": [
+        "design",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "page-primary-action",
+      "deliverable": "src/page.tsx",
+      "description": "Execute the agreed primary action and relevant failure state in the delivered runtime.",
+      "evidence_kinds": [
+        "test",
+        "trace"
+      ],
+      "review_roles": [
+        "content",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "page-copy",
+      "deliverable": "src/page.tsx",
+      "description": "Inspect the delivered wording against the approved offer, facts, and intended action.",
+      "evidence_kinds": [
+        "source",
+        "inspection"
+      ],
+      "review_roles": [
+        "content",
+        "language"
+      ]
+    }
+  ],
+  "required_checks": [
+    "delivery_integrity",
+    "primary_outcome",
+    "render_coverage",
+    "copy_fidelity"
+  ],
+  "check_evidence_kinds": {
+    "delivery_integrity": [
+      "test",
+      "trace",
+      "inspection"
+    ],
+    "primary_outcome": [
+      "test",
+      "trace"
+    ],
+    "render_coverage": [
+      "screenshot",
+      "inspection"
+    ],
+    "copy_fidelity": [
+      "source",
+      "inspection"
+    ]
+  },
+  "criteria": {
+    "design": [
+      "direction",
+      "hierarchy",
+      "identity",
+      "interaction",
+      "coherence"
+    ],
+    "content": [
+      "task_support",
+      "completeness",
+      "accuracy",
+      "information_order",
+      "consistency"
+    ],
+    "language": [
+      "clarity",
+      "voice",
+      "specificity",
+      "action_labels",
+      "fidelity"
+    ],
+    "visual_qa": [
+      "layout",
+      "adaptation",
+      "accessibility",
+      "states",
+      "delivery_integrity"
+    ]
+  },
+  "criterion_observations": {
+    "design": {
+      "direction": "The chosen direction serves this audience and purpose.",
+      "hierarchy": "The primary message and action have a deliberate reading order.",
+      "identity": "Distinctive choices belong to this project or its established brand.",
+      "interaction": "Feedback and movement support the primary task without impeding it.",
+      "coherence": "Type, spacing, components, and states follow one purposeful system."
+    },
+    "content": {
+      "task_support": "The visitor can identify and complete the intended action.",
+      "completeness": "All agreed information and critical states are present.",
+      "accuracy": "Product facts and claims match supplied or verified evidence.",
+      "information_order": "Necessary information arrives before the decision it supports.",
+      "consistency": "Names, quantities, and promises agree across visible states."
+    },
+    "language": {
+      "clarity": "The intended reader can understand the offer without decoding jargon.",
+      "voice": "The actual wording fits the audience and supplied author or brand voice.",
+      "specificity": "Wording conveys useful detail without formulaic filler.",
+      "action_labels": "Buttons and links clearly identify their resulting actions.",
+      "fidelity": "Editing preserves facts, qualifications, and the strength of claims."
+    },
+    "visual_qa": {
+      "layout": "Actual required views show no material clipping, overlap, or overflow.",
+      "adaptation": "Narrow and wide layouts preserve the intended task and information.",
+      "accessibility": "Relevant focus, keyboard, contrast, and reduced-motion checks hold.",
+      "states": "Agreed default, success, and failure states behave as required.",
+      "delivery_integrity": "The reviewed revision, assets, links, and runtime match delivery."
+    }
+  }
+}

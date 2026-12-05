@@ -1,0 +1,25 @@
+{
+  "fictional_exercise": true,
+  "product": "Draftlight",
+  "audience": "Independent designers",
+  "platform": "Desktop web app",
+  "confirmed_features": [
+    "Project notes",
+    "Tags",
+    "Markdown export"
+  ],
+  "price": {
+    "amount": 12,
+    "currency": "USD",
+    "period": "month"
+  },
+  "trial_days": 14,
+  "not_confirmed": [
+    "Offline access",
+    "Team collaboration",
+    "AI functionality",
+    "Customer numbers",
+    "Testimonials",
+    "Measured productivity improvements"
+  ]
+}

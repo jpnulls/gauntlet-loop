@@ -1,187 +1,190 @@
-# Gauntlet Loop
+# JP Proofcraft
 
-**By [Jeferson Propheta](https://github.com/jpnulls)**
+**By [Jeferson Propheta](https://github.com/jpnulls) · Version 2.0.0**
 
-**[Open the visual usage guide](https://jpnulls.github.io/gauntlet-loop/)** to install the skill, choose a run length, and copy a prompt for your project.
+A multipurpose agent skill that builds, reviews, and repairs work against a concrete definition of done.
 
-[![Gauntlet Loop visual usage guide](docs/assets/guide-preview.jpg)](https://jpnulls.github.io/gauntlet-loop/)
+**Design · Content · Language · Verification**
 
-An agent skill that builds, reviews, and repairs a deliverable until four critics meet the agreed quality bar—or a real execution limit is reached.
+Start with your goal. A short wizard resolves the essential context, selects the relevant task profile, and starts the work. Each critic must reach **9/10 by default**, with passing checks, current evidence, and no unresolved major or blocking issue. The default is **until pass**. Round and time limits are optional.
 
-**Design · Content · Language · Visual QA**
+[Open the visual usage guide](https://jpnulls.github.io/gauntlet-loop/) · [Read the skill](skills/jp-proofcraft/SKILL.md) · [Release notes](CHANGELOG.md)
 
-The package and its workflow are **100% English**: instructions, intake questions, examples, reviews, reports, code comments, and generated deliverable text.
+## A distinctive name, the same project
 
-The default is **at least 9/10 in every category**, with working behavior and current evidence. Pick one round for a fast assessed version, two rounds for one repair opportunity, or keep going until it passes.
+**JP Proofcraft replaces the Gauntlet Loop invocation name.** Use **`jp-proofcraft`** to distinguish this skill from other gauntlet workflows. The repository remains `jpnulls/gauntlet-loop` so existing project links continue to work. The canonical package is now [skills/jp-proofcraft](skills/jp-proofcraft).
 
-## Watch the workflow
-
-[![Gauntlet Loop — 40-second workflow walkthrough](docs/assets/demo-poster.jpg)](https://jpnulls.github.io/gauntlet-loop/#demo)
-
-**[Watch the 40-second demo](https://jpnulls.github.io/gauntlet-loop/#demo)** · [Download MP4](docs/assets/gauntlet-loop-demo.mp4) · [Source and credits](demo/README.md)
-
-Made with Lemo-Opuscar's production workflow, original motion design, and original music. English captions are included. This is a workflow explanation with an example budget and quality target; it does not present invented execution results.
+If your client still has a separately installed `gauntlet-loop` package, update or replace that installation using your client's skill manager. A public repository update does not automatically update every local installation.
 
 ## Install
 
 With the [Agent Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add jpnulls/gauntlet-loop --skill gauntlet-loop
+npx skills add jpnulls/gauntlet-loop --skill jp-proofcraft
 ```
 
-The CLI lets you select a supported agent and installs to the current project by default. Its current Node.js requirement is documented upstream. Alternatively, copy the complete [skills/gauntlet-loop](skills/gauntlet-loop) directory into your client's skill directory. Keep its references, templates, license, and scripts together.
+Select your supported agent in the installer. Alternatively, copy the complete [skills/jp-proofcraft](skills/jp-proofcraft) directory into your client's skill directory. Keep its references, templates, licenses, and scripts together.
 
-Use `$gauntlet-loop` in clients that support dollar-prefixed skill invocation, `/gauntlet-loop` where slash invocation is supported, or ask your agent to use Gauntlet Loop explicitly. Subagents, browser access, and tool execution depend on the host. Python 3.10+ enables the optional deterministic verifier; the skill itself is Markdown instructions.
-
-## Start with a goal
-
-Start with `Use $gauntlet-loop.` The skill opens a short setup wizard for your goal, style/quality, and optional limits/caveats. It then works autonomously. **The default is until every critic reaches the target; there is no two-round cap unless you choose one.**
+Then send:
 
 ```text
-Use $gauntlet-loop to improve this product page.
-Audience: small business owners. Goal: explain the offer and start a trial.
-Design: AAA, editorial, warm, restrained motion.
-Budget: 2 rounds and at most 15 minutes.
-Caveats: preserve pricing, existing features, brand colors, and accessibility.
+Use JP Proofcraft. Start the setup wizard.
 ```
 
-Or simply:
+Or provide a brief directly:
 
 ```text
-Use $gauntlet-loop. Improve this project until all four critics pass.
-Use the defaults and ask only what is missing.
+Use JP Proofcraft to improve this product page.
+Audience: small business owners.
+Goal: help visitors understand the offer and start a trial.
+Requirements: preserve pricing, existing features, and the brand.
+Use defaults. Ask only for missing essentials.
 ```
 
-For a quick pass:
+The installed name is `jp-proofcraft`. Use `@jp-proofcraft`, `$jp-proofcraft`, or `/jp-proofcraft` only where your client supports that invocation style; a plain-language request also works. Installing a skill does not add unsupported commands to a host's interface.
 
-```text
-Use $gauntlet-loop on this project. Aim for AAA craftsmanship and natural English.
-Use at most 2 rounds. Preserve the existing features and prices.
-```
+The wizard collects the outcome and context, task-appropriate quality preferences, and optional limits or caveats. It reuses supplied information and does not ask for approval between ordinary repair rounds. English is used throughout the package and its generated workflow.
 
-The skill asks about the outcome, audience/context, design/voice, budget, and caveats in one short batch. It reuses information already supplied. A sufficiently clear request or an instruction to use defaults starts execution immediately.
+## Seven task profiles
 
-## What the four critics evaluate
+The controller selects a profile from the task. You can name one explicitly, and hybrid requests combine the relevant obligations without adding more critics.
+
+| Profile | What good work must establish |
+| --- | --- |
+| **Interfaces and visual design** | A usable primary action, coherent identity, readable content, responsive layouts, and relevant states. |
+| **Code, backend, and automation** | Correct behavior, clear boundaries, compatibility, data integrity, and relevant failure handling. |
+| **Research and decision support** | Supported claims, comparable options, counterevidence, calibrated uncertainty, and a useful decision. |
+| **Data, calculations, and spreadsheets** | Defined metrics, sound transformations, correct units, traceable formulas, and meaningful reconciliation. |
+| **Communication and marketing** | A recognizable reader problem, useful benefit, supported claims, fitting voice, and a clear intended action. |
+| **Documents, presentations, and operational plans** | Useful structure, complete information, feasible actions, dependencies, and a working delivered format. |
+| **Video, audio, and explanatory media** | A clear message, appropriate pacing and sound, accurate captions, playback, and honest proof status. |
+
+A backend repair does not need a cinematic treatment. A launch caption does not verify its accompanying film. Every requested deliverable has its own acceptance obligations. See [task profiles](skills/jp-proofcraft/references/task-profiles.md).
+
+## Four critics, adapted to the task
 
 | Critic | Evaluates |
 | --- | --- |
-| Design | Direction, composition, identity, interaction craft, consistency. |
-| Content | Usefulness, completeness, accuracy, information structure, coherence. |
-| Language | Clarity, voice, specificity, faithful meaning, idiomatic locale. |
-| Visual QA | Layout, adaptation, legibility, states, delivery integrity. |
+| **Design** | The solution's structure and fitness for its purpose: architecture for code, reasoning structure for analysis, or composition and interaction for visual work. |
+| **Content** | Correctness, completeness, useful outcomes, and support for consequential claims. |
+| **Language** | Clear and faithful communication: prose, terminology, interface labels, code names, or errors as relevant. |
+| **Verification** | The delivered result's behavior, calculations, sources, format, or visual integrity. This is Visual QA on rendered work. |
 
-Each critic rates five criteria from 0–2. The controller adds them to a 0–10 score. Positive scores and deductions require evidence. An average cannot hide a failed category, and a serious defect blocks approval even when a total reaches nine.
+Each role has five task-specific criteria scored from 0–2. Freeze their concrete meaning before building. Positive scores and deductions require evidence; an average cannot hide a failed category. A serious unresolved defect prevents PASS even when the scores reach nine.
 
-Missing evidence is **unverified**, not an assumed pass. For rendered work, Design and Visual QA must inspect actual screenshots or rendered pages. For plain text, the contract explicitly maps these roles to presentation and output integrity.
+Independent critics run concurrently when supported, or in waves when slots are limited. A host without subagents uses four separate passes and discloses that limitation. Four headings alone are not independent review.
 
-Relevant engineering checks sit beside the four scores: build/type checks, meaningful behavior tests, critical user flows, and applicable security, accessibility, and performance checks. Ponytail guides the smallest complete implementation of the agreed requirements.
+The machine role `visual_qa` is retained for compatibility; its user-facing role is **Verification** or **Visual QA**, according to the task. The [rubric](skills/jp-proofcraft/references/rubric.md) explains the scoring anchors.
+
+## Different visual briefs deserve different directions
+
+Visual work uses a small direction step before the first substantial build:
+
+- **Preserve:** repair or extend an established identity and design system.
+- **Evolve:** improve a direction while retaining what makes it recognizable.
+- **Explore:** develop independent work or an explicitly different concept.
+
+Fresh exploratory work considers two or three concise concepts, chooses one, and builds one candidate. The choice comes from the subject, audience, content, and intended action. It does not require an extra brainstorming agent or multiple complete builds.
+
+The run records a compact signature of structure, narrative, imagery, type roles, density, and meaningful interaction. Explicit alternatives are compared with the supplied or accessible prior result. Changed colors alone do not establish a new direction. Available project history helps reveal repetition; absent history is reported honestly, and cross-project reuse is opt-in.
+
+A rendered review checks whether the implemented result follows the direction. Brand consistency, familiar controls, accessibility, and usefulness remain requirements. No novelty guarantee or automatic global memory is claimed. See [visual direction](skills/jp-proofcraft/references/visual-direction.md).
 
 ## How the loop works
 
 ```mermaid
 flowchart TD
-  A["Agree on the brief and budget"] --> B["Build or repair one candidate"]
-  B --> C["Check behavior and freeze evidence"]
-  C --> D["Review four dimensions"]
+  A["Resolve the goal and acceptance conditions"] --> B["Build or repair one candidate"]
+  B --> C["Check required outcomes and freeze evidence"]
+  C --> D["Review four task-specific dimensions"]
   D --> E{"All acceptance conditions met?"}
-  E -->|Yes| F["Deliver the approved candidate"]
+  E -->|Yes| F["Deliver the passing candidate"]
   E -->|No| G{"Useful repair within budget?"}
-  G -->|Yes| H["Merge findings by root cause"]
+  G -->|Yes| H["Combine findings into one repair"]
   H --> B
   G -->|No| I["Deliver the best evaluated candidate and gaps"]
 ```
 
-Critics inspect the same frozen version. The writer applies one coordinated repair batch. The loop preserves evaluated candidates, so a worse final experiment does not erase a better result.
+One writer applies coordinated repairs. Critics inspect the same frozen candidate. A complete current four-critic review already counts as the final review, including in round one; it is not repeated merely to confirm a pass.
 
-### Choose the duration
+### Choose a limit only when you need one
 
-| Mode | What it permits |
+| Mode | Behavior |
 | --- | --- |
-| **Until pass — default** | Continue while useful repairs remain. Diagnose stagnation instead of repeating the same edits forever. |
-| **1 round** | Build/refine and evaluate one candidate. No hidden second build after the review. |
-| **2 rounds** | Evaluate the first candidate, repair once, evaluate again. |
+| **Until pass — default** | Continue useful repairs until the agreed acceptance conditions hold. No implicit two-round cap. |
+| **1 round** | Build or refine and evaluate one candidate. |
+| **2 rounds** | Evaluate a candidate, repair once if needed, and evaluate the changed result. |
 | **N rounds** | Evaluate at most N candidate versions. |
-| **Time or cost limit** | Bound the whole run, including setup and review; combine with a round cap if desired. |
+| **Time limit** | Apply an explicit deadline to the whole run, including intake, building, tools, and review. |
+| **Hard cost limit** | Requires reliable metering with pre-call reservation or a provider-enforced ceiling. |
 
-One round means one candidate assessed. Completing evidence or a full review of the same unchanged candidate does not spend another round. A changed artifact does. A budget can end with unmet criteria; the result is reported honestly.
+For a bounded run, add:
 
-## Designed to avoid repeated work
-
-- Run independent critics concurrently where the host supports it; use waves when slots are limited.
-- Collect one shared evidence bundle instead of rendering separately for each critic.
-- Fix obvious build failures before expensive review.
-- Repair shared causes together, then recheck affected dependencies.
-- Reuse valid evidence on intermediate rounds; visible-copy and style changes invalidate affected visual checks.
-- Require one full review of all four dimensions on the final candidate, then stop.
-- Load references as needed and keep critic reports compact.
-- Keep a small resumable checkpoint instead of restarting the interview after an interruption.
-
-No measured speedup is claimed. Elapsed time depends on the artifact, scope, host model, tools, and evidence coverage. A skill does not create an always-running background service.
-
-## Craft references
-
-The bundled adapters incorporate **Emil Design Engineering**, **Emil's Apple Design interpretation**, **Unslop**, **Humanizer**, and **Ponytail**. Cinematic quality means deliberate visual direction and pacing where appropriate. Frequent operational work should remain immediate.
-
-Version 1.1 adds selective capabilities without changing the four critics:
-
-| Capability | Its job in Gauntlet |
-| --- | --- |
-| **Agent-Reach** | Retrieve missing source material when native tools are insufficient. Content still checks the claims. |
-| **Hallmark** | Add relevant interface and visual-audit checks inside Design and Visual QA. |
-| **Hairline** | Add a restrained line illustration only when it provides useful meaning or character. |
-| **Anatomy** | Explain a necessary mechanism when a simpler explanation is insufficient and the work fits the budget. |
-| **Caveman compression** | Keep internal role packets concise while preserving exact constraints, uncertainty, and evidence. |
-
-The default compression adapter works during normal dispatch. The actual `caveman-compress` operation requires an installed capability, an explicitly scoped file, and a provider authorized to receive that content. The package distinguishes **adapted guidance** from **actual tool execution**. It does not claim that upstream tools ran merely because their principles were applied.
-
-The package keeps one controller. External plugins and their global hooks are not required. [Selective integrations](skills/gauntlet-loop/references/integrations.md) explain triggers and boundaries. [Sources and attribution](skills/gauntlet-loop/references/sources.md) identify authors, licenses, adaptations, and primary engineering references. No affiliation with upstream authors or Apple is implied.
-
-## Verification and limits
-
-The Python helper verifies report structure, criterion arithmetic, round limits, evidence references, and content fingerprints. It rejects stale files, missing proof, invalid numbers, and partial/cached review as grounds for approval. It does not determine artistic truth, inspect pixels, authenticate reviewers, or prove dependency coverage. The coordinator and critics are responsible for those judgments.
-
-The initial release was checked with 39 deterministic tests and a one-round plain-text task using four separate critic contexts. That exercise also identified and corrected unnecessary evidence-record overhead for plain text. This is functional validation, not a cross-model design benchmark or a measured speed comparison.
-
-The [1.1.0 validation record](docs/validation.md) adds four independent reviews of the instruction package, ten adversarial workflow cases, and browser checks of the visual guide. The [guide case study](examples/visual-guide/README.md) preserves its original source and three concrete review findings.
-
-A [one-round pricing-card example](examples/pricing-card/README.md) includes source facts, the delivered copy, actual timing, and an explicit disclosure of the same-agent fallback used when worker slots were full.
-
-Run the included tests:
-
-```bash
-python3 skills/gauntlet-loop/scripts/test_gate.py
+```text
+Use at most 2 rounds and 15 minutes for the entire run.
+If the target is not reached, return the best evaluated result and remaining issues.
 ```
 
-See the [execution protocol](skills/gauntlet-loop/references/protocol.md) for `snapshot`, `new-report`, `contract-hash`, and `check` commands. New report templates start with unknown scores and unverified checks.
+One round is one evaluated candidate. A changed artifact needs fresh affected evidence; completing missing evidence for the same unchanged candidate does not create another round. A budget stop is not PASS. Unknown costs remain unknown, and a hard cost cap cannot be promised without the required host capability.
 
-The final result reports **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT**, **BLOCKED**, **STALLED**, or **STOPPED**, along with the four actual scores, elapsed time, completed checks, and any remaining issue. Only PASS means the agreed acceptance conditions were met.
+The terminal states are **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT**, **BLOCKED**, **STALLED**, and **STOPPED**. Only PASS means the agreed acceptance conditions were met. The skill saves a checkpoint when possible; it does not create an always-running background service.
 
-## Package
+## Evidence that matches the deliverable
+
+Schema 2 contracts declare primary deliverables, required coverage, and the evidence kinds required by each check. The verifier checks that the current report supplies the declared coverage and that the required critics reviewed it. A source file cannot silently stand in for a required rendered view or behavioral test.
+
+The helper also checks scores, round limits, references, and file fingerprints. It cannot establish that an observer actually listened, that a cited document supports a claim, or that an artistic judgment is correct. Reviewers still have to inspect the evidence. Missing evidence remains **unverified**.
+
+For media, technical decoding and audio levels do not establish musical fit or intelligibility. Required listening must actually occur. Hybrid deliverables retain separate coverage obligations, so a passing post cannot conceal an unreviewed video.
+
+Run the deterministic checks:
+
+```bash
+python3 skills/jp-proofcraft/scripts/test_gate.py
+```
+
+Python 3.10+ enables the optional verifier. Without it, the coordinator must apply the acceptance conditions explicitly and disclose the missing deterministic check. See the [execution protocol](skills/jp-proofcraft/references/protocol.md) for commands and compatibility behavior.
+
+The [validation record](docs/validation.md) separates recorded exercises and their limits. Historical 1.x examples remain available for traceability; they are not a comparative benchmark of version 2.0 or every supported host.
+
+## Keep the loop efficient
+
+Share one evidence bundle across critics, combine repairs by root cause, and recheck affected dependencies. Load only the applicable task profile and references. Reuse valid evidence on intermediate rounds, then complete the required full review on the final frozen candidate. Stop after a valid pass.
+
+Use concise records for small tasks. Do not manufacture visual work, extra frameworks, repeated interviews, or new speculative features to make a simple task look substantial. Report measured elapsed time and available cost data; no general speedup is claimed.
+
+## Craft references and optional capabilities
+
+Bundled adapters apply **Emil Design Engineering**, **Emil's Apple Design interpretation**, **Unslop**, **Humanizer**, and **Ponytail** when they fit the task. **Hallmark** adds relevant usability checks; **Agent-Reach** fills necessary research-access gaps; **Hairline** adds a useful visual explanation; **Anatomy** explains a necessary mechanism; **Caveman compression** keeps internal role packets concise.
+
+These are selective tools and lenses inside one controller. Their names do not prove execution, and they do not introduce another review loop. Actual external operations require the appropriate installed capability and authorization. See [integrations](skills/jp-proofcraft/references/integrations.md) and [sources and attribution](skills/jp-proofcraft/references/sources.md). No affiliation with upstream authors or Apple is implied.
+
+## Watch the legacy workflow illustration
+
+[![Legacy Gauntlet Loop 1.x workflow illustration](docs/assets/demo-poster.jpg)](https://jpnulls.github.io/gauntlet-loop/#demo)
+
+[Watch the 40-second film](https://jpnulls.github.io/gauntlet-loop/#demo) · [Download MP4](docs/assets/gauntlet-loop-demo.mp4) · [Source and credits](demo/README.md)
+
+This existing film uses the **Gauntlet Loop 1.x name and interface**. It illustrates the review-and-repair workflow with a fictional example and an optional two-round budget. It is not a recording of a live run or a demonstration of all version 2.0 behavior. Use the installation command and invocation above for JP Proofcraft.
+
+The film was made with Lemo-Opuscar's production workflow, original motion design, and original music. English captions are included.
+
+## Package and contribution
 
 | File | Purpose |
 | --- | --- |
-| [SKILL.md](skills/gauntlet-loop/SKILL.md) | The operating workflow. |
-| [Intake](skills/gauntlet-loop/references/intake.md) | Brief, defaults, and English intake questions. |
-| [Rubric](skills/gauntlet-loop/references/rubric.md) | Twenty criteria and anchored scoring. |
-| [Craft lenses](skills/gauntlet-loop/references/craft.md) | Design, content, language, and visual checks. |
-| [Engineering](skills/gauntlet-loop/references/engineering.md) | Ponytail adapter and behavior gates. |
-| [Selective integrations](skills/gauntlet-loop/references/integrations.md) | Research, audits, useful visual explanations, and internal compression. |
-| [Public distribution](skills/gauntlet-loop/references/distribution.md) | Documentation and launch work when the user requests it. |
-| [Protocol](skills/gauntlet-loop/references/protocol.md) | Evidence records, commands, and recovery. |
-| [Contract template](skills/gauntlet-loop/assets/contract.example.json) | Machine-readable starting configuration. |
-| [Verifier](skills/gauntlet-loop/scripts/gate.py) | Deterministic acceptance checks. |
+| [SKILL.md](skills/jp-proofcraft/SKILL.md) | Controller, wizard, acceptance rules, and delivery. |
+| [Task profiles](skills/jp-proofcraft/references/task-profiles.md) | Domain-specific criteria and evidence. |
+| [Visual direction](skills/jp-proofcraft/references/visual-direction.md) | Meaningful exploration and deliberate consistency. |
+| [Intake](skills/jp-proofcraft/references/intake.md) | Essential questions, defaults, and caveats. |
+| [Engineering](skills/jp-proofcraft/references/engineering.md) | Ponytail adapter and behavior checks. |
+| [Distribution](skills/jp-proofcraft/references/distribution.md) | Documentation and launch work when requested. |
+| [Contract template](skills/jp-proofcraft/assets/contract.example.json) | Machine-readable starting configuration. |
+| [Verifier](skills/jp-proofcraft/scripts/gate.py) | Deterministic record validation. |
 
-## Share a useful example
-
-The [creator kit](docs/creator-kit.md) includes a demo outline, a copyable prompt, attribution, and claim boundaries. The [contribution guide](CONTRIBUTING.md) explains how to report a defect or share a reproducible run. [Release notes](CHANGELOG.md) record changes.
-
-If Gauntlet helps your workflow, star the repository and share a small example of what it improved. Credit **Gauntlet Loop by Jeferson Propheta** and link to this repository. Citation metadata is available in [CITATION.cff](CITATION.cff).
+Report a reproducible issue or share an evaluated result using the [contribution guide](CONTRIBUTING.md). The [quality roadmap](docs/quality-roadmap.md) and [adoption plan](docs/adoption-plan.md) identify further evidence milestones. Credit **JP Proofcraft by Jeferson Propheta** and link to this repository. Citation metadata is in [CITATION.cff](CITATION.cff).
 
 ## License
 
-Copyright © 2026 **Jeferson Propheta**. Documentation and skill instructions: **CC BY 4.0**. Original code, tests, and JSON templates: **MIT**. The original demo film, cover, and captions are **CC BY 4.0**; its included font retains the [SIL Open Font License](demo/fonts/OFL.txt). See [LICENSE](LICENSE) and the [source attribution](skills/gauntlet-loop/references/sources.md). Retain upstream credits when sharing adaptations.
-
-## Next evidence milestones
-
-The [quality roadmap](docs/quality-roadmap.md) describes the paired evaluation pilot and compatibility checks still needed. The [adoption plan](docs/adoption-plan.md) connects those results to creator demonstrations and genuine user adoption. The [wizard example](examples/wizard/README.md) records the default setup-to-execution flow.
+Copyright © 2026 **Jeferson Propheta**. Documentation and skill instructions: **CC BY 4.0**. Original code, tests, and JSON templates: **MIT**. The original demo film, cover, and captions are **CC BY 4.0**; its included font retains the [SIL Open Font License](demo/fonts/OFL.txt). See [LICENSE](LICENSE) and [source attribution](skills/jp-proofcraft/references/sources.md). Retain upstream credits when sharing adaptations.

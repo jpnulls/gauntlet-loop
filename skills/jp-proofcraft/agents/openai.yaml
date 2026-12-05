@@ -1,0 +1,6 @@
+interface:
+  display_name: "JP Proofcraft"
+  short_description: "Build, review, and refine work until the evidence passes"
+  default_prompt: "Use $jp-proofcraft to create or improve this work in English. Start the short wizard and continue until every critic passes, within any limits I choose."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"

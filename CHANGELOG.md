@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0 · 2026-12-05
+
+- Renamed the invocation to **jp-proofcraft**, displayed as **JP Proofcraft**, by Jeferson Propheta. The repository URL remains stable; the canonical package is now `skills/jp-proofcraft`.
+- Fixed intake so “use defaults” cannot bypass material audience, channel, outcome, or source decisions.
+- Added seven task profiles with domain-specific criteria and per-deliverable acceptance. Verification includes Visual QA when relevant; the stable record key remains `visual_qa`.
+- Added preserve/evolve/explore visual directions, compact concept selection, structural comparisons, and authorized local direction history. One chosen candidate is built.
+- Fixed launch-copy evaluation and separated audience-facing content from run reports.
+- Added schema-2 declared deliverables, typed evidence obligations, reviewer coverage, score/finding consistency, and recorded time/cost checks. Schema 1 remains readable with a limitations warning.
+- Corrected the visual guide's universal motion/design instruction so nonvisual tasks receive appropriate defaults.
+- Added an eight-case behavioral evaluation catalog. The validation record distinguishes executed trials, structural tests, and untested scenarios.
+
 ## 1.1.1 · 2026-12-05
 
 - Made the setup wizard and autonomous until-pass default explicit. Round limits are optional and never inferred.

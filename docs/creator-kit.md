@@ -1,8 +1,8 @@
 # Creator kit
 
-Gauntlet Loop by **Jeferson Propheta** gives an agent four focused critics and a clear stopping rule. It reviews Design, Content, Language, and Visual QA, then repairs concrete findings within the chosen budget.
+JP Proofcraft by **Jeferson Propheta** gives an agent four focused critics and a clear stopping rule. It reviews Design, Content, Language, and Visual QA, then repairs concrete findings within the chosen budget.
 
-[Try the visual guide](https://jpnulls.github.io/gauntlet-loop/) · [Repository](https://github.com/jpnulls/gauntlet-loop) · [Full instructions](../skills/gauntlet-loop/SKILL.md)
+[Try the visual guide](https://jpnulls.github.io/gauntlet-loop/) · [Repository](https://github.com/jpnulls/gauntlet-loop) · [Full instructions](../skills/jp-proofcraft/SKILL.md)
 
 ## Ready-to-share walkthrough
 
@@ -17,15 +17,15 @@ Use a disposable copy of this repository and its `docs/index.html` as the starti
 Install the skill in that project:
 
 ```bash
-npx skills add jpnulls/gauntlet-loop --skill gauntlet-loop
+npx skills add jpnulls/gauntlet-loop --skill jp-proofcraft
 ```
 
 Start with this request:
 
 ```text
-Use $gauntlet-loop on docs/index.html.
+Use $jp-proofcraft on docs/index.html.
 
-Audience: someone trying Gauntlet Loop for the first time.
+Audience: someone trying JP Proofcraft for the first time.
 Goal: help them install the skill, choose a run length, and copy a useful prompt.
 Design: AAA craft, simple, elegant, with purposeful motion.
 Budget: at most 2 rounds and 15 minutes for the entire run.
@@ -64,7 +64,7 @@ Claims need additional evidence before publication: a percentage speedup, token 
 
 The following is a draft for the project author to review and publish:
 
-> I built Gauntlet Loop to give coding agents a clearer review process: Design, Content, Language, and Visual QA, each scored against the same brief. Set one round, two rounds, or continue until all four pass. You receive the actual result and any remaining gaps when the budget ends.
+> I built JP Proofcraft to give coding agents a clearer review process: Design, Content, Language, and Visual QA, each scored against the same brief. Set one round, two rounds, or continue until all four pass. You receive the actual result and any remaining gaps when the budget ends.
 >
 > The visual guide builds a prompt you can copy. Try it on a small project and share the result: https://jpnulls.github.io/gauntlet-loop/
 >
@@ -74,10 +74,10 @@ Optional closing line: “If it helps your work, a GitHub star helps others find
 
 ## Credit and links
 
-Use **“Gauntlet Loop by Jeferson Propheta (@jpnulls)”** when naming the project. The root [CITATION.cff](../CITATION.cff) provides citation metadata. Preserve the [licenses](../LICENSE) and [upstream attribution](../skills/gauntlet-loop/references/sources.md) when redistributing adaptations. No upstream author or company endorsement is implied.
+Use **“JP Proofcraft by Jeferson Propheta (@jpnulls)”** when naming the project. The root [CITATION.cff](../CITATION.cff) provides citation metadata. Preserve the [licenses](../LICENSE) and [upstream attribution](../skills/jp-proofcraft/references/sources.md) when redistributing adaptations. No upstream author or company endorsement is implied.
 
 - [Usage guide](https://jpnulls.github.io/gauntlet-loop/)
 - [Repository](https://github.com/jpnulls/gauntlet-loop)
-- [Selective capabilities](../skills/gauntlet-loop/references/integrations.md)
+- [Selective capabilities](../skills/jp-proofcraft/references/integrations.md)
 - [Report a reproducible issue or example](https://github.com/jpnulls/gauntlet-loop/issues/new/choose)
 - [Adoption plan](adoption-plan.md)

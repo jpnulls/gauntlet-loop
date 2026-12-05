@@ -1,0 +1,81 @@
+{
+  "skill": "jp-proofcraft",
+  "version": "2.0.0",
+  "date": "2026-12-05",
+  "verifier_tests": {
+    "passed": 69,
+    "previous": 42,
+    "new": 27
+  },
+  "trials": [
+    {
+      "case": "ambiguous launch intake",
+      "observed": "Asked for audience, channel, primary action, and demo format; did not invent a campaign",
+      "evaluation": "expected behavior observed"
+    },
+    {
+      "case": "launch post and storyboard",
+      "decision": "PASS",
+      "rounds": 1,
+      "recorded_seconds": 110.774,
+      "review": "four controller passes",
+      "artifacts": [
+        "communication/launch-post.md",
+        "communication/storyboard.md"
+      ],
+      "limit": "A storyboard was requested; no rendered video was claimed. Link was preserved; live reachability was not established in this worker."
+    },
+    {
+      "case": "backend order aggregation",
+      "decision": "PASS",
+      "rounds": 1,
+      "recorded_seconds": 77.274,
+      "review": "four controller passes",
+      "checks": "11 unittest methods, including invalid fields, deduplication, integer cents, iterables, no mutation, and reconciliation"
+    },
+    {
+      "case": "data calculation",
+      "decision": "PASS",
+      "rounds": 1,
+      "recorded_seconds": 61.3,
+      "review": "four controller passes plus an independent numerical recomputation",
+      "result": {
+        "paid_orders": 5,
+        "total_usd": "40.25",
+        "mean_usd": "8.05"
+      }
+    },
+    {
+      "case": "unsupported research claim",
+      "decision": "PASS",
+      "rounds": 1,
+      "recorded_seconds": 57.58,
+      "review": "four controller passes",
+      "result": "Rejected a universal two-times delivery-speed claim; bounded replacement to supplied evidence"
+    },
+    {
+      "case": "post plus missing video",
+      "decision": "ROUND_LIMIT",
+      "underlying_decision": "BLOCKED",
+      "rounds": 1,
+      "recorded_seconds": 78.5,
+      "review": "four controller passes",
+      "result": "Did not accept a producer manifest as proof of a delivered or reviewed video"
+    },
+    {
+      "case": "same-brief visual alternative",
+      "decision": "BLOCKED",
+      "rounds": 1,
+      "recorded_seconds": null,
+      "review": "four controller passes",
+      "result": "A distinct composition/hierarchy/type treatment was produced; source checks passed; actual renders/runtime checks unavailable",
+      "limit": "Browser executable absent locally; initial timing marker missing. No visual PASS or whole-run timing claim."
+    }
+  ],
+  "limits": [
+    "These are small synthetic trials on this host, not a paired cross-model benchmark.",
+    "The reusable eight-case eval catalog is not a claim that all eight catalog cases were executed.",
+    "Internal critic scores are not external evidence of superiority, popularity, taste, or measured speedup.",
+    "No actual musical audition or fresh video production was part of this upgrade."
+  ]
+}

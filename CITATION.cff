@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use or discuss Gauntlet Loop, please credit Jeferson Propheta and link to this repository."
+message: "If you use or discuss JP Proofcraft, please credit Jeferson Propheta and link to this repository."
 type: software
-title: "Gauntlet Loop"
+title: "JP Proofcraft"
 abstract: "An agent skill that builds, reviews, and repairs deliverables using four critics, evidence, and explicit round, time, and cost limits."
 authors:
   - family-names: "Propheta"
     given-names: "Jeferson"
     website: "https://github.com/jpnulls"
-version: "1.1.1"
+version: "2.0.0"
 date-released: 2026-12-05
 repository-code: "https://github.com/jpnulls/gauntlet-loop"
 url: "https://jpnulls.github.io/gauntlet-loop/"
@@ -16,6 +16,7 @@ license:
   - MIT
 keywords:
   - agent skills
+  - multipurpose workflows
   - design review
   - quality assurance
   - evidence-based evaluation

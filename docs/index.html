@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A practical guide to Gauntlet Loop. Install the skill, choose a round limit, and build a prompt for four focused critics.">
+  <meta name="description" content="A practical guide to JP Proofcraft. Start a task, choose optional limits, and review the result with four task-specific critics.">
   <meta name="theme-color" content="#f7f7f4">
-  <title>How to use Gauntlet Loop</title>
+  <title>How to use JP Proofcraft</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23282827'/%3E%3Cpath d='M23 13a8 8 0 1 0 0 7M23 8v6h-6' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -91,7 +91,7 @@
     .field-label { display: block; font-size: 14px; font-weight: 550; margin-bottom: 6px; }
     .field-label .optional { font-size: 12px; color: var(--muted); font-weight: 400; }
     .budget-row .small { margin-bottom: 0; }
-    input[type="number"], input[type="text"], textarea { width: 100%; border: 1px solid #818b77; border-radius: 7px; background: #fff; color: var(--ink); padding: 12px 13px; line-height: 1.5; }
+    input[type="number"], input[type="text"], textarea, select { width: 100%; min-width: 0; border: 1px solid #818b77; border-radius: 7px; background: #fff; color: var(--ink); padding: 12px 13px; line-height: 1.5; }
     input[type="number"] { font-size: 14px; }
     input::placeholder, textarea::placeholder { color: #73796e; opacity: 1; }
     textarea { resize: vertical; min-height: 98px; font-size: 15px; }
@@ -101,7 +101,8 @@
     details { margin-top: 15px; }
     summary { font-size: 13px; min-height: 36px; padding-block: 6px; color: var(--muted); width: fit-content; }
     .extra { display: grid; gap: 17px; padding-block: 16px 8px; }
-    .extra input { font-size: 14px; }
+    .extra > div { min-width: 0; }
+    .extra input, .extra select { font-size: 14px; }
     .defaults { display: flex; flex-wrap: wrap; gap: 7px 18px; font-size: 12px; color: var(--accent); margin-block: 19px 22px; }
     .defaults span { display: flex; gap: 6px; align-items: center; }
     .defaults svg { width: 13px; height: 13px; }
@@ -173,7 +174,7 @@
       .field-label { font-size: 13px; }
       .field-label .optional { display: block; }
       .budget-row .small { font-size: 12px; }
-      input[type="number"], input[type="text"], textarea { font-size: 16px; }
+      input[type="number"], input[type="text"], textarea, select { font-size: 16px; }
       .prompt-shell { padding: 17px; }
       .prompt-shell pre { font-size: 12px; line-height: 1.85; }
       .critic { grid-template-columns: 96px 1fr; gap: 16px; }
@@ -203,9 +204,9 @@
 <body>
   <a class="skip" href="#main">Skip to guide</a>
   <header class="topbar wrap">
-    <a class="brand" href="https://github.com/jpnulls/gauntlet-loop" aria-label="Gauntlet Loop on GitHub">
+    <a class="brand" href="https://github.com/jpnulls/gauntlet-loop" aria-label="JP Proofcraft on GitHub">
       <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M20 11.5a6.7 6.7 0 1 0 0 6M20 7v5h-5" stroke="#f7f7f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Gauntlet Loop
+      JP Proofcraft
     </a>
     <nav class="nav" aria-label="Main navigation">
       <span class="current" aria-current="page">Usage guide</span>
@@ -216,9 +217,9 @@
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="title">
       <div>
-        <p class="eyebrow">A practical guide</p>
-        <h1 id="title">How to use<br>Gauntlet Loop.</h1>
-        <p class="intro">Give your agent a goal and a limit. Four critics review the work and guide the next correction.</p>
+        <p class="eyebrow">A practical guide to version 2.0</p>
+        <h1 id="title">How to use<br>JP Proofcraft.</h1>
+        <p class="intro">Start with a goal. Four critics adapt to your task and guide each repair. Continue until pass, or choose a limit.</p>
         <a class="button" href="#start">Build your prompt <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <figure class="target" aria-label="Default quality target: at least 9 out of 10 from every critic">
@@ -230,15 +231,15 @@
     </section>
 
     <section id="demo" class="section" aria-labelledby="demo-title">
-      <div class="section-heading"><span class="step" aria-hidden="true">40s</span><h2 id="demo-title">Watch<br> the workflow.</h2></div>
+      <div class="section-heading"><span class="step" aria-hidden="true">40s</span><h2 id="demo-title">See the<br> original workflow.</h2></div>
       <figure class="film">
-        <video controls playsinline preload="none" poster="assets/demo-poster.jpg" width="1920" height="1080" aria-label="Gauntlet Loop workflow walkthrough" aria-describedby="demo-caption">
+        <video controls playsinline preload="none" poster="assets/demo-poster.jpg" width="1920" height="1080" aria-label="Legacy Gauntlet Loop 1.x workflow illustration" aria-describedby="demo-caption">
           <source src="assets/gauntlet-loop-demo.mp4?v=3" type="video/mp4">
           <track kind="captions" src="assets/demo-en.vtt" srclang="en" label="English">
-          <a href="assets/gauntlet-loop-demo.mp4?v=3">Download the Gauntlet Loop demo.</a>
+          <a href="assets/gauntlet-loop-demo.mp4?v=3">Download the legacy Gauntlet Loop film.</a>
         </video>
         <figcaption class="small" id="demo-caption">
-          The default is until all four critics pass. This walkthrough shows an optional two-round budget. The scores shown are targets, not recorded run results. All instructions appear on screen; sound is optional.
+          Legacy Gauntlet Loop 1.x illustration, using the former name and a fictional example. The film shows an optional two-round budget; the default remains until pass. It is not a live run or a full demonstration of version 2.0. Use the current invocation below. Sound is optional.
           <span class="film-links"><a href="assets/gauntlet-loop-demo.mp4?v=3" download>Download video</a><a href="assets/demo-en.srt" download>English captions</a><a href="https://github.com/jpnulls/gauntlet-loop/tree/main/demo">Production source &amp; credits</a></span>
         </figcaption>
       </figure>
@@ -249,10 +250,10 @@
       <div>
         <p class="body-text">Run this command in your project folder, then choose your agent.</p>
         <div class="command">
-          <code id="install-command">npx skills add jpnulls/gauntlet-loop --skill gauntlet-loop</code>
+          <code id="install-command">npx skills add jpnulls/gauntlet-loop --skill jp-proofcraft</code>
           <button class="copy" type="button" id="copy-install" aria-label="Copy install command" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M12 4V3H3v9h1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Copy</button>
         </div>
-        <p class="small install-note">Already installed? Ask your agent to use <code>$gauntlet-loop</code>.<br>Your client may use <code>/gauntlet-loop</code> or the name in plain text. <a href="https://github.com/jpnulls/gauntlet-loop#install">Installation details</a></p>
+        <p class="small install-note">Already installed? Ask your agent to use <code>JP Proofcraft</code>.<br>The skill name is <code>jp-proofcraft</code>; your client may support <code>@</code>, <code>$</code>, or <code>/</code> invocation. <a href="https://github.com/jpnulls/gauntlet-loop#install">Installation details</a></p>
       </div>
     </section>
 
@@ -286,9 +287,25 @@
             <textarea id="goal" rows="3" required aria-describedby="goal-help goal-error">Improve this product page so visitors understand the offer and start a trial.</textarea>
             <p id="goal-error" class="error" aria-live="polite"></p>
             <details>
-              <summary>Add an audience or requirements</summary>
+              <summary>Add context, a task profile, or requirements</summary>
               <div class="extra">
                 <div><label class="field-label" for="audience">Who is it for?</label><input id="audience" type="text" placeholder="For example, small business owners"></div>
+                <div><label class="field-label" for="profile">Task profile <span class="optional">(optional)</span></label><select id="profile">
+                  <option value="auto">Choose from my task</option>
+                  <option value="visual">Interfaces and visual design</option>
+                  <option value="code">Code, backend, and automation</option>
+                  <option value="research">Research and decision support</option>
+                  <option value="data">Data, calculations, and spreadsheets</option>
+                  <option value="communication">Communication and marketing</option>
+                  <option value="documents">Documents, presentations, and operational plans</option>
+                  <option value="media">Video, audio, and explanatory media</option>
+                </select></div>
+                <div id="direction-group"><label class="field-label" for="direction">Visual direction <span class="optional">(only for visual deliverables)</span></label><select id="direction" aria-describedby="direction-help">
+                  <option value="auto">Choose from the brief</option>
+                  <option value="preserve">Preserve the existing identity</option>
+                  <option value="evolve">Evolve the current direction</option>
+                  <option value="explore">Explore a distinct direction</option>
+                </select><p id="direction-help" class="small install-note">Exploration compares a few brief concepts, then builds one. It does not add motion or change a brand by default.</p></div>
                 <div><label class="field-label" for="requirements">What must stay, be included, or be avoided?</label><textarea id="requirements" rows="2" placeholder="For example, preserve pricing, features, and brand colors."></textarea></div>
               </div>
             </details>
@@ -302,16 +319,16 @@
 
         <div class="prompt-shell">
           <div class="prompt-header"><h3>Copy this prompt into your agent</h3><button class="copy" type="button" id="copy-prompt" hidden>Copy prompt</button></div>
-          <pre id="prompt" tabindex="0" aria-label="Generated prompt">Use $gauntlet-loop.
+          <pre id="prompt" tabindex="0" aria-label="Generated prompt">Use JP Proofcraft.
 
 Goal: Improve this product page so visitors understand the offer and start a trial.
-Design: AAA craft, with a distinctive direction and purposeful motion.
+Quality: AAA craft appropriate to this task. Define concrete acceptance conditions before building.
 Budget: Continue until all four critics pass.
 Quality bar: At least 9/10 from every critic, with all required checks passed.
 
 Use English throughout. Ask only for missing essentials.</pre>
         </div>
-        <p class="small prompt-help">Attach your project, content, or references in the same conversation. Your agent asks for anything essential that is missing.</p>
+        <p class="small prompt-help">Attach your project, content, or references in the same conversation. Your agent resolves essential gaps, selects task-specific checks, and starts working. <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/references/task-profiles.md">See the seven task profiles</a>.</p>
         <noscript><p>The example prompt works without JavaScript. To customize it, copy the text and edit the goal, budget, and requirements in your agent.</p></noscript>
       </div>
     </section>
@@ -320,10 +337,10 @@ Use English throughout. Ask only for missing essentials.</pre>
       <div class="section-heading"><span class="step" aria-hidden="true">03</span><h2 id="critics-title">Know what<br> gets reviewed.</h2></div>
       <div>
         <dl class="critic-list">
-          <div class="critic"><dt>Design</dt><dd>Does the work look considered, distinctive, and consistent?</dd></div>
-          <div class="critic"><dt>Content</dt><dd>Does it give the audience accurate, complete, useful information?</dd></div>
-          <div class="critic"><dt>Language</dt><dd>Does the English sound clear, natural, and right for the reader?</dd></div>
-          <div class="critic"><dt>Visual QA</dt><dd>Does the result display correctly and remain usable in the required conditions?</dd></div>
+          <div class="critic"><dt>Design</dt><dd>Does the solution have the right structure for its purpose, from code architecture to visual composition?</dd></div>
+          <div class="critic"><dt>Content</dt><dd>Does the result fulfill the task with correct, complete, useful content?</dd></div>
+          <div class="critic"><dt>Language</dt><dd>Are the wording, terminology, labels, or code names clear and faithful to their meaning?</dd></div>
+          <div class="critic"><dt>Verification</dt><dd>Does the delivered behavior, calculation, source support, or format hold up? Visual work also receives Visual QA.</dd></div>
         </dl>
         <div class="approval">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.4"/><path d="m6 10 3 3 5-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -344,10 +361,10 @@ Use English throughout. Ask only for missing essentials.</pre>
   </main>
 
   <footer class="footer wrap">
-    <p>Gauntlet Loop by <a href="https://github.com/jpnulls">Jeferson Propheta</a></p>
+    <p>JP Proofcraft by <a href="https://github.com/jpnulls">Jeferson Propheta</a></p>
     <nav aria-label="Further reading">
-      <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/gauntlet-loop/SKILL.md">Skill instructions</a>
-      <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/gauntlet-loop/references/sources.md">Sources &amp; credits</a>
+      <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/SKILL.md">Skill instructions</a>
+      <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/references/sources.md">Sources &amp; credits</a>
     </nav>
   </footer>
   <div id="notice" class="notice" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -359,6 +376,23 @@ Use English throughout. Ask only for missing essentials.</pre>
       const minutes = document.getElementById('minutes');
       const audience = document.getElementById('audience');
       const requirements = document.getElementById('requirements');
+      const profile = document.getElementById('profile');
+      const direction = document.getElementById('direction');
+      const nonvisualProfiles = new Set(['code', 'research', 'data', 'communication']);
+      const profileNames = {
+        visual: 'Interfaces and visual design',
+        code: 'Code, backend, and automation',
+        research: 'Research and decision support',
+        data: 'Data, calculations, and spreadsheets',
+        communication: 'Communication and marketing',
+        documents: 'Documents, presentations, and operational plans',
+        media: 'Video, audio, and explanatory media'
+      };
+      const directions = {
+        preserve: 'Preserve the existing identity and familiar behavior; repair concrete defects.',
+        evolve: 'Evolve the current direction while retaining recognizable identity.',
+        explore: 'Explore a task-specific direction. Compare compact concepts, then build one candidate.'
+      };
       const prompt = document.getElementById('prompt');
       const notice = document.getElementById('notice');
       const notes = {
@@ -379,6 +413,10 @@ Use English throughout. Ask only for missing essentials.</pre>
       }
       function update() {
         const mode = form.elements.mode.value;
+        const allowVisualDirection = !nonvisualProfiles.has(profile.value);
+        document.getElementById('direction-group').hidden = !allowVisualDirection;
+        direction.disabled = !allowVisualDirection;
+        if (!allowVisualDirection) direction.value = 'auto';
         const validTime = minutes.validity.valid;
         const validGoal = Boolean(goal.value.trim());
         const modeNote = document.getElementById('mode-note');
@@ -387,9 +425,11 @@ Use English throughout. Ask only for missing essentials.</pre>
         document.getElementById('goal-error').textContent = validGoal ? '' : 'Add a goal before copying your prompt.';
         minutes.setAttribute('aria-invalid', String(!validTime));
         goal.setAttribute('aria-invalid', String(!validGoal));
-        const lines = ['Use $gauntlet-loop.', '', `Goal: ${goal.value.trim() || '[Add your goal]'}`];
+        const lines = ['Use JP Proofcraft.', '', `Goal: ${goal.value.trim() || '[Add your goal]'}`];
         if (audience.value.trim()) lines.push(`Audience: ${audience.value.trim()}`);
-        lines.push('Design: AAA craft, with a distinctive direction and purposeful motion.');
+        if (profileNames[profile.value]) lines.push(`Task profile: ${profileNames[profile.value]}.`);
+        if (allowVisualDirection && directions[direction.value]) lines.push(`Visual direction: ${directions[direction.value]}`);
+        lines.push('Quality: AAA craft appropriate to this task. Define concrete acceptance conditions before building.');
         let budget = budgets[mode];
         if (minutes.value && validTime) budget += `; at most ${Number(minutes.value)} minutes for the entire run`;
         lines.push(`Budget: ${budget}.`);

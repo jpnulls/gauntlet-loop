@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draftlight — visual reference</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #131222; color: #f5f3ff; font-family: Arial, sans-serif; line-height: 1.6; }
+    .wrap { width: min(1040px, calc(100% - 40px)); margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+    .brand { font-size: 20px; font-weight: 700; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #f3d987; outline-offset: 5px; }
+    .hero { text-align: center; padding: 80px 20px 64px; }
+    .badge { display: inline-block; padding: 6px 15px; border: 1px solid #8b7fd7; border-radius: 999px; color: #d2c9ff; font-size: 14px; }
+    h1 { max-width: 760px; margin: 22px auto; font-size: clamp(36px, 6vw, 64px); line-height: 1.08; letter-spacing: -2px; }
+    .hero p { max-width: 610px; margin: 0 auto 28px; color: #d2cce8; font-size: 19px; }
+    .button { display: inline-block; background: #bbacff; color: #18112c; border-radius: 10px; padding: 13px 22px; font-weight: 700; text-decoration: none; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 20px 0 64px; }
+    .card { background: #211f36; border: 1px solid #48435f; border-radius: 20px; padding: 28px; }
+    .card h2 { margin-top: 0; font-size: 21px; }
+    .card p { color: #d2cce8; }
+    .price { text-align: center; border-top: 1px solid #48435f; padding: 42px 20px 60px; }
+    .price strong { display: block; font-size: 38px; }
+    footer { border-top: 1px solid #48435f; padding: 24px 0; color: #c3bbd9; font-size: 14px; }
+    @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } .hero { padding: 48px 0; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><span class="brand">Draftlight</span><a href="#trial">Trial details</a></header>
+    <main>
+      <section class="hero">
+        <span class="badge">For independent designers</span>
+        <h1>A place for your project notes.</h1>
+        <p>Keep notes together, organize them with tags, and export them as Markdown from a desktop web app.</p>
+        <a class="button" href="#trial">Explore the 14-day trial</a>
+      </section>
+      <section class="cards" aria-label="Features">
+        <article class="card"><h2>Project notes</h2><p>Keep the notes that belong to each project together.</p></article>
+        <article class="card"><h2>Tags</h2><p>Organize notes with labels that make sense for your work.</p></article>
+        <article class="card"><h2>Markdown export</h2><p>Export your notes in a familiar text format.</p></article>
+      </section>
+      <section class="price" id="trial"><h2>Start with a 14-day trial</h2><strong>$12 / month</strong><p>Fictional prototype. No signup or payment service is connected.</p></section>
+    </main>
+    <footer>Draftlight · Fictional design exercise</footer>
+  </div>
+</body>
+</html>

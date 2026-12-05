@@ -2,7 +2,7 @@
 
 This is planned evaluation work. The [validation record](validation.md) describes what has actually been checked. Passing verifier tests and reviewing the instructions establish useful foundations; they do not establish superior results across projects, models, or hosts.
 
-The next goal is to demonstrate reliable improvement on existing interfaces and their copy, within explicit budgets. Broader claims should grow with the evidence.
+Version 2 adds seven task profiles, typed per-deliverable coverage, and explicit visual direction. Small backend, data, research, communication, and negative-evidence trials are recorded. The next goal is paired outcome evaluation across these domains, with actual visual rendering and human taste review where relevant. Broader claims should grow with that evidence.
 
 ## 1. Run a small paired pilot
 
@@ -14,7 +14,7 @@ Start with three public, reproducible tasks:
 | Repair a dashboard flow | Working filters, understandable loading/empty/error states, preserved data and interactions. |
 | Improve technical onboarding | Accurate instructions, a successful first-use path, clear English, accessible rendered documentation. |
 
-For each task, compare ordinary agent work with Gauntlet using the same starting revision, brief, model, tools, acceptance conditions, and whole-run budget. Use separate fresh contexts. Record exact host/model versions when available and disclose anything unknown. Do not tune the brief or acceptance conditions after seeing which output wins.
+For each task, compare ordinary agent work with Proofcraft using the same starting revision, brief, model, tools, acceptance conditions, and whole-run budget. Use separate fresh contexts. Record exact host/model versions when available and disclose anything unknown. Do not tune the brief or acceptance conditions after seeing which output wins.
 
 Preserve both artifacts, failures, elapsed time including setup/review, and measured tokens/cost when available. Unavailable telemetry stays unknown. Repeat ambiguous or variable cases before claiming a benefit. Publish pilot findings with their limits; expand coverage where the evidence calls for it.
 
@@ -24,7 +24,7 @@ Preserve both artifacts, failures, elapsed time including setup/review, and meas
 
 Use executable or directly observed checks for factual requirements, preserved behavior, accessibility failures, and broken flows. Keep those results beside the actual artifacts.
 
-For design and language, compare anonymized A/B outputs in varied order. Use independent reviewers and human feedback; record disagreements. Gauntlet's own four scores describe its run and should not serve as the sole external evidence that it improved the work. A beautiful output with a broken required interaction remains a failure.
+For design and language, compare anonymized A/B outputs in varied order. Use independent reviewers and human feedback; record disagreements. Proofcraft's own four scores describe its run and should not serve as the sole external evidence that it improved the work. A beautiful output with a broken required interaction remains a failure.
 
 Report task acceptance, unresolved defects, elapsed time, available cost, and blind preferences separately. Numerical speed or token-saving claims need equivalent coverage and measured baselines.
 

@@ -1,0 +1,10 @@
+order_id,amount,unit,status
+A01,1250,cents,paid
+A01,1250,cents,paid
+A02,20,USD,paid
+A03,500,cents,refunded
+A04,0,USD,paid
+A05,975,cents,paid
+A05,975,cents,paid
+A06,30,USD,pending
+A07,-2,USD,paid

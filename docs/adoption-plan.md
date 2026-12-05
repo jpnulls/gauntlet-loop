@@ -6,7 +6,7 @@ Owner: **Jeferson Propheta (@jpnulls)**. Sources checked on **2026-12-04**. This
 
 Start with **improving an existing interface and its copy within a chosen budget, with evidence of what changed**. That is a concrete first use case for Gauntlet's broader workflow.
 
-Use **Gauntlet Loop by JP** consistently. The [earlier Gauntlet Loop project](https://github.com/robonuggets/gauntlet-loop) credits Matt Shumer for the underlying technique. Explain this implementation's contributions: four defined review dimensions, explicit budgets, evidence records, selective capabilities, and honest stopping outcomes. Preserve the [upstream attribution](../skills/gauntlet-loop/references/sources.md).
+Use **JP Proofcraft by JP** consistently. The [earlier JP Proofcraft project](https://github.com/robonuggets/gauntlet-loop) credits Matt Shumer for the underlying technique. Explain this implementation's contributions: four defined review dimensions, explicit budgets, evidence records, selective capabilities, and honest stopping outcomes. Preserve the [upstream attribution](../skills/jp-proofcraft/references/sources.md).
 
 The [visual guide](https://jpnulls.github.io/gauntlet-loop/), workflow film, [creator kit](creator-kit.md), and [public examples](../examples/) are available. The next demonstration should show an **observed result**: the starting project, one real defect, the repair, the working result, elapsed time, and remaining issues. Label edited timing. Keep the existing film as the usage explanation.
 

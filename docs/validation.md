@@ -1,5 +1,33 @@
 # Validation record
 
+## JP Proofcraft 2.0.0 · 2026-12-05
+
+The upgrade responds to a launch-copy test that produced accurate but overly procedural text. The audit found material-intake ambiguity, visual-centric criteria, mixed-artifact evidence gaps, and mechanical coverage omissions. These were repaired in the workflow and schema-2 verifier.
+
+### Mechanical verification
+
+**69 tests pass**: the prior 42 and 27 focused regressions. New checks cover primary deliverables in snapshots, typed obligations for every declared output, required reviewer evidence, check evidence types, missing/duplicate/unknown coverage, major-finding/score contradictions, and recorded time/cost limits. An independent code review also found a valid test-only nonvisual case was incorrectly blocked; it was fixed with a regression. Rendered work still requires screenshot evidence. Schema-1 reports remain readable with a limitations warning.
+
+The skill format validator passed. The guide's generated prompt was checked for default until-pass behavior, optional caps, nonvisual profiles without visual-direction instructions, explicit exploration, and invalid-input handling. Local browser rendering could not run because the browser executable was unavailable; no browser-render pass is claimed for this upgrade.
+
+### Behavioral observations
+
+| Trial | Observed result |
+| --- | --- |
+| Ambiguous launch request + defaults | Asked for audience, channel, intended action, and demo format before producing artifacts. |
+| Defined launch post + storyboard | Delivered both requested text artifacts; one evaluated candidate, PASS. |
+| Backend aggregation | Correctly handled malformed rows, first-valid deduplication, pending/paid rows, and exact integer cents; 11 focused test methods passed. |
+| Data calculation | Five paid orders, USD 40.25 total, USD 8.05 mean; independently recomputed. |
+| Research claim | Rejected the unsupported claim that every software team achieves double speed. |
+| Post + unavailable video | Whole bundle remained unverified: ROUND_LIMIT with underlying BLOCKED. |
+| Same-brief visual alternative | Changed composition, hierarchy, and typography; source checks passed, but visual/runtime acceptance remained BLOCKED without renders. |
+
+See the [artifacts and measured records](../examples/v2-validation/README.md). These are bounded synthetic trials, mostly with four disclosed controller passes; they are not a paired benchmark or evidence that all hosts, domains, or outcomes are equally strong. The eight-case catalog provides reusable future tests, not eight claimed passes. Timing is available for most runs; the visual trial's missing initial marker is disclosed rather than reconstructed. Cost telemetry was unavailable.
+
+## Historical validation
+
+The records below describe earlier Gauntlet Loop versions. Their names, test counts, and examples are preserved as history.
+
 Reviewed on **December 4–5, 2026**. This record separates instruction review, executable checks, and browser observations. It does not establish a universal quality score or a measured speedup.
 
 ## Skill 1.1.1
