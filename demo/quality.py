@@ -2,18 +2,38 @@
 from pathlib import Path
 import hashlib
 import json
+import os
 import re
 import struct
 import subprocess
+import textwrap
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent
-FILM = ROOT / 'gauntlet-loop-demo.mp4'
+FILM = ROOT / 'jp-proofcraft-demo.mp4'
 OUT = ROOT / 'out'
 OUT.mkdir(exist_ok=True)
+SOURCE = Path(os.environ.get('DEMO_AUDIO_SOURCE', ROOT.parent / 'docs/assets/jp-proofcraft-demo.mp4')).resolve()
+APPROVED_ORIGINAL_SHA256 = '8f651b24ef52556627243684d30674a9dc4981f8fd122836438b3ee44ac626d4'
+APPROVED_AUDIO_SHA256 = 'd5181671ed5765298d9656cf4bad3c77a84af6c8bc138ab36cdc1d06934b3f62'
+COVER = ROOT / 'jp-proofcraft-demo-cover.png'
+POSTER = ROOT / 'jp-proofcraft-demo-poster.jpg'
 
 def run(args):
     return subprocess.run(args, check=True, capture_output=True, text=True)
+
+def audio_hash(file):
+    # ADTS stores the copied AAC packets outside either MP4 container. Equal
+    # hashes prove the encoded score was preserved without another generation.
+    result = subprocess.run(
+        ['ffmpeg', '-v', 'error', '-i', str(file), '-map', '0:a:0', '-c', 'copy', '-f', 'adts', '-'],
+        check=True, capture_output=True).stdout
+    return hashlib.sha256(result).hexdigest()
+
+source_audio_hash = audio_hash(SOURCE)
+delivered_audio_hash = audio_hash(FILM)
+assert source_audio_hash == APPROVED_AUDIO_SHA256, 'The soundtrack differs from the approved public score.'
+assert source_audio_hash == delivered_audio_hash, 'The encoded audio stream changed.'
 
 probe = json.loads(run(['ffprobe', '-v', 'error', '-show_format', '-show_streams', '-of', 'json', str(FILM)]).stdout)
 video = next(s for s in probe['streams'] if s['codec_type'] == 'video')
@@ -22,6 +42,7 @@ assert (video['width'], video['height']) == (1920, 1080)
 assert video['r_frame_rate'] == '24/1'
 assert int(video['nb_frames']) == 960
 assert video['pix_fmt'] == 'yuv420p'
+assert video['color_space'] == 'bt709' and video['color_range'] == 'tv'
 assert abs(float(probe['format']['duration']) - 40) < .05
 assert int(audio['sample_rate']) == 48000 and audio['channels'] == 2
 
@@ -71,15 +92,32 @@ sheet.save(OUT/'contact-sheet.png')
 
 run(['ffmpeg', '-y', '-v', 'error', '-ss', '36', '-i', str(FILM), '-frames:v', '1', str(OUT/'cover-source.png')])
 cover = Image.open(OUT/'cover-source.png').convert('RGB').resize((1280,720), Image.Resampling.LANCZOS)
-cover.save(ROOT/'cover.png', optimize=True)
-cover.save(ROOT/'poster.jpg', quality=91, optimize=True)
-assert (ROOT/'cover.png').stat().st_size < 1_000_000
+cover.save(COVER, optimize=True)
+cover.save(POSTER, quality=91, optimize=True)
+assert COVER.stat().st_size < 1_000_000
 
-srt = (ROOT/'subtitles_en.srt').read_text()
+timeline = json.loads((OUT/'timeline.json').read_text())
+
+def stamp(seconds):
+    milliseconds = round(seconds * 1000)
+    hours, milliseconds = divmod(milliseconds, 3_600_000)
+    minutes, milliseconds = divmod(milliseconds, 60_000)
+    seconds, milliseconds = divmod(milliseconds, 1000)
+    return f'{hours:02}:{minutes:02}:{seconds:02},{milliseconds:03}'
+
+end = 0
+for item in timeline['captions']:
+    assert end <= item['t0'] < item['t1'] <= timeline['duration']
+    end = item['t1']
+srt = '\n\n'.join(
+    f"{i+1}\n{stamp(item['t0'])} --> {stamp(item['t1'])}\n" + '\n'.join(textwrap.wrap(item['text'], width=72))
+    for i, item in enumerate(timeline['captions'])) + '\n'
+(ROOT/'jp-proofcraft-demo-en.srt').write_text(srt)
 vtt = 'WEBVTT\n\n' + re.sub(r'(\d{2}:\d{2}:\d{2}),(\d{3})', r'\1.\2', srt)
-(ROOT/'subtitles_en.vtt').write_text(vtt)
+(ROOT/'jp-proofcraft-demo-en.vtt').write_text(vtt)
 
 result = {
+    'revision': 'jp-proofcraft-rebrand-2.0.1',
     'film': FILM.name,
     'duration_seconds': float(probe['format']['duration']),
     'resolution': [1920,1080], 'fps': 24, 'frames': int(video['nb_frames']),
@@ -92,10 +130,26 @@ result = {
     'reading_holds_passed': len(reading['rows']),
     'reading_rule': reading['rule'],
     'film_bytes': FILM.stat().st_size,
-    'cover_bytes': (ROOT/'cover.png').stat().st_size,
+    'cover_bytes': COVER.stat().st_size,
     'sha256': hashlib.sha256(FILM.read_bytes()).hexdigest(),
-    'review_limit': 'Frame sheets and transitions were visually reviewed; continuous audiovisual playback was not independently observed in this environment.'
+    'audio_preservation': {
+        'approved_original_git_blob_sha1': 'f936e683672138ebb1c355eb9a1d361a1733c86f',
+        'approved_original_film_sha256': APPROVED_ORIGINAL_SHA256,
+        'input_film': os.path.relpath(SOURCE, ROOT),
+        'input_film_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
+        'method': 'FFmpeg stream copy; SHA-256 of extracted ADTS AAC streams',
+        'source_audio_sha256': source_audio_hash,
+        'delivered_audio_sha256': delivered_audio_hash,
+        'encoded_audio_unchanged': True,
+        'music_regenerated': False
+    },
+    'source_sha256': {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
+                      for name in ['film.js', 'timeline.js', 'render.cjs', 'build.sh', 'quality.py']},
+    'rebuild_command': 'sh build.sh',
+    'captions': {'count': len(timeline['captions']), 'source': 'timeline.js', 'validated_timing': True},
+    'review_limit': 'Automated encoding, timing, and audio-preservation checks. Continuous audiovisual playback and an independent listening assessment were not performed.',
+    'visual_review': {'status': 'pending', 'contact_sheet': 'out/contact-sheet.png', 'final_frame': 'out/cover-source.png'}
 }
-(ROOT/'validation.json').write_text(json.dumps(result, indent=2)+'\n')
+(ROOT/'jp-proofcraft-demo-validation.json').write_text(json.dumps(result, indent=2)+'\n')
 print(json.dumps(result, indent=2))
 

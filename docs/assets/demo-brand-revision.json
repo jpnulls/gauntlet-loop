@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-05",
+  "product": "JP Proofcraft",
+  "skill_version": "2.0.1",
+  "scope": "Current branding, invocation, default loop explanation, critics, captions, cover and poster; no skill behavior change.",
+  "film": "jp-proofcraft-demo.mp4",
+  "sha256": "dbf5a93e338fcdf59aff101baebf19e6660c9726687337d074574901d66907a8",
+  "previous_film_sha256": "8f651b24ef52556627243684d30674a9dc4981f8fd122836438b3ee44ac626d4",
+  "audio_stream_unchanged": true,
+  "aac_adts_sha256": "d5181671ed5765298d9656cf4bad3c77a84af6c8bc138ab36cdc1d06934b3f62",
+  "validation": "demo-validation.json",
+  "canonical_brand": "JP Proofcraft",
+  "canonical_skill_selector": "jp-proofcraft",
+  "repository_address_retained": "jpnulls/gauntlet-loop",
+  "guide_address_retained": "https://jpnulls.github.io/gauntlet-loop/",
+  "compatibility_aliases_refreshed": [
+    "gauntlet-loop-demo.mp4",
+    "demo-cover.png",
+    "demo-poster.jpg",
+    "demo-en.srt",
+    "demo-en.vtt"
+  ],
+  "historical_evidence": "Unchanged; former guide preview moved to docs/archive/gauntlet-loop-1x/ with a historical label.",
+  "checks": [
+    "Exact original public film matched before audio copying",
+    "Source, timeline and captions use current invocation",
+    "All six scene frames inspected",
+    "Final encoded contact sheet and closing installation frame inspected",
+    "62 text reading holds passed",
+    "Full decode clean; 960 frames; 40 seconds; faststart",
+    "AAC stream fingerprint unchanged"
+  ],
+  "limitations": [
+    "Illustrative workflow, not a recorded agent run",
+    "No independent continuous playback or listening judgment in offline production review"
+  ],
+  "independent_documentation_review": {
+    "local_repository_targets_checked": 65,
+    "missing_targets": 0,
+    "cover_current_brand_and_selector": true,
+    "validation_hash_matches_current_video": true
+  }
+}

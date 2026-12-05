@@ -130,7 +130,7 @@
     .status { display: inline-block; font: 11px/1.5 var(--mono); padding: 3px 6px; background: #fff; border-radius: 4px; color: var(--accent); margin-right: 4px; }
     .footer { padding-block: 25px 34px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
     .footer p { margin: 0; }
-    .footer nav { display: flex; gap: 22px; }
+    .footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
     .footer a { text-decoration: none; }
     .notice { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 11px 18px; border-radius: 8px; background: var(--ink); color: white; font-size: 13px; box-shadow: 0 5px 20px #0002; max-width: calc(100% - 32px); z-index: 20; }
     .notice:empty { display: none; }
@@ -217,7 +217,7 @@
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="title">
       <div>
-        <p class="eyebrow">A practical guide to version 2.0</p>
+        <p class="eyebrow">A practical guide to version 2.0.1</p>
         <h1 id="title">How to use<br>JP Proofcraft.</h1>
         <p class="intro">Start with a goal. Four critics adapt to your task and guide each repair. Continue until pass, or choose a limit.</p>
         <a class="button" href="#start">Build your prompt <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -231,16 +231,16 @@
     </section>
 
     <section id="demo" class="section" aria-labelledby="demo-title">
-      <div class="section-heading"><span class="step" aria-hidden="true">40s</span><h2 id="demo-title">See the<br> original workflow.</h2></div>
+      <div class="section-heading"><span class="step" aria-hidden="true">40s</span><h2 id="demo-title">See the<br> workflow.</h2></div>
       <figure class="film">
-        <video controls playsinline preload="none" poster="assets/demo-poster.jpg" width="1920" height="1080" aria-label="Legacy Gauntlet Loop 1.x workflow illustration" aria-describedby="demo-caption">
-          <source src="assets/gauntlet-loop-demo.mp4?v=3" type="video/mp4">
-          <track kind="captions" src="assets/demo-en.vtt" srclang="en" label="English">
-          <a href="assets/gauntlet-loop-demo.mp4?v=3">Download the legacy Gauntlet Loop film.</a>
+        <video controls playsinline preload="none" poster="assets/jp-proofcraft-demo-poster.jpg" width="1920" height="1080" aria-label="JP Proofcraft workflow illustration" aria-describedby="demo-caption">
+          <source src="assets/jp-proofcraft-demo.mp4" type="video/mp4">
+          <track kind="captions" src="assets/jp-proofcraft-demo-en.vtt" srclang="en" label="English">
+          <a href="assets/jp-proofcraft-demo.mp4">Download the JP Proofcraft film.</a>
         </video>
         <figcaption class="small" id="demo-caption">
-          Legacy Gauntlet Loop 1.x illustration, using the former name and a fictional example. The film shows an optional two-round budget; the default remains until pass. It is not a live run or a full demonstration of version 2.0. Use the current invocation below. Sound is optional.
-          <span class="film-links"><a href="assets/gauntlet-loop-demo.mp4?v=3" download>Download video</a><a href="assets/demo-en.srt" download>English captions</a><a href="https://github.com/jpnulls/gauntlet-loop/tree/main/demo">Production source &amp; credits</a></span>
+          A fictional workflow example using JP Proofcraft. The default is until pass; round and time limits are optional. The film explains the process and current installation command. It is not a recording of a live run or an achieved score. Sound is optional.
+          <span class="film-links"><a href="assets/jp-proofcraft-demo.mp4" download>Download video</a><a href="assets/jp-proofcraft-demo-en.srt" download>English captions</a><a href="https://github.com/jpnulls/gauntlet-loop/tree/main/demo">Production source &amp; credits</a></span>
         </figcaption>
       </figure>
     </section>
@@ -365,6 +365,7 @@ Use English throughout. Ask only for missing essentials.</pre>
     <nav aria-label="Further reading">
       <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/SKILL.md">Skill instructions</a>
       <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/references/sources.md">Sources &amp; credits</a>
+      <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/examples/validation-2026-12-05/README.md">Test results</a>
     </nav>
   </footer>
   <div id="notice" class="notice" role="status" aria-live="polite" aria-atomic="true"></div>

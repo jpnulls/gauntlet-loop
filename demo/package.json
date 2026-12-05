@@ -1,8 +1,8 @@
 {
-  "name": "gauntlet-loop-workflow-film",
-  "version": "1.0.0",
+  "name": "jp-proofcraft-workflow-film",
+  "version": "2.0.1",
   "private": true,
-  "description": "Original Gauntlet Loop workflow walkthrough following Lemo-Opuscar's Swiss Motion Graphics method.",
+  "description": "JP Proofcraft fictional workflow example following Lemo-Opuscar's Swiss Motion Graphics method.",
   "license": "MIT",
   "dependencies": { "@napi-rs/canvas": "0.1.100" },
   "scripts": { "stills": "node render.cjs --stills", "check": "node render.cjs --readcheck", "preview": "node render.cjs --preview", "video": "node render.cjs --video" }

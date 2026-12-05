@@ -1,6 +1,6 @@
-# Gauntlet Loop — workflow walkthrough
+# JP Proofcraft — workflow walkthrough
 
-A 40-second introduction to **Gauntlet Loop by Jeferson Propheta**.
+A 40-second introduction to **JP Proofcraft by Jeferson Propheta**.
 The film uses warm paper, charcoal, sage, large type, and measured motion.
 Every instruction is visible on screen. The original cinematic score combines
 sampled strings and low brass with a deep electronic pulse, concert percussion,
@@ -8,16 +8,17 @@ and a controlled build. Sound is optional
 for understanding the film.
 
 This is a constructed workflow walkthrough, not a recording of an agent run.
-The 9/10 figures are the review target. The two-round, 15-minute limit is an
-example budget. Neither is presented as an observed result.
+The 9/10 figures are the default review target, not achieved scores. Until pass
+is the default; round and time limits are optional. Independent critics depend
+on host support; otherwise the skill discloses four separate review passes.
 
 ## Watch
 
 [Play the 40-second demo in the usage guide](https://jpnulls.github.io/gauntlet-loop/#demo).
 
-- [MP4](../docs/assets/gauntlet-loop-demo.mp4) — 1920 × 1080, 24 fps, H.264/AAC, web faststart.
-- [Cover](../docs/assets/demo-cover.png) and [poster](../docs/assets/demo-poster.jpg) — actual final-film frame, 1280 × 720.
-- [SRT](../docs/assets/demo-en.srt) and [WebVTT](../docs/assets/demo-en.vtt) — English captions.
+- [MP4](../docs/assets/jp-proofcraft-demo.mp4) — 1920 × 1080, 24 fps, H.264/AAC, web faststart.
+- [Cover](../docs/assets/jp-proofcraft-demo-cover.png) and [poster](../docs/assets/jp-proofcraft-demo-poster.jpg) — actual final-film frame, 1280 × 720.
+- [SRT](../docs/assets/jp-proofcraft-demo-en.srt) and [WebVTT](../docs/assets/jp-proofcraft-demo-en.vtt) — English captions.
 - [Validation record](../docs/assets/demo-validation.json) — measured encoding, audio, and reading checks.
 
 Project: [github.com/jpnulls/gauntlet-loop](https://github.com/jpnulls/gauntlet-loop)
@@ -37,27 +38,38 @@ npm install
 python -m pip install -r requirements.txt
 ```
 
-Obtain the official Lemo-Opuscar kit separately. This project used commit
-`439b98af08b04400f8fd8a8dd19cd773c0c96532`:
+Run the current picture-and-caption rebuild from this directory:
 
 ```sh
-git clone https://github.com/lemomo-ai/lemo-opuscar.git ../lemo-opuscar
-git -C ../lemo-opuscar checkout 439b98af08b04400f8fd8a8dd19cd773c0c96532
-LEMO_OPUSCAR_HOME="$(cd ../lemo-opuscar && pwd)" sh build.sh
+sh build.sh
 ```
 
-The public web copy uses 192 kb/s AAC; the source build uses Lemo’s 256 kb/s default. Both retain the same composition and approved picture.
+The build renders the picture with native Skia Canvas, copies the published
+cinematic AAC track without re-encoding it, and validates the resulting MP4.
+It creates captions from `timeline.js`, a cover, a poster, and contact sheets.
+It needs no browser, sample download, Lemo checkout, or API key. The checked-in
+`../docs/assets/jp-proofcraft-demo.mp4` supplies the approved soundtrack.
 
-The build renders the picture, synthesizes the original music and interface
-sounds, runs Lemo's mastering/mux script with no grain, and validates the final
-MP4. It creates the captions, cover, and a contact sheet as well.
+To use another local copy containing that exact approved AAC stream:
 
-The first music build downloads 13 pinned CC0 orchestral recordings from the
-official VSCO 2 Community Edition repository, totaling 9,480,490 bytes. Each is
-verified against a pinned SHA-256 digest and cached under `out/samples/`. Later
-builds reuse that cache. No API key, model download, system installation, or
-browser session is required. Dependency installation, the separate Lemo
-checkout, and the first sample fetch need ordinary package/Git network access.
+```sh
+DEMO_AUDIO_SOURCE=/absolute/path/to/source.mp4 sh build.sh
+```
+
+Validation checks the AAC stream hash, rather than the source film's container
+hash, so the newly branded film can itself supply the same soundtrack.
+The public web audio remains 192 kb/s AAC, 48 kHz stereo.
+
+The original production followed Lemo-Opuscar commit
+`439b98af08b04400f8fd8a8dd19cd773c0c96532`. Its separately obtained
+`core/render/mux.sh` was used for the earlier score mastering. The branding
+rebuild preserves that finished track and uses FFmpeg stream-copy muxing.
+
+`mix.py` remains available for deliberately rebuilding the original score.
+That separate operation downloads 13 pinned CC0 orchestral recordings from
+the official VSCO 2 Community Edition repository on its first run, totaling
+9,480,490 bytes. It verifies each SHA-256 and caches the samples under
+`out/samples/`. It is not part of the default branding rebuild.
 
 ## Edit
 
@@ -105,9 +117,11 @@ intervals, web faststart, loudness, true peak, and text holds. Continuous
 audiovisual playback was not independently observed in the production
 environment; the validation file records that limit.
 
-The [soundtrack revision record](../docs/assets/demo-audio-revision.json)
-records the updated audio measurements and verifies that the approved encoded
-video stream was preserved.
+The historical [soundtrack revision record](../docs/assets/demo-audio-revision.json)
+describes the earlier music update. The current [branding revision record](../docs/assets/demo-brand-revision.json)
+records the new picture, current captions, and preservation of that published audio stream.
+The repository address retains `gauntlet-loop` for compatibility; the product
+name and skill selector are JP Proofcraft and `jp-proofcraft`.
 
 Read [CREDITS.md](CREDITS.md) for source facts, licenses, and attribution.
 

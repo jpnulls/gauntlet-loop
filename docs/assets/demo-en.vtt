@@ -2,24 +2,30 @@ WEBVTT
 
 1
 00:00:00.000 --> 00:00:07.000
-Use $gauntlet-loop. Goal: improve a product page so visitors understand the offer and start a trial.
+Use JP Proofcraft. This fictional product-page brief illustrates the
+workflow; it is not a recorded run.
 
 2
 00:00:07.000 --> 00:00:14.000
-Choose a run length. This example uses two rounds and a 15-minute limit for the entire run.
+Until pass is the default. Continue until all critics and required
+checks pass. Round, time, or cost caps are optional.
 
 3
 00:00:14.000 --> 00:00:21.000
-Design, Content, Language, and Visual QA each need at least 9 out of 10. This is the target, not an achieved score.
+Design, Content, Language, and Verification: 9 out of 10 each by
+default, not achieved scores. Visual QA applies to visual work.
 
 4
 00:00:21.000 --> 00:00:28.000
-Two rounds allow a first review, one repair, and a second review. Stop early if the first version passes.
+Review, repair, and review again while useful progress is possible. Stop
+after a valid pass.
 
 5
 00:00:28.000 --> 00:00:33.000
-Receive the best reviewed version, actual scores, and remaining issues. A budget limit may end before approval.
+Report the artifact, status, scores, and gaps. Missing evidence is not a
+pass.
 
 6
 00:00:33.000 --> 00:00:40.000
-Install Gauntlet Loop by Jeferson Propheta. npx skills add jpnulls/gauntlet-loop --skill gauntlet-loop
+JP Proofcraft by Jeferson Propheta. Install: npx skills add
+jpnulls/gauntlet-loop --skill jp-proofcraft

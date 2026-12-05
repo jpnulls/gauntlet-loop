@@ -1,6 +1,6 @@
 # Credits and source facts
 
-**Gauntlet Loop by Jeferson Propheta (@jpnulls).**
+**JP Proofcraft by Jeferson Propheta (@jpnulls).**
 
 Original film, musical composition, arrangement, source code, treatment, and
 captions created for this project. The cinematic score uses the CC0 orchestral
@@ -10,16 +10,16 @@ appears in the film.
 
 ## Source facts shown
 
-Checked against the project files on 2026-12-04:
+Checked against the project files on 2026-12-05:
 
 | Film content | Source |
 | --- | --- |
 | Author and exact installation command | [Project README](https://github.com/jpnulls/gauntlet-loop/blob/main/README.md) |
-| Product-page goal and generated budget prompt | [Interactive guide](https://jpnulls.github.io/gauntlet-loop/) |
-| Design, Content, Language, and Visual QA | [Skill](https://github.com/jpnulls/gauntlet-loop/blob/main/skills/gauntlet-loop/SKILL.md) |
-| Each critic must reach at least 9/10; required checks also pass | [Skill](https://github.com/jpnulls/gauntlet-loop/blob/main/skills/gauntlet-loop/SKILL.md) |
-| One round is one reviewed version; two rounds allow one repair | [Guide](https://jpnulls.github.io/gauntlet-loop/) |
-| A limit may stop before approval; report remaining issues honestly | [Skill](https://github.com/jpnulls/gauntlet-loop/blob/main/skills/gauntlet-loop/SKILL.md) |
+| Product-page goal and optional run limits | [Interactive guide](https://jpnulls.github.io/gauntlet-loop/) |
+| Design, Content, Language, and Verification (Visual QA for visual work) | [Skill](https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/SKILL.md) |
+| Each critic must reach at least 9/10; required checks also pass | [Skill](https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/SKILL.md) |
+| Until pass by default; round and time limits are optional | [Guide](https://jpnulls.github.io/gauntlet-loop/) |
+| A limit may stop before approval; report remaining issues honestly | [Skill](https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/SKILL.md) |
 
 The film shows no fabricated critic results, execution timeline, performance
 improvement, install count, user count, star count, or third-party endorsement.
@@ -36,8 +36,9 @@ improvement, install count, user count, star count, or third-party endorsement.
 
 - [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar), by lemomo-ai,
   commit `439b98af08b04400f8fd8a8dd19cd773c0c96532`. The Swiss Motion Graphics
-  style and production workflow informed this film. The build invokes the
-  separately obtained MIT-licensed `core/render/mux.sh`. Its Markdown/style
+  style and production workflow informed this film. The original production invoked the
+  separately obtained MIT-licensed `core/render/mux.sh`; the current branding build
+  copies the resulting AAC track through FFmpeg without re-encoding it. Its Markdown/style
   documents use CC BY-NC 4.0 with the upstream film-creation permissions; none
   of those upstream documents is redistributed in this project.
 - [Inter](https://github.com/google/fonts/tree/main/ofl/inter), by the Inter
@@ -58,7 +59,7 @@ Original HTML, JavaScript, Python, shell code, and JSON are MIT-licensed; see
 `LICENSE`. The original film, cover, captions, and documentation are licensed
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Suggested credit: **“Gauntlet Loop by Jeferson Propheta (@jpnulls)”**, with a
+Suggested credit: **“JP Proofcraft by Jeferson Propheta (@jpnulls)”**, with a
 link to [the project](https://github.com/jpnulls/gauntlet-loop).
 Preserve the font license and upstream dependency notices when redistributing
 those components. These permissions do not relicense Lemo's separate style

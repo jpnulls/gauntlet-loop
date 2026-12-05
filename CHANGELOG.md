@@ -1,5 +1,12 @@
 # Changelog
 
+## Documentation and film branding · 2026-12-05
+
+- Completed active JP Proofcraft branding across the film, captions, poster, cover, creator kit, and production docs. Updated the film’s installation selector to `jp-proofcraft`, showed until-pass as the default, and aligned the fourth critic with Verification.
+- Preserved the published cinematic audio stream while rerendering the picture. The film remains an explicitly fictional workflow example.
+- Corrected obsolete skill links, the creator kit’s invocation, upstream naming, and the root attribution path. Existing repository and Pages addresses remain compatible. Historical evidence is preserved.
+- The installed skill remains version 2.0.1; this is a presentation and documentation update.
+
 ## 2.0.1 · 2026-12-05
 
 - Ran all eight catalog scenarios, three blinded same-task controls, independent content/language/verification/design reviews with disclosed scopes, and actual cloud-browser visual checks. Published the artifacts and limitations in the [test campaign](examples/validation-2026-12-05/README.md).

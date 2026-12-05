@@ -160,13 +160,13 @@ Bundled adapters apply **Emil Design Engineering**, **Emil's Apple Design interp
 
 These are selective tools and lenses inside one controller. Their names do not prove execution, and they do not introduce another review loop. Actual external operations require the appropriate installed capability and authorization. See [integrations](skills/jp-proofcraft/references/integrations.md) and [sources and attribution](skills/jp-proofcraft/references/sources.md). No affiliation with upstream authors or Apple is implied.
 
-## Watch the legacy workflow illustration
+## Watch the workflow illustration
 
-[![Legacy Gauntlet Loop 1.x workflow illustration](docs/assets/demo-poster.jpg)](https://jpnulls.github.io/gauntlet-loop/#demo)
+[![JP Proofcraft workflow illustration](docs/assets/jp-proofcraft-demo-poster.jpg)](https://jpnulls.github.io/gauntlet-loop/#demo)
 
-[Watch the 40-second film](https://jpnulls.github.io/gauntlet-loop/#demo) · [Download MP4](docs/assets/gauntlet-loop-demo.mp4) · [Source and credits](demo/README.md)
+[Watch the 40-second film](https://jpnulls.github.io/gauntlet-loop/#demo) · [Download MP4](docs/assets/jp-proofcraft-demo.mp4) · [Source and credits](demo/README.md)
 
-This existing film uses the **Gauntlet Loop 1.x name and interface**. It illustrates the review-and-repair workflow with a fictional example and an optional two-round budget. It is not a recording of a live run or a demonstration of all version 2.0 behavior. Use the installation command and invocation above for JP Proofcraft.
+The film uses the current **JP Proofcraft** name and installation command. It illustrates the default until-pass workflow, optional limits, four task-specific critics, and honest stop conditions with a fictional example. It is not a recording of a live run or evidence of achieved scores or speed. The existing cinematic soundtrack is preserved.
 
 The film was made with Lemo-Opuscar's production workflow, original motion design, and original music. English captions are included.
 

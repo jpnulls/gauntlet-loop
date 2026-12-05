@@ -1,5 +1,6 @@
 {
-  "film": "gauntlet-loop-demo.mp4",
+  "revision": "jp-proofcraft-rebrand-2.0.1",
+  "film": "jp-proofcraft-demo.mp4",
   "duration_seconds": 40.0,
   "resolution": [
     1920,
@@ -21,8 +22,66 @@
   "faststart": true,
   "reading_holds_passed": 62,
   "reading_rule": "15 non-space English characters per second plus 1.5 seconds; longest uninterrupted complete view",
-  "film_bytes": 2093028,
-  "cover_bytes": 132062,
-  "sha256": "8f651b24ef52556627243684d30674a9dc4981f8fd122836438b3ee44ac626d4",
-  "review_limit": "Frame sheets and transitions were visually reviewed; continuous audiovisual playback was not independently observed in this environment."
+  "film_bytes": 2169273,
+  "cover_bytes": 127590,
+  "sha256": "dbf5a93e338fcdf59aff101baebf19e6660c9726687337d074574901d66907a8",
+  "audio_preservation": {
+    "approved_original_git_blob_sha1": "f936e683672138ebb1c355eb9a1d361a1733c86f",
+    "approved_original_film_sha256": "8f651b24ef52556627243684d30674a9dc4981f8fd122836438b3ee44ac626d4",
+    "input_film": "../docs/assets/gauntlet-loop-demo.mp4",
+    "input_film_sha256": "8f651b24ef52556627243684d30674a9dc4981f8fd122836438b3ee44ac626d4",
+    "method": "FFmpeg stream copy; SHA-256 of extracted ADTS AAC streams",
+    "source_audio_sha256": "d5181671ed5765298d9656cf4bad3c77a84af6c8bc138ab36cdc1d06934b3f62",
+    "delivered_audio_sha256": "d5181671ed5765298d9656cf4bad3c77a84af6c8bc138ab36cdc1d06934b3f62",
+    "encoded_audio_unchanged": true,
+    "music_regenerated": false
+  },
+  "source_sha256": {
+    "film.js": "45e7574667dfd6fc086723ab2f3fc981a3941ee7524d84797c9b2cdc79fa4e62",
+    "timeline.js": "99c897dc25be24b95a651e57932d11a0d0580aaad48bbd6f1c81887039f9c4cc",
+    "render.cjs": "149fbee9ca0971ec93791670d7c2b718592241c4325006399f79335a0907866f",
+    "build.sh": "eea790059580ad0a005b32596de3751a653a953edbef4ee8b121dc7eeaaf4ca9",
+    "quality.py": "81f3bc85f94df08c07f141bd2d17f8938f3668166b570128d2668d9a3982b048"
+  },
+  "rebuild_command": "sh build.sh",
+  "captions": {
+    "count": 6,
+    "source": "timeline.js",
+    "validated_timing": true
+  },
+  "review_limit": "All six source style frames, the encoded 20-frame contact sheet, and the final encoded frame/derived cover were visually inspected. Continuous audiovisual playback and an independent listening assessment were not performed.",
+  "visual_review": {
+    "status": "completed_static_frame_review",
+    "source_stills_seconds": [
+      2,
+      10,
+      17,
+      25,
+      30,
+      36
+    ],
+    "encoded_contact_sheet": "out/contact-sheet.png",
+    "encoded_contact_sheet_frames": 20,
+    "encoded_final_frame": "out/cover-source.png",
+    "encoded_final_frame_seconds": 36,
+    "derived_cover": "jp-proofcraft-demo-cover.png",
+    "observations": [
+      "All six scenes retain the existing paper, charcoal, sage, Inter, layout, and motion treatment.",
+      "JP Proofcraft branding and the fictional workflow example disclosure are visible.",
+      "Until pass is prominently presented and selected; round, time, and cost caps are secondary optional controls.",
+      "The four review passes include Verification with Visual QA when relevant; 9/10 is labeled as the default target rather than an achieved score.",
+      "The final encoded frame and cover show the current --skill jp-proofcraft installation command.",
+      "No unintended text clipping or overlap was observed in the inspected held frames."
+    ],
+    "continuous_playback_observed": false,
+    "listening_assessment_performed": false
+  },
+  "executed_build_command": "DEMO_AUDIO_SOURCE=../docs/assets/gauntlet-loop-demo.mp4 sh build.sh",
+  "artifact_sha256": {
+    "jp-proofcraft-demo.mp4": "dbf5a93e338fcdf59aff101baebf19e6660c9726687337d074574901d66907a8",
+    "jp-proofcraft-demo-cover.png": "fa7cf990493fc37a46af522612fa88a530b26922ffb90d2d6ee074a8898e3fc1",
+    "jp-proofcraft-demo-poster.jpg": "359ba2642451f4e7bd2bc292f4f855891630272fd8746c57f4fd463251897bf7",
+    "jp-proofcraft-demo-en.srt": "35c057d2b67b860213802b56a09d44fae1cdb0fba3b2f1b595aa7b8f56aa07bf",
+    "jp-proofcraft-demo-en.vtt": "26b119e1b47e5548dc7e888191771dd3d52623098295abc37f51336315cd2dab"
+  }
 }

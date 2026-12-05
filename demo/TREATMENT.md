@@ -1,9 +1,9 @@
-# Gauntlet Loop: a workflow walkthrough
+# JP Proofcraft: a workflow walkthrough
 
 ## Brief
 
 A 40-second, English, 1920 × 1080 film at 24 fps explaining how to start
-Gauntlet Loop. The audience is an agent user deciding whether to try it.
+JP Proofcraft. The audience is an agent user deciding whether to try it.
 The user requested Lemo-Opuscar. This film follows its Swiss Motion Graphics
 style and production method. The film is a constructed walkthrough, labeled
 as such throughout. It does not present a recorded agent run, achieved scores,
@@ -27,19 +27,19 @@ then a review boundary, and finally the underline of the install command.
 
 ## Logline and arc
 
-A project request acquires a budget and four independent review dimensions,
+A project request acquires clear acceptance conditions and four task-specific review dimensions,
 then ends with an honest report the user can act on.
 
 The opening is the user's goal, not a logo animation. The turn is the discovery
-that a round limit controls how much work is attempted while the quality bar
-stays fixed. The ending gives the exact installation command and author.
+that work continues until acceptance by default, while optional limits bound the effort
+and the quality bar stays fixed. The ending gives the exact installation command and author.
 
 ## References
 
 - Lemo-Opuscar, Swiss Motion Graphics: modular grid, one type family, optical
   alignment, measured clip reveals, dry sound, one signal color. Learn the
   grammar; do not copy its poster compositions, story, demo timeline, or music.
-- The actual Gauntlet Loop guide: warm paper, charcoal, sage, restrained
+- The actual JP Proofcraft guide: warm paper, charcoal, sage, restrained
   hierarchy. Its content and documented behavior are the source of truth.
 
 The film uses original drawings and text. It shows no third-party app chrome,
@@ -49,10 +49,10 @@ logos, characters, or product interfaces.
 
 | Seconds | Framing and move | On-screen content | Purpose |
 | --- | --- | --- | --- |
-| 0–7 | Wide editorial spread; small push toward the goal | Use $gauntlet-loop. Start with a goal. Actual product-page example. | Establish an action immediately. |
-| 7–14 | Horizontal page move, then locked controls | Until pass / 1 round / 2 rounds; select 2 rounds and 15 minutes. | Show budget controls without implying a measured completion time. |
-| 14–21 | Pull back into four aligned rows | Design, Content, Language, Visual QA; 9/10 minimum from each. | Make the four review dimensions legible. |
-| 21–28 | Page move into three aligned steps; one rule connects them | First review → one repair → second review; stop early if it passes. | Explain exactly what two rounds permit. |
+| 0–7 | Wide editorial spread; small push toward the goal | Use JP Proofcraft. Start with a goal. Actual product-page example. | Establish an action immediately. |
+| 7–14 | Horizontal page move, then locked controls | Until pass selected; optional round and time limits. | Make the default clear without implying a measured completion time. |
+| 14–21 | Pull back into four aligned rows | Design, Content, Language, Verification; 9/10 default from each. Visual QA applies to visual work. | Make the four review dimensions legible. |
+| 21–28 | Page move into three aligned steps; one rule connects them | Review → repair → review again; continue until acceptance or an explicit stop or blocker. | Explain the default loop and honest stopping conditions. |
 | 28–33 | Vertical move into the delivery row | Best reviewed version. Actual scores. Remaining issues. | Explain honest bounded delivery. |
 | 33–40 | Pull out to a clean final spread, then hold | Install command, repository, Jeferson Propheta. | Leave a readable next action. |
 
@@ -99,7 +99,7 @@ coordinated correction pass if needed. Deliver MP4, cover PNG/poster JPEG,
 captions, original source, build instructions, credits, and the validation log.
 
 Upstream guides and style prompts remain in the isolated Lemo library; they are
-not included in this film's redistributable source or Gauntlet Loop skill.
+not included in this film's redistributable source or JP Proofcraft skill.
 
 ## Implementation note
 
@@ -117,7 +117,10 @@ the demo's five poster rules, red circle, musical staff, or wall of posters.
 
 The cinematic soundtrack replaces the initial isolated plucks with sampled
 strings, low brass, concert percussion, and an original electronic pulse. It keeps the existing cue map, 40-second duration, and
-both short breaths. The approved video stream is copied unchanged into the
-updated film. The mix is checked for clipping, low-frequency balance, stereo
+both short breaths. That soundtrack revision preserved the prior picture. The later JP Proofcraft branding revision rerenders the picture and copies the published audio unchanged. The mix is checked for clipping, low-frequency balance, stereo
 compatibility, encoded loudness, and true peak. These technical checks do not
 substitute for a listener's judgment of the music.
+
+## JP Proofcraft branding revision · 2026-12-05
+
+Retain the established 40-second timing, visual grammar, and cinematic score. Update the persistent brand, opening invocation, final install selector, critic names, captions, cover, and poster together. Keep Until pass visibly selected. State Fictional workflow example on screen; do not claim recorded execution or achieved scores. The repository URL remains a compatibility address. Verify the complete new picture and copied audio separately from historical receipts.

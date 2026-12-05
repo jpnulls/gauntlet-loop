@@ -42,8 +42,8 @@
   }
   function chrome(scene,t) {
     prefix='global-';loopMark(112,62);
-    text('brand','Gauntlet Loop',146,43,31,600);
-    text('disclosure','Workflow walkthrough',1454,47,22,450,P.muted);
+    text('brand','JP Proofcraft',146,43,31,600);
+    text('disclosure','Fictional workflow example',1454,47,22,450,P.muted);
     rule(96,973,1728);
     prefix=`footer-${scene}-`;
     text('chapter',FILM.chapters[scene],96,1004,22,450,P.muted);
@@ -55,38 +55,38 @@
     text('label','Your project, with a clear brief.',96,185,25,500,P.muted);
     text('title','Start with\na goal.',96,263,124,600,P.ink,1,1.05);
     text('note','Say what the work should accomplish.',96,630,28,400,P.muted,p(t,.5));
-    text('invoke','Use $gauntlet-loop.',96,751,40,500,P.ink,p(t,1));
+    text('invoke','Use JP Proofcraft.',96,751,40,500,P.ink,p(t,1));
     outlined(1008,240,816,541);
     rect(1008,240,7,541*p(t,0),P.green);
     text('cardlabel','Goal',1056,286,23,500,P.muted,p(t,0));
     text('example','Improve this product page\nso visitors understand the offer\nand start a trial.',1056,365,37,500,P.ink,p(t,.25),1.5);
     rule(1056,628,720);
-    text('source','Example from the usage guide',1056,670,23,400,P.muted,p(t,.5));
+    text('source','Illustrative brief, not a recorded run',1056,670,23,400,P.muted,p(t,.5));
     text('defaults','AAA craft. Natural English.',1008,829,29,450,P.muted,p(t,1));
   }
   function budget(t) {
-    text('label','Keep the quality bar. Choose the effort.',96,185,25,500,P.muted);
-    text('title','Set\na limit.',96,263,124,600,P.ink,p(t,7),1.05);
+    text('label','The default: keep improving until acceptance.',96,185,25,500,P.muted);
+    text('title','Until\npass.',96,263,124,600,P.ink,p(t,7),1.05);
     text('rounddef','One round = one reviewed version.',96,630,28,400,P.muted,p(t,7.5));
     const x=864,y=260,w=960;
     rect(x,y,w,96,'#eaece5');
     ['Until pass','1 round','2 rounds'].forEach((s,i)=>text('mode'+i,s,x+34+i*320,y+29,28,500,P.ink,p(t,7)));
-    const sel=p(t,8,.5);rule(x+7+sel*640,y+89,306,P.green,7);
-    text('timeLabel','Time limit for the entire run',x,y+164,27,450,P.muted,p(t,7.5));
-    text('minutes','15 min',x+678,y+133,64,550,P.ink,p(t,7.5));
+    rule(x+7,y+89,306*p(t,8,.5),P.green,7);
+    text('timeLabel','Round, time, or cost caps',x,y+164,27,450,P.muted,p(t,7.5));
+    text('optional','Optional',x+682,y+145,46,550,P.ink,p(t,7.5));
     outlined(x,510,w,231);
     text('promptLabel','Prompt',x+32,542,22,500,P.muted,p(t,8));
-    text('prompt','Budget: At most 2 rounds;\nat most 15 minutes for the entire run.',x+32,594,31,450,P.ink,p(t,8.5),1.55);
-    text('alternative','Until pass is the default.',x,810,28,450,P.muted,p(t,9));
+    text('prompt','Budget: Continue until all critics\nand required checks pass.',x+32,594,31,450,P.ink,p(t,8.5),1.55);
+    text('alternative','No implicit round cap.',x,810,28,450,P.muted,p(t,9));
   }
   function critics(t) {
-    text('label','Independent views of the same version.',96,185,25,500,P.muted);
+    text('label','Four task-specific review passes.',96,185,25,500,P.muted);
     text('number','04',82,251,300,500,P.ink,p(t,14),1.0);
     text('title','Focused critics.',96,580,68,550,P.ink,p(t,14.5));
-    text('target','At least 9/10 from each.',96,728,37,500,P.ink,p(t,15));
+    text('target','9/10 each by default.',96,728,37,500,P.ink,p(t,15));
     text('targetNote','The target, not a recorded score.',96,790,23,400,P.muted,p(t,15));
-    const names=['Design','Content','Language','Visual QA'];
-    const desc=['Direction and craft','Accuracy and usefulness','Clear, natural English','Layout and usability'];
+    const names=['Design','Content','Language','Verification'];
+    const desc=['Direction and craft','Accuracy and usefulness','Clear, natural English','Evidence; Visual QA when relevant'];
     const x=864,y=273;
     names.forEach((name,i)=>{
       const at=14+i*.25, q=p(t,at);
@@ -98,9 +98,9 @@
     text('checks','Required checks must also pass.',x,817,28,450,P.muted,p(t,16));
   }
   function repair(t) {
-    text('label','What two rounds permit',96,185,25,500,P.muted);
+    text('label','Repeat while useful progress is possible.',96,185,25,500,P.muted);
     text('title','Review. Repair.\nReview again.',96,259,108,600,P.ink,p(t,21),1.1);
-    const xs=[96,696,1296], y=650, labels=['First review','One repair','Second review'];
+    const xs=[96,696,1296], y=650, labels=['Review','Repair','Review again'];
     labels.forEach((s,i)=>{
       outlined(xs[i],y,528,148);
       text('step'+i,s,xs[i]+30,y+48,36,500,P.ink,p(t,21+i*.25));
@@ -108,28 +108,28 @@
     arrow(640,724,39);arrow(1240,724,39);
     // One signal line connects the coordinated operation, then holds.
     rule(96,837,1728*p(t,21.5,2.5),P.green,7);
-    text('stop','Stop early if the first version passes.',96,881,27,450,P.muted,p(t,23));
-    text('single','One coordinated repair.',1296,350,29,450,P.muted,p(t,22));
+    text('stop','Stop after a valid pass.',96,881,27,450,P.muted,p(t,23));
+    text('single','Coordinated repairs.',1296,350,29,450,P.muted,p(t,22));
   }
   function result(t) {
-    text('label','A useful result, even at the limit.',96,185,25,500,P.muted);
+    text('label','The result, with its actual status.',96,185,25,500,P.muted);
     text('title','The best\nreviewed version.',96,268,100,600,P.ink,p(t,28),1.1);
     const x=1056,y=265;
     rect(x-48,y,6,454*p(t,28,.5),P.green);
-    ['The artifact','Actual scores','Remaining issues'].forEach((s,i)=>{
+    ['The artifact','Status and scores','Remaining issues'].forEach((s,i)=>{
       text('item'+i,s,x,y+i*141,46,500,P.ink,p(t,28+i*.125));rule(x,y+i*141+93,768);
     });
-    text('limit','A limit can end the run before approval.',96,730,31,450,P.muted,p(t,28.5));
+    text('limit','Report limits, blockers, or stalls.',96,730,31,450,P.muted,p(t,28.5));
     text('proof','No missing evidence becomes a pass.',96,807,27,450,P.muted,p(t,28.5));
   }
   function install(t) {
     text('label','A skill by Jeferson Propheta',96,185,25,500,P.muted);
-    text('title','Gauntlet Loop.',96,273,125,600,P.ink,p(t,33));
-    text('command','npx skills add jpnulls/gauntlet-loop --skill gauntlet-loop',96,496,46,450,P.ink,p(t,33));
+    text('title','JP Proofcraft.',96,273,125,600,P.ink,p(t,33));
+    text('command','npx skills add jpnulls/gauntlet-loop --skill jp-proofcraft',96,496,46,450,P.ink,p(t,33));
     rule(96,587,1728*p(t,33,.5),P.green,7);
     text('repo','github.com/jpnulls/gauntlet-loop',96,654,35,500,P.ink,p(t,33.5));
     text('guide','Guide: jpnulls.github.io/gauntlet-loop',96,737,29,400,P.muted,p(t,33.5));
-    text('action','Bring a goal. Choose your run.',96,851,30,450,P.muted,p(t,34));
+    text('action','Bring a goal. Improve until pass.',96,851,30,450,P.muted,p(t,34));
   }
   const scenes=[goal,budget,critics,repair,result,install];
   function scene(index,t,tx=0,ty=0) {

@@ -4,11 +4,11 @@ Owner: **Jeferson Propheta (@jpnulls)**. Sources checked on **2026-12-04**. This
 
 ## Give people one reason to try it
 
-Start with **improving an existing interface and its copy within a chosen budget, with evidence of what changed**. That is a concrete first use case for Gauntlet's broader workflow.
+Start with **improving an existing interface and its copy within a chosen budget, with evidence of what changed**. That is a concrete first use case for JP Proofcraft's broader workflow.
 
-Use **JP Proofcraft by JP** consistently. The [earlier JP Proofcraft project](https://github.com/robonuggets/gauntlet-loop) credits Matt Shumer for the underlying technique. Explain this implementation's contributions: four defined review dimensions, explicit budgets, evidence records, selective capabilities, and honest stopping outcomes. Preserve the [upstream attribution](../skills/jp-proofcraft/references/sources.md).
+Use **JP Proofcraft by Jeferson Propheta** consistently. The [Gauntlet Loop reference](https://github.com/robonuggets/gauntlet-loop) credits Matt Shumer for the underlying technique. Explain this implementation's contributions: four defined review dimensions, explicit budgets, evidence records, selective capabilities, and honest stopping outcomes. Preserve the [upstream attribution](../skills/jp-proofcraft/references/sources.md).
 
-The [visual guide](https://jpnulls.github.io/gauntlet-loop/), workflow film, [creator kit](creator-kit.md), and [public examples](../examples/) are available. The next demonstration should show an **observed result**: the starting project, one real defect, the repair, the working result, elapsed time, and remaining issues. Label edited timing. Keep the existing film as the usage explanation.
+The [visual guide](https://jpnulls.github.io/gauntlet-loop/), workflow film, [creator kit](creator-kit.md), and [public examples](../examples/) are available. The next demonstration should show an **observed result**: the starting project, one real defect, the repair, the working result, elapsed time, and remaining issues. Label edited timing. Use the current JP Proofcraft film as the workflow illustration; retain its fictional-example disclosure.
 
 GitHub's [Finding users](https://opensource.guide/finding-users/) guidance supports a clear use case, practical examples, one recognizable project home, and participation in relevant communities. Our recommendation is to lead with a reproducible result before explaining the complete adapter list.
 
