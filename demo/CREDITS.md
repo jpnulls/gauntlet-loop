@@ -2,9 +2,11 @@
 
 **Gauntlet Loop by Jeferson Propheta (@jpnulls).**
 
-Original film, score, source code, treatment, and captions created for this
-project. No stock footage, recorded voice, downloaded sound effects, or
-generated imagery appears in the film.
+Original film, musical composition, arrangement, source code, treatment, and
+captions created for this project. The cinematic score uses the CC0 orchestral
+instrument recordings credited below, plus original synthesized layers. No
+film soundtrack recording, stock footage, recorded voice, or generated imagery
+appears in the film.
 
 ## Source facts shown
 
@@ -23,6 +25,14 @@ The film shows no fabricated critic results, execution timeline, performance
 improvement, install count, user count, star count, or third-party endorsement.
 
 ## Production method and dependencies
+
+- [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/),
+  Versilian Studios, [CC0 1.0](https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE).
+  Recordings by Sam Gossner and Simon Dalzell; sample cutting by Elan Hickler.
+  The score uses 13 pinned cello, violin, horn, trombone, and concert-percussion
+  recordings from commit `440300901dfe9275fd84e0b7763af1f8443ae62e`.
+  `mix.py` records the source paths and SHA-256 values and verifies each download.
+  The composition and processing are original; no film theme or OST is used.
 
 - [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar), by lemomo-ai,
   commit `439b98af08b04400f8fd8a8dd19cd773c0c96532`. The Swiss Motion Graphics

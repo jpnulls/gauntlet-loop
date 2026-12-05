@@ -64,9 +64,63 @@ class GateTests(unittest.TestCase):
     def rehash_contract(self):
         self.report["contract_hash"] = gate.digest(self.contract)
 
-    def test_full_verified_candidate_passes(self):
+    def test_first_full_verified_candidate_passes_without_confirmation(self):
         result = self.assert_decision("PASS", 0)
         self.assertEqual({role: 10 for role in gate.ROLES}, result["scores"])
+        self.assertEqual(1, result["round"])
+        self.assertEqual("PASS", result["underlying_decision"])
+        self.assertFalse(result["can_build_next"])
+
+    def test_unbounded_rounds_continue_past_two_until_threshold_is_met(self):
+        self.assertIsNone(self.contract["max_rounds"])
+        self.assertEqual(9, self.contract["threshold"])
+        self.report["critics"][0]["criteria"][0]["points"] = 0
+        for number in (1, 2, 3, 4):
+            with self.subTest(round=number):
+                generated = gate.new_report(self.contract, self.report["snapshot"], number)
+                self.assertEqual(number, generated["round"])
+                self.report["round"] = number
+                result = self.assert_decision("REVISE")
+                self.assertEqual("REVISE", result["underlying_decision"])
+                self.assertTrue(result["can_build_next"])
+        self.report["round"] = 5
+        self.report["critics"][0]["criteria"][0]["points"] = 1
+        result = self.assert_decision("PASS", 0)
+        self.assertEqual(9, result["scores"]["design"])
+        self.assertFalse(result["can_build_next"])
+
+    def test_configured_threshold_applies_to_each_critic_without_averaging(self):
+        for threshold in (8.5, 9.5):
+            self.contract["threshold"] = threshold
+            self.rehash_contract()
+            for critic in self.report["critics"]:
+                with self.subTest(threshold=threshold, role=critic["role"]):
+                    criterion = critic["criteria"][0]
+                    criterion["points"] = threshold - 8.5
+                    result = self.assert_decision("REVISE")
+                    self.assertEqual(threshold, result["threshold"])
+                    self.assertEqual(threshold - 0.5, result["scores"][critic["role"]])
+                    self.assertGreater(sum(result["scores"].values()) / 4, threshold)
+                    self.assertIn(f"{critic['role']} below threshold", result["reasons"])
+                    criterion["points"] = threshold - 8
+                    result = self.assert_decision("PASS", 0)
+                    self.assertEqual(threshold, result["scores"][critic["role"]])
+                    criterion["points"] = 2
+
+    def test_explicit_two_round_cap_stops_unpassed_second_round(self):
+        self.contract["max_rounds"] = 2
+        self.rehash_contract()
+        self.report["critics"][0]["criteria"][0]["points"] = 0
+        result = self.assert_decision("REVISE")
+        self.assertTrue(result["can_build_next"])
+        self.report["round"] = 2
+        result = self.assert_decision("ROUND_LIMIT")
+        self.assertEqual("REVISE", result["underlying_decision"])
+        self.assertFalse(result["can_build_next"])
+        with self.assertRaises(gate.Invalid):
+            gate.new_report(self.contract, self.report["snapshot"], 3)
+        self.report["round"] = 3
+        self.assert_decision("INVALID", 2)
 
     def test_exact_threshold_passes_without_rounding(self):
         for critic in self.report["critics"]:

@@ -10,7 +10,7 @@
 
 ## 1. Contract and checkpoint
 
-Keep one run directory inside the working project, normally `.gauntlet/<run-id>/`. Create the brief from the intake and customize the contract example before the first build. `max_rounds: null` means no artificial round cap. Store elapsed-time/cost limits and the start time in the run state; these budgets are enforced by the coordinator, not by the helper.
+Keep one run directory inside the working project, normally `.gauntlet/<run-id>/`. Resolve the brief through the setup wizard and customize the contract example before the first build. Default to `max_rounds: null` and autonomous repair until every critic reaches the configured threshold. Set a numeric round cap only when the user chooses it. Store explicit elapsed-time/cost limits and the start time in run state; the coordinator enforces these budgets, not the helper.
 
 Set `visual_mode: "rendered"` for UI, images, slides, and rendered documents. Use `"text"` only for a genuinely nonvisual text deliverable; the actual delivered text with evidence kind `source` is sufficient to inspect its presentation, without creating a redundant inspection receipt. Define mandatory checks for the actual outcome. At least one check is required. A failed or unavailable mandatory check cannot be removed merely to get PASS.
 
@@ -18,7 +18,7 @@ Freeze the entire contract, including the human acceptance conditions, caveats, 
 
 Store a small `state.json` with the current round, phase, start/elapsed time, best evaluated candidate, current candidate, open findings, dependency changes, and next action. Do not put secrets in state or screenshots. Keep run evidence private by default. Include `.gauntlet/` in the project's ignore rules only when consistent with its existing policy; never change tracking policy without considering the project.
 
-Also record capability decisions: source/version when known, `adapted`, `executed`, `skipped`, or `unavailable`, the reason, elapsed cost, and an execution receipt when applicable. Keep the canonical brief separate from any compact role packet. These records describe actual work and do not add scoring roles or imply that an upstream tool ran.
+Also record capability decisions: source/version when known, `adapted`, `executed`, `skipped`, or `unavailable`, the reason, elapsed time, measured cost when available, and an execution receipt when applicable. Keep the canonical brief separate from any compact role packet. These records describe actual work and do not add scoring roles or imply that an upstream tool ran.
 
 ## 2. Verifier commands
 
@@ -79,7 +79,7 @@ On intermediate rounds, retain unchanged criterion observations only after check
 
 Visible text affects wrapping and layout. Global styles, fonts, shared components, locale, data fixtures, and assets affect every dependent surface. Behavioral logic changes invalidate corresponding integration checks. Unknown dependency impact means recheck, not assume.
 
-Full final reviews may reuse demonstrably current screenshots and receipts. They may not reuse the earlier reviewers' numeric conclusions. Give the four critics the current artifact and fixed criteria in fresh contexts.
+A fresh full four-critic review of the current frozen candidate already is the final review, including in round one; do not repeat it just to confirm PASS. When a changed candidate or earlier delta/cached review needs a full review, give fresh critic contexts the current artifact and fixed criteria, without previous numeric conclusions. Demonstrably current screenshots and receipts may be reused. Complete missing coverage on the same unchanged candidate without inventing another round.
 
 ## 5. Decisions and limits
 
@@ -97,5 +97,7 @@ Full final reviews may reuse demonstrably current screenshots and receipts. They
 At the round cap, `can_build_next` is false. A `REVISE` decision that requires another candidate becomes `ROUND_LIMIT`. Recoverable `BLOCKED` evidence collection and `VERIFY` full reviews may still be completed on the same unchanged artifact within the remaining time/cost budget. Inspect `underlying_decision` and the reasons; no additional candidate or artifact edit is authorized by this exception. If completing the evidence would require editing the artifact, deliver the current result at the cap. Missing tools do not authorize an endless retry.
 
 The coordinator additionally enforces `TIME_LIMIT`, `COST_LIMIT`, `STALLED`, and `STOPPED`, and checks whether evidence coverage and practical independence are adequate. If time expires before review, deliver an unverified checkpoint with no invented scores. A passing report from after a hard deadline does not mean the deadline was met.
+
+Check a requested hard cost cap before work subject to that cap. Reliable metering with pre-call reservation or a provider-enforced ceiling must cover the charged work. If neither is available, disclose that hard-cost enforcement is unavailable and resolve a supported budget or route with the user before spending. An unknown total or estimate cannot prove compliance. A round/time limit does not silently replace a cost cap.
 
 For a benchmark of loop speed, compare equivalent tasks, coverage and quality thresholds. Record build, evidence, review, repair, and total time separately. Include failed and blocked runs; do not claim a speed percentage based only on successful examples.

@@ -1,6 +1,14 @@
 # Validation record
 
-Reviewed on **December 4, 2026**. This record separates instruction review, executable checks, and browser observations. It does not establish a universal quality score or a measured speedup.
+Reviewed on **December 4–5, 2026**. This record separates instruction review, executable checks, and browser observations. It does not establish a universal quality score or a measured speedup.
+
+## Skill 1.1.1
+
+- Personal-skill format validation passed.
+- **42 deterministic verifier tests passed**, including continuing beyond two rounds with `max_rounds: null`, per-critic configurable thresholds, an explicit two-round cap, and immediate PASS after a first complete verified review. These are verifier regressions, not evidence of five real autonomous build rounds.
+- A fresh agent opened the three-part wizard from a bare invocation, then accepted a supplied task with “use defaults” and started without another confirmation. Its contract retained `max_rounds: null` and threshold 9.
+- The task completed with four independent critic contexts in two waves and one passing candidate. It stopped without a duplicate confirmation review. Measured execution was 107.6 seconds; earlier setup time was not metered and cost was unknown. See the [reproducible wizard example](../examples/wizard/README.md).
+- This update clarifies hard-cost preflight and actual audition for relevant media. Neither is a claim that the current host can enforce spending or independently judge audio by listening.
 
 ## Skill 1.1.0
 

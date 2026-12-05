@@ -9,8 +9,8 @@ style and production method. The film is a constructed walkthrough, labeled
 as such throughout. It does not present a recorded agent run, achieved scores,
 performance benchmark, or adoption figures.
 
-No narration. The picture carries every instruction. An original, restrained
-procedural score and dry interaction sounds support the pacing. No stock
+No narration. The picture carries every instruction. An original dark cinematic score combines sampled orchestral strings and low
+brass, a deep electronic pulse, concert percussion, and restrained transitions. No stock
 footage, generated imagery, external voice service, or API credentials.
 
 ## Three structures considered
@@ -65,19 +65,21 @@ framing and scale, then gives the viewer long, still reading holds.
 120 BPM; 0.5-second beats; 0.25-second subdivisions. Every entrance lands on a
 beat. Major events: 0, 0.5, 7, 7.5, 8.5, 9, 14, 14.5, 15, 15.5, 16, 21, 21.5,
 22, 23, 24, 28, 28.5, 33, 33.5. Two near-silent breaths: 20.5–21 and 32.5–33.
-Use a stable low pulse, short tuned plucks, and light paper/keyboard ticks.
-Thin the music under dense text. End on a held chord that decays naturally.
+Use a steady low pulse, restrained string ostinatos, slow brass swells,
+concert percussion, and a few soft transition accents. Build tension through
+the review and repair sections, then resolve to a held minor harmony. Keep
+enough space for reading and preserve both short breaths.
 
 ## Sound design
 
 | Section | Ambience | Foley | Music |
 | --- | --- | --- | --- |
-| Goal | No synthetic room bed | Paper slide; short type ticks | Sparse tuned pulse |
-| Budget | Space between notes | Dry selection snap and soft numeral tap | Light upper plucks |
-| Critics | Space between notes | Four related taps | One repeating motif, no crescendo |
-| Repair | Near-silence before the move | Paper snick and two restrained snaps | Motif returns in a lower register |
-| Delivery | Quiet gaps | One soft landing | Thin the pulse |
-| Install | Near-silence then final tap | One page landing | Short resolving chord; decay |
+| Goal | Low orchestral texture | Subtle opening accent | Deep pulse establishes tension |
+| Budget | Low sustained harmony | Restrained transition accent | Cello ostinato enters |
+| Critics | Violin tremolo | Concert percussion accents | Upper strings and low brass build |
+| Repair | Brief breath before the move | Soft transition sweep | Full orchestral-electronic peak |
+| Delivery | More space around the harmony | One soft landing | Reduce percussion and tension |
+| Install | Second breath, then a held resolution | Restrained closing accent | Controlled minor resolution and fade |
 
 ## Type and reading
 
@@ -110,3 +112,12 @@ Canvas scene code, with no network, browser session, or system installation.
 Compared with the upstream Swiss demo, this film changes its premise, opening,
 shot structure, recurring visual action, score, and ending. It does not reuse
 the demo's five poster rules, red circle, musical staff, or wall of posters.
+
+## Soundtrack revision
+
+The cinematic soundtrack replaces the initial isolated plucks with sampled
+strings, low brass, concert percussion, and an original electronic pulse. It keeps the existing cue map, 40-second duration, and
+both short breaths. The approved video stream is copied unchanged into the
+updated film. The mix is checked for clipping, low-frequency balance, stereo
+compatibility, encoded loudness, and true peak. These technical checks do not
+substitute for a listener's judgment of the music.

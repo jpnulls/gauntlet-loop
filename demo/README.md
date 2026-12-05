@@ -2,8 +2,10 @@
 
 A 40-second introduction to **Gauntlet Loop by Jeferson Propheta**.
 The film uses warm paper, charcoal, sage, large type, and measured motion.
-Every instruction is visible on screen. The original score is optional for
-understanding the film.
+Every instruction is visible on screen. The original cinematic score combines
+sampled strings and low brass with a deep electronic pulse, concert percussion,
+and a controlled build. Sound is optional
+for understanding the film.
 
 This is a constructed workflow walkthrough, not a recording of an agent run.
 The 9/10 figures are the review target. The two-round, 15-minute limit is an
@@ -44,13 +46,18 @@ git -C ../lemo-opuscar checkout 439b98af08b04400f8fd8a8dd19cd773c0c96532
 LEMO_OPUSCAR_HOME="$(cd ../lemo-opuscar && pwd)" sh build.sh
 ```
 
+The public web copy uses 192 kb/s AAC; the source build uses Lemo’s 256 kb/s default. Both retain the same composition and approved picture.
+
 The build renders the picture, synthesizes the original music and interface
 sounds, runs Lemo's mastering/mux script with no grain, and validates the final
 MP4. It creates the captions, cover, and a contact sheet as well.
 
-No API key, model download, network call, system installation, or browser
-session is needed during the build. Dependency installation and the separate
-Lemo checkout need ordinary package/Git network access.
+The first music build downloads 13 pinned CC0 orchestral recordings from the
+official VSCO 2 Community Edition repository, totaling 9,480,490 bytes. Each is
+verified against a pinned SHA-256 digest and cached under `out/samples/`. Later
+builds reuse that cache. No API key, model download, system installation, or
+browser session is required. Dependency installation, the separate Lemo
+checkout, and the first sample fetch need ordinary package/Git network access.
 
 ## Edit
 
@@ -60,7 +67,7 @@ Lemo checkout need ordinary package/Git network access.
 | `film.js` | Original deterministic Canvas scenes |
 | `timeline.js` | Shared duration, chapters, cuts, cues, and captions |
 | `render.cjs` | Offline Skia Canvas renderer and reading checks |
-| `mix.py` | Original procedural score and sound effects |
+| `mix.py` | Original cinematic score, sample loading, and mix checks |
 | `quality.py` | Encoded-file verification, cover, and contact sheet |
 
 For a quick iteration:
@@ -97,6 +104,10 @@ visually reviewed. Automated checks cover full decoding, frame count, black
 intervals, web faststart, loudness, true peak, and text holds. Continuous
 audiovisual playback was not independently observed in the production
 environment; the validation file records that limit.
+
+The [soundtrack revision record](../docs/assets/demo-audio-revision.json)
+records the updated audio measurements and verifies that the approved encoded
+video stream was preserved.
 
 Read [CREDITS.md](CREDITS.md) for source facts, licenses, and attribution.
 

@@ -1,0 +1,101 @@
+{
+  "revision": "soundtrack-3",
+  "change": "Original dark cinematic orchestral-electronic score replaces the sparse plucked score.",
+  "video_stream_unchanged": true,
+  "video_stream_sha256": "813a8f492ee4a60297d040210d7b725f3b059647be482e6fe36d91d53a11f394",
+  "previous_film_sha256": "b2dad82319a06cec2dba1a316cffabaa64ddb1fabb442c6eb538bdf69fac269e",
+  "updated_film_sha256": "8f651b24ef52556627243684d30674a9dc4981f8fd122836438b3ee44ac626d4",
+  "duration_seconds": 40.0,
+  "integrated_lufs": -13.9,
+  "true_peak_dbfs": -2.0,
+  "premaster_analysis": {
+    "revision": "original-dark-cinematic-v3",
+    "duration_seconds": 40.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "format": "32-bit float WAV",
+    "tempo_bpm": 120,
+    "direction": "Original dark cinematic orchestral-electronic cue",
+    "arrangement": "Deep pulse, sampled spiccato cellos/violins, low brass swells, tremolo tension, concert percussion, controlled minor resolution.",
+    "sample_peak_dbfs": -3.1,
+    "rms_dbfs": -17.413706385600783,
+    "low_20_120_to_rest_120_20000_db": -4.105977901287624,
+    "stereo_correlation": 0.9914837632857091,
+    "low_shelf_db": -5.0,
+    "low_shelf_hz": 120.0,
+    "bus_compressor_ratio": 2.5,
+    "max_bus_gain_reduction_db": 6.752784644446379,
+    "breath_intervals_seconds": [
+      [
+        20.5,
+        21
+      ],
+      [
+        32.5,
+        33
+      ]
+    ],
+    "breath_peak_absolute": [
+      0.0,
+      0.0
+    ],
+    "max_adjacent_sample_delta": 0.08531870567542237,
+    "sample_library": "https://github.com/sgossner/VSCO-2-CE",
+    "sample_commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "sample_license": "CC0-1.0",
+    "sample_count": 13,
+    "download_bytes": 9480490,
+    "sample_checksums": "All 13 files verified against pinned SHA-256 values.",
+    "source_pitch_measurements": {
+      "cello_low_1": {
+        "nominal_midi": 40,
+        "measured_midi": 39.96776268079432,
+        "correction_cents": 3.224
+      },
+      "cello_low_2": {
+        "nominal_midi": 40,
+        "measured_midi": 40.09858081461908,
+        "correction_cents": -9.858
+      },
+      "cello_mid_1": {
+        "nominal_midi": 53,
+        "measured_midi": 52.99560327079173,
+        "correction_cents": 0.44
+      },
+      "cello_mid_2": {
+        "nominal_midi": 53,
+        "measured_midi": 52.97889652204725,
+        "correction_cents": 2.11
+      },
+      "violin_1": {
+        "nominal_midi": 66,
+        "measured_midi": 66.01456781246428,
+        "correction_cents": -1.457
+      },
+      "violin_2": {
+        "nominal_midi": 66,
+        "measured_midi": 65.97763272257039,
+        "correction_cents": 2.237
+      },
+      "horn": {
+        "nominal_midi": 53,
+        "measured_midi": 52.92308957236226,
+        "correction_cents": 7.691
+      },
+      "trombone": {
+        "nominal_midi": 41,
+        "measured_midi": 40.98741296304941,
+        "correction_cents": 1.259
+      },
+      "tremolo": {
+        "nominal_midi": 66,
+        "measured_midi": 66.01162842031519,
+        "correction_cents": -1.163
+      }
+    },
+    "composition": "Original notes, arrangement, electronic pulse, effects, and processing. No film recording or melody used.",
+    "review_limit": "Numerical encoding/balance checks; these metrics do not establish subjective listening quality."
+  },
+  "review_limit": "Technical validation and score-source review; no independent listening assessment.",
+  "web_audio_bitrate_kbps": 192
+}

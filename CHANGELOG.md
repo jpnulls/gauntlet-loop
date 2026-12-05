@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.1 · 2026-12-05
+
+- Made the setup wizard and autonomous until-pass default explicit. Round limits are optional and never inferred.
+- Clarified that the first complete passing review is final; no duplicate four-critic confirmation is needed.
+- Added regression coverage for continuing beyond two rounds, configured per-critic targets, and an explicit two-round limit; 42 tests pass.
+- Added hard-cost-cap preflight and actual listening requirements for relevant media reviews.
+
+## Demo soundtrack update · 2026-12-04
+
+- Replaced the isolated plucked notes with an original cinematic score: sampled strings, low brass, a deep pulse, concert percussion, and a controlled build.
+- Preserved the approved encoded video stream, timing, and captions.
+
 ## 1.1.0 · 2026-12-04
 
 - Added a visual usage guide with a round selector, optional time limit, and copyable prompt.

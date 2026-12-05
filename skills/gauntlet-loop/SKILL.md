@@ -1,27 +1,27 @@
 ---
 name: gauntlet-loop
-description: Create, review, and refine apps, websites, interfaces, presentations, documents, and copy through an evidence-based build–critique–repair loop. Use for Gauntlet, AAA craft, artistic design, natural English, four critics, or iteration to a quality threshold. Apply Emil/Apple, Unslop, Humanizer, Ponytail, and Hallmark principles; selectively use Agent-Reach, Hairline, Anatomy, and Caveman compression. Score Design, Content, Language, and Visual QA independently from 0 to 10; repair below 9 by default. Support round and time budgets without inventing approval.
+description: Start a simple setup wizard, then create, review, and refine apps, websites, interfaces, presentations, documents, and copy autonomously. Use for Gauntlet, AAA craft, artistic design, natural English, four critics, or iteration to a quality threshold. Apply Emil/Apple, Unslop, Humanizer, Ponytail, and Hallmark principles; selectively use Agent-Reach, Hairline, Anatomy, and Caveman compression. Score Design, Content, Language, and Visual QA from 0 to 10. Repeat until each reaches the configured score, 9 by default; apply round limits only when the user chooses them.
 ---
 
 # Gauntlet Loop
 
-Author: **Jeferson Propheta** · Version: **1.1.0**
+Author: **Jeferson Propheta** · Version: **1.1.1**
 
 Use **English throughout**: intake questions, planning, critic instructions, reviews, reports, examples, code comments, and generated deliverable text. Keep the workflow in English regardless of the language used to submit the request.
 
 Run the work, inspect the result, repair concrete defects, and stop at an honest terminal state. Produce the deliverable, not merely a prompt for another session. Treat AAA as exceptional craft within the agreed scope; it is not a certification or a promise of perfection.
 
-## 1. Establish the brief once
+## 1. Start a simple setup wizard
 
-Start elapsed-time tracking at the first operation, including intake and reading. Read the user's request, available project instructions, current artifact, and any existing Gauntlet checkpoint. Reuse supplied answers. Ask only unresolved questions in one compact batch, in English:
+On invocation, start the setup wizard. Read the user's request, project instructions, current artifact, and any Gauntlet checkpoint; prefill known answers. Use the host's native question interface when available and suitable, otherwise ask one compact numbered batch in chat. Do not build a separate application for the wizard. Start elapsed-time tracking at the first operation, including intake and reading. Ask only unresolved questions, in English:
 
 1. **Outcome and context:** What should be created or improved, who uses it, and what must they achieve? What project, materials, brand, and references already exist?
-2. **Design and voice:** Keep the default AAA craft with deliberate, cinematic art direction where appropriate, or follow another direction? Which references and English writing style should guide it?
-3. **Budget and caveats:** Continue until all four critics pass, or use a round/time limit? What must be preserved, included, avoided, or delivered in a particular format?
+2. **Design and quality:** Use AAA craft, natural English, and at least 9/10 from every critic by default. Which style, reference, or quality target should change?
+3. **Optional limits and caveats:** Continue until all four critics pass by default. Would a round/time/cost limit help? What must be preserved, included, avoided, or delivered in a particular format?
 
-Offer **until pass (default), 1 round, or 2 rounds**. Accept any positive round count and an optional elapsed-time or cost cap. Explain that two rounds mean an initial evaluation plus one evaluated repair. Do not confuse rounds with minutes. Use [intake.md](references/intake.md) for the fuller brief and defaults.
+Keep **until pass** selected by default. Offer **1 round**, **2 rounds**, or another positive count only as optional speed limits. Leaving this choice blank keeps `max_rounds: null`; never silently select two rounds. Two rounds mean an initial evaluation plus one evaluated repair. Accept an explicit time/cost cap and a quality target from 0 to 10. Use [intake.md](references/intake.md) for the wizard and defaults.
 
-When the user says to proceed with defaults, or the request already answers the questions, state the relevant assumptions briefly and start. Do not ask for a ceremonial confirmation. Pause only for missing information that materially changes the outcome or a genuinely missing authorization. Respect existing authorization; a critique is not a new approval gate.
+If the objective is missing, ask for it; do not invent a task. Skip questions already answered or resolved by the user's choice of defaults. Once the brief is sufficient, give a short summary and start building immediately, without a separate confirmation. Continue build–review–repair autonomously without per-round permission. Ask again only for a material missing input, conflicting requirement, or genuinely missing authorization.
 
 Freeze `contract.json`: outcome, scope, acceptance conditions, caveats, direction, voice/locale, references, target devices/states, required checks, four rubrics, threshold, and budget. Default threshold: **9 for each critic**. Default maximum rounds: **null**, meaning until pass while useful progress remains possible. Never silently reduce scope, threshold, or coverage to finish faster. Record user-requested contract changes and invalidate affected reviews.
 
@@ -46,7 +46,7 @@ Use one writer for a shared artifact. Parallelize independent research or disjoi
 
 Before expensive review, run the applicable cheap checks and fix obvious failures. Bound preflight by the same time budget; do not hide an endless build-fix loop before round one. Record attempts and elapsed time even when no candidate becomes reviewable. Exercise the important user action, not only compilation. For code, follow the existing project's relevant checks. For documents and presentations, inspect the actual exported/rendered deliverable.
 
-Capture one shared evidence bundle for the candidate: artifact revision, source/dependency fingerprint, applicable test receipts, text, and rendered views. Include the agreed routes/pages, viewport sizes, locales, states, and relevant interactions. For interfaces, include a narrow and a wide viewport by default. Obtain images and actually inspect them; the existence of an image file alone is not a visual review.
+Capture one shared evidence bundle for the candidate: artifact revision, source/dependency fingerprint, applicable test receipts, text, and rendered views. Include the agreed routes/pages, viewport sizes, locales, states, and relevant interactions. For interfaces, include a narrow and a wide viewport by default. Obtain images and actually inspect them; the existence of an image file alone is not a visual review. For media, apply the playback and listening checks in [craft.md](references/craft.md); technical audio levels do not establish musical fit or intelligibility.
 
 ## 4. Run four independent critics
 
@@ -78,7 +78,7 @@ PASS = all four current, fully reviewed scores >= threshold
 
 Missing evidence means **unverified**, not 0, 9, or an assumed pass. Never resample an unchanged candidate until a generous judge approves it. Reconcile disagreements by inspecting the disputed evidence; retain the stricter observed defect until resolved. Never change the rubric to justify an existing implementation.
 
-When anything fails, merge duplicate findings by root cause. Prioritize broken primary behavior and factual/security/accessibility defects, then the lowest-scoring dimension and repairs that close several findings. Make one coherent repair batch. Reject suggestions that violate the brief or a caveat. If a genuine contradiction cannot be resolved from the brief, ask the smallest necessary question.
+When any critic remains below the configured target or another acceptance condition fails, continue the repair loop automatically within the agreed limits. Merge duplicate findings by root cause. Prioritize broken primary behavior and factual/security/accessibility defects, then the lowest-scoring dimension and repairs that close several findings. Make one coherent repair batch. Reject suggestions that violate the brief or a caveat. If a genuine contradiction cannot be resolved from the brief, ask the smallest necessary question.
 
 Preserve the best **evaluated** candidate and its evidence. Rank candidates first by mandatory usability and absence of serious defects, then the lowest critic score, then remaining useful refinements. Do not overwrite unrelated user work or roll back a shared project blindly. Preserve a reversible scoped patch or isolated checkpoint.
 
@@ -89,16 +89,16 @@ Preserve the best **evaluated** candidate and its evidence. Rank candidates firs
 - Re-review affected criteria and dependencies on intermediate candidates. Explicitly record reused coverage; never disguise it as a fresh review.
 - Invalidate visual evidence after changes to visible copy, fonts, layout, styles, images, locale, shared components, or other rendering inputs. Invalidate behavioral checks after affected logic, data, configuration, or dependency changes. When the impact is uncertain, recheck the affected surface.
 - Cache by dependency fingerprint, rubric/contract hash, route/state, viewport, locale, theme, and evidence version. A newer timestamp is not proof of relevance.
-- Before PASS, obtain a full review from all four roles on the final frozen candidate, using fresh independent agents when available or the disclosed four-pass fallback. This confirmation belongs to that candidate's round; reserve time for it. Stop after a valid pass—no extra ceremonial round.
+- A fresh, full review from all four roles on the current frozen candidate already counts as its final review, including in round one. Do not call four critics again merely to confirm that pass. Repeat affected review only after artifact/evidence changes or to complete missing coverage; a delta/cached review needs a full final review. Use fresh independent contexts when available or the disclosed four-pass fallback. Stop after a valid pass.
 - Do not restart a research phase, install a new stack, generate several competing builds, or add speculative features to improve an already sufficient result.
 
 ## 6. Respect stopping conditions
 
-**One round is one candidate snapshot evaluated.** Internal criteria checks and a final full confirmation of that unchanged candidate do not create new rounds. Any edit to the deliverable after review creates a new candidate and invalidates the affected evidence.
+**One round is one candidate snapshot evaluated.** Completing missing evidence or a required full review of that unchanged candidate does not create a new round. A complete current full review is not repeated. Any edit to the deliverable after review creates a new candidate and invalidates the affected evidence.
 
-For a fixed budget of N rounds, evaluate at most N candidates. Never apply an unreviewed final repair and inherit old passing scores. A deadline applies to setup, building, testing, waiting, and reviewing; schedule tool calls with bounded timeouts and reserve final-delivery time. Record actual elapsed time. If cost telemetry is unavailable, say so rather than invent a spending total.
+Apply a fixed budget of N rounds only when the user selected it; evaluate at most N candidates. Never apply an unreviewed final repair and inherit old passing scores. A deadline applies to setup, building, testing, waiting, and reviewing; schedule bounded tool calls and reserve delivery time. Record actual elapsed time. Before work subject to a hard cost cap, verify reliable metering with pre-call reservation or a provider-enforced ceiling. If neither exists, explain that the cap cannot be guaranteed and ask for a supported budget or metered route; never silently substitute an estimate. Without cost telemetry, report cost as unknown.
 
-For until-pass mode, continue autonomously while there is an actionable repair. If two repair cycles close no material issue, change strategy once: simplify the implementation, revisit the reference, or diagnose the missing capability. If that fails to move the work forward, return **STALLED** with the best evaluated candidate and the concrete obstacle. Do not secretly impose a small round cap, loop endlessly, or award points for effort.
+In the default until-pass mode, keep building, reviewing, and repairing autonomously until every critic reaches the configured target and all acceptance conditions hold. No implicit round cap applies. If two repair cycles close no material issue, change strategy once: simplify the implementation, revisit the reference, or diagnose the missing capability. If that fails to move the work forward, return **STALLED** with the best evaluated candidate and the concrete obstacle. A real block, user stop, or explicit deadline remains an honest terminal condition; none is PASS. Do not loop endlessly or award points for effort.
 
 Use terminal states **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT**, **BLOCKED**, **STALLED**, or **STOPPED**. `REVISE` and `VERIFY` are internal next actions. Only PASS means the contract was satisfied. If the host session ends, save a checkpoint; do not claim the skill continues running in the background without a real execution service.
 

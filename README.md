@@ -36,6 +36,8 @@ Use `$gauntlet-loop` in clients that support dollar-prefixed skill invocation, `
 
 ## Start with a goal
 
+Start with `Use $gauntlet-loop.` The skill opens a short setup wizard for your goal, style/quality, and optional limits/caveats. It then works autonomously. **The default is until every critic reaches the target; there is no two-round cap unless you choose one.**
+
 ```text
 Use $gauntlet-loop to improve this product page.
 Audience: small business owners. Goal: explain the offer and start a trial.
@@ -179,3 +181,7 @@ If Gauntlet helps your workflow, star the repository and share a small example o
 ## License
 
 Copyright © 2026 **Jeferson Propheta**. Documentation and skill instructions: **CC BY 4.0**. Original code, tests, and JSON templates: **MIT**. The original demo film, cover, and captions are **CC BY 4.0**; its included font retains the [SIL Open Font License](demo/fonts/OFL.txt). See [LICENSE](LICENSE) and the [source attribution](skills/gauntlet-loop/references/sources.md). Retain upstream credits when sharing adaptations.
+
+## Next evidence milestones
+
+The [quality roadmap](docs/quality-roadmap.md) describes the paired evaluation pilot and compatibility checks still needed. The [adoption plan](docs/adoption-plan.md) connects those results to creator demonstrations and genuine user adoption. The [wizard example](examples/wizard/README.md) records the default setup-to-execution flow.

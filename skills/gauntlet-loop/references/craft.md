@@ -31,6 +31,12 @@ AAA is a demanding craft target, not a certification. Judge fitness for the inte
 - Inspect relevant loading, empty, error, success and disabled states; long labels, localized content and reduced motion. Include dark mode or right-to-left layouts when required by the brief.
 - Name the exact element and observable failure. Recheck repaired states and affected neighbors. Missing runtime access or screenshots are evidence gaps, never an automatic pass.
 
+## Media checks when applicable
+
+For video or another rendered deliverable with sound, define the relevant playback and listening checks in the contract before production. Keep the same four critics: Design owns musical fit, sound direction, and pacing; Content owns the message and factual accuracy; Language owns spoken wording and captions; Visual QA owns playback, synchronization, captions, and delivery integrity.
+
+Inspect actual playback. When speech intelligibility or musical fit matters, require an actual audition of the delivered track by a reviewer capable of listening. Record what was heard, the reviewed revision, and any gap. Waveforms, source code, loudness, clipping checks, and successful decoding establish technical properties; they do not prove a suitable score or clear speech. If listening is unavailable, keep that mandatory check unverified and report the limitation. Do not infer a listening pass from a visually polished film or invent another scoring role.
+
 ## Sources and credit
 
 Original Gauntlet synthesis; no upstream workflow is reproduced.

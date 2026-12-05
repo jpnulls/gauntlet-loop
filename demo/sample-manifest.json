@@ -1,0 +1,111 @@
+{
+  "source": "https://github.com/sgossner/VSCO-2-CE",
+  "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "license": "CC0-1.0",
+  "samples": [
+    {
+      "id": "cello_low_1",
+      "path": "Strings/Cello Section/spic/spic_E1_v2_RR1.wav",
+      "root_midi": 40,
+      "bytes": 459140,
+      "git_blob_sha1": "9d40bd22e27a51218e404019a2b5920529cb2015",
+      "sha256": "c7fec3551d21e326c2478ce9073cf8239485de835042c01e34c85fd692bf1ff4"
+    },
+    {
+      "id": "cello_low_2",
+      "path": "Strings/Cello Section/spic/spic_E1_v2_RR2.wav",
+      "root_midi": 40,
+      "bytes": 494612,
+      "git_blob_sha1": "aa826bae797c1c9b5a4191859fd65321c93949c0",
+      "sha256": "3ef89c9e64a719046cc77dd06af6cda941d0dace8556e24d6bf3ae12fc00a735"
+    },
+    {
+      "id": "cello_mid_1",
+      "path": "Strings/Cello Section/spic/spic_F2_v2_RR1.wav",
+      "root_midi": 53,
+      "bytes": 339830,
+      "git_blob_sha1": "3c0258c27207d83e8f932c732c74534b077e3c08",
+      "sha256": "840ea94753ece4334d62da823cd74a83c3fc8ff28166ff8a71f589d75fc6e591"
+    },
+    {
+      "id": "cello_mid_2",
+      "path": "Strings/Cello Section/spic/spic_F2_v2_RR2.wav",
+      "root_midi": 53,
+      "bytes": 399308,
+      "git_blob_sha1": "a383e1f075923e4452286f07b4c1a2aae7b9a0b7",
+      "sha256": "f00536e596eadd7b61f944f812e7d08683ee0d7ddfedac6573516657585dfbbe"
+    },
+    {
+      "id": "violin_1",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr1.wav",
+      "root_midi": 66,
+      "bytes": 166870,
+      "git_blob_sha1": "f08c57a675190d1f562d4055b8fda58064f69cdc",
+      "sha256": "b24b5f833660b73c9ea8beade5faa73989a7016916cf5f1bece93bdb4938b221"
+    },
+    {
+      "id": "violin_2",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr2.wav",
+      "root_midi": 66,
+      "bytes": 192442,
+      "git_blob_sha1": "2e51e90cf6031974c73c1045a7c97f1e6587140b",
+      "sha256": "c310364866ff7e0c15a442bf23ba2d4b2bc874682d35a44817d1b00d19e215a7"
+    },
+    {
+      "id": "horn",
+      "path": "Brass/F Horn/sus/MOHorn_sus_F2_v3_1.wav",
+      "root_midi": 53,
+      "bytes": 1692688,
+      "git_blob_sha1": "af9345753c5b31083a3e344dd7bbf6c978de59c3",
+      "sha256": "87351ffabbfb953553edb38d0f53c5f2a3f95a9085024461346ea977afb296bc"
+    },
+    {
+      "id": "trombone",
+      "path": "Brass/Tenor Trombone/sus/tenortbn_sus_F1_v3_1.wav",
+      "root_midi": 41,
+      "bytes": 1197948,
+      "git_blob_sha1": "81a07a374fad649fb6d2589cea8756b0af3fc8f2",
+      "sha256": "7993b96b4a0643f413332cd1321ce992c31a883343a992511d343b9b6ff979b6"
+    },
+    {
+      "id": "tremolo",
+      "path": "Strings/Violin Section/Trem/VlnEns_Trem_F#3_v1.wav",
+      "root_midi": 66,
+      "bytes": 1829444,
+      "git_blob_sha1": "1384eeefa5ddd8423f47f492cdef76d3b0197e48",
+      "sha256": "d6e58dc498d520ca1a8e2a487c83722bf80c59f11e3d919daf01485ba7cbe644"
+    },
+    {
+      "id": "drum_1",
+      "path": "Percussion/BDrumNewhit_v5_rr1_Sum.wav",
+      "root_midi": null,
+      "bytes": 588092,
+      "git_blob_sha1": "6a3b5a0fdc56be45b6188c026b2221c31ba8ecb4",
+      "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+    },
+    {
+      "id": "drum_2",
+      "path": "Percussion/BDrumNewhit_v5_rr2_Sum.wav",
+      "root_midi": null,
+      "bytes": 614388,
+      "git_blob_sha1": "cb6a7fc6201c4466ab5ea2a0bc62359a04d2ca37",
+      "sha256": "a83943f8125ae39469ef5dab1d0be2fe3145c6842c0621b27be5d86aa44b325d"
+    },
+    {
+      "id": "snare",
+      "path": "Percussion/Snare2-HitNS_v5_rr1_Sum.wav",
+      "root_midi": null,
+      "bytes": 252338,
+      "git_blob_sha1": "a0168bb64d2c075717920758ea52269a5df44de4",
+      "sha256": "b9849b49d0c440ff5aa189d80b89e0f865410b2c67f808d62293c2a1a9b19369"
+    },
+    {
+      "id": "cymbal",
+      "path": "Percussion/cymbal-crash1_mp_rr1.wav",
+      "root_midi": null,
+      "bytes": 1253390,
+      "git_blob_sha1": "41338062a3c8c9510959464334b38bbdcdfd1677",
+      "sha256": "36d5beaaaa28cd4865a71647f89743ba4e7f5f76a3a3bc011548ead7303050fc"
+    }
+  ]
+}

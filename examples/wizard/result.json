@@ -1,0 +1,18 @@
+{
+  "terminal_state": "PASS",
+  "current_round": 1,
+  "max_rounds": null,
+  "threshold": 9,
+  "elapsed_seconds": 107.6,
+  "scores": {
+    "design": 10,
+    "content": 10,
+    "language": 10,
+    "visual_qa": 10
+  },
+  "review_method": "Four independent critic contexts, run in two waves.",
+  "measured_interval": "Execution after completed brief; earlier setup exchange was not metered.",
+  "cost": null,
+  "word_count": 33,
+  "example_type": "Fictional text task; functional setup validation, not a comparative benchmark."
+}
