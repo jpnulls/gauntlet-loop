@@ -5,7 +5,7 @@ description: Create, review, and improve code, interfaces, research, data, plans
 
 # JP Proofcraft
 
-Author: **Jeferson Propheta** · Version: **2.0.0** · Invocation: **jp-proofcraft**
+Author: **Jeferson Propheta** · Version: **2.0.1** · Invocation: **jp-proofcraft**
 
 Use English throughout. Produce the requested work, inspect it, repair observed defects, and finish with an honest result. AAA means exceptional fitness and craft within the agreed scope; it is not a certification. A numerical score does not establish popularity, correctness, or human preference by itself.
 
@@ -29,6 +29,8 @@ Set `max_rounds: null` unless the user explicitly chooses a positive count. Do n
 
 Select only the relevant profiles in [task-profiles.md](references/task-profiles.md): visual/UI, code/automation, research/decisions, data/calculations, communication, documents/plans, or media. For a hybrid task, compose acceptance coverage while retaining four critics with five criteria each. Every requested deliverable must have its own purpose, acceptance observations, checks, and evidence. A finished caption cannot stand in for a missing or unreviewed video.
 
+For a review-only task, distinguish the assessed target from the assessment you are delivering. Freeze the target inputs as evidence and include the substantive assessment itself as a primary deliverable with its own coverage. State the target verdict separately from completion of the assessment. A complete assessment may correctly conclude that the original target is BLOCKED; it must never imply that missing target work has passed. Keep any original target gate record intact.
+
 Before building, record:
 
 - The intended user outcome and one or two concrete observations that would demonstrate it.
@@ -50,6 +52,8 @@ Resolve editing, execution, research, rendering, listening, and independent revi
 - [visual-direction.md](references/visual-direction.md): only for new or changed visual surfaces.
 - [rubric.md](references/rubric.md): scoring and review discipline before the first review.
 
+Read the selected profile and relevant rubric sections, not every profile or integration. For a small complete brief, avoid loading entire reference catalogs or re-reading helper implementations; open additional guidance only when a concrete task decision needs it.
+
 Distinguish adapted guidance from actual tool execution. Use installed trusted skills when useful, without nesting their controllers, intake, or review loops. Optional capabilities must improve the agreed result within its budget; their names are not evidence of quality. Do not install frameworks, purchase services, or add global hooks merely to run this skill.
 
 ### Visual work: make the direction a decision
@@ -58,13 +62,17 @@ Use **preserve** for local repairs/extensions of an established system, **evolve
 
 Record a small direction signature: narrative/structure, first view, composition, type roles, imagery, density, color logic, and motion purpose. Compare with supplied or authorized accessible prior work when relevant. An explicit alternative should change meaningful structure or storytelling as well as another major axis; a new accent color is insufficient. This is a review heuristic, not a numerical originality guarantee. Inspect the actual render against the chosen direction. If no prior work is accessible, record that limit instead of claiming a comparison.
 
-Keep navigation, legibility, accessibility, brand rules, and familiar interaction behavior intact. Never impose a fixed palette, font pairing, hero, card grid, cinematic effect, or illustration on every request. Skip visual exploration for nonvisual tasks. Use purposeful motion only where it helps; dynamism also comes from information structure, composition, imagery, and interaction.
+Keep navigation, legibility, accessibility, brand rules, and familiar interaction behavior intact. Never impose a fixed palette, font pairing, hero, card grid, cinematic effect, or illustration on every request. Skip visual exploration for nonvisual tasks. Use purposeful motion only where it helps; dynamism also comes from information structure, composition, imagery, and interaction. When font coverage is unverified, use self-contained SVG or CSS for control icons with meaningful text labels; do not depend on an unverified Unicode symbol.
 
 ## 4. Build one strong candidate and collect evidence
 
 Use one writer for a shared artifact. Parallelize independent work or disjoint implementation only with clear ownership. Preserve successful existing work. Run applicable cheap checks before expensive review and repair obvious defects within the same overall budget. No unlimited hidden preflight loop.
 
 Exercise the actual success condition: an API's behavior, a calculation's result, a source's support for a claim, a plan's feasibility, a reader's next action, or an interface's important flow. Compilation and polished formatting cannot substitute for these observations. Use current primary sources when external facts require research. Preserve uncertainty, units, assumptions, and contrary evidence.
+
+For a small, reversible task, keep the acceptance record compact and proportional. Preserve all four roles and their five criterion judgments, but store those judgments once in the review record. Do not duplicate the full matrix in a prose report or write a separate essay for each phase. Batch related local record creation when their inputs are already known, and reuse relevant checks instead of creating tests that merely assert the chosen wording.
+
+Capture the command, working directory, exit code, stdout, and stderr for required executable checks, including failed attempts. Preserve failed receipts when retrying; never replace them with a success-only log. Resolve fixture paths from an explicit task root rather than brittle parent-directory counting.
 
 Freeze one shared candidate/evidence bundle before review. Include primary output files, relevant dependencies, actual receipts, and every required coverage obligation. The schema-2 verifier checks declared deliverables and typed evidence coverage. It cannot authenticate a reviewer or judge the truth of an observation.
 
@@ -119,7 +127,9 @@ Until-pass mode has no implicit round cap. If two repair cycles close no materia
 
 ## 7. Deliver and retain a small checkpoint
 
-Lead with the actual deliverable. Separately report **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT**, **BLOCKED**, **STALLED**, or **STOPPED**; actual rounds and elapsed time; four scores; per-deliverable completion; checks; and specific remaining gaps. Do not claim independent review, listening, real-world effectiveness, originality, or tool execution without evidence. A process pass is not an external benchmark.
+Lead with the actual deliverable. Use a compact receipt by default: status, four scores, rounds, observed time, checks, and remaining gaps. For a small task, aim for 100–200 words without repeating the brief, feature list, or full criterion matrix. Expand only when the user requests an audit trail or material findings need explanation; detailed criterion records stay in the checkpoint. Finalize the controller’s execution receipt after the gate. For a file receipt, record its path as `execution_receipt` in schema 2; keep it out of `deliverables` and the candidate snapshot, even when the user requests that receipt. Include the actual final status and scores in the receipt instead of only linking to them. A substantive user-requested report is still a primary deliverable; never relabel it as a receipt to evade review. Never omit material failures to meet a length target.
+
+Separately report **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT**, **BLOCKED**, **STALLED**, or **STOPPED**; actual rounds and elapsed time; four scores; per-deliverable completion; checks; and specific remaining gaps. Do not claim independent review, listening, real-world effectiveness, originality, or tool execution without evidence. A process pass is not an external benchmark.
 
 Keep private state in `.proofcraft/<run-id>/`: brief/contract, direction when relevant, immutable reports/evidence, best candidate, blocker, and next action. Resume older `.gauntlet/` runs when deliberately migrating; never restart intake solely because the brand changed. Revalidate affected dependencies. Keep credentials and sensitive data out of checkpoints and public examples.
 

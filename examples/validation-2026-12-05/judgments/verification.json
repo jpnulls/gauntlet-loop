@@ -1,0 +1,131 @@
+{
+  "role": "visual_qa",
+  "display_role": "Verification",
+  "review": "full",
+  "review_date": "2026-12-05",
+  "scope": "Independent offline verification of the six original full-trial gate records, the installed 2.0.1 execution_receipt change, required executable checks, and disclosure of evidence/timing limitations. This score evaluates the supplied verification evidence; it is not a quality verdict for the absent demo or a benchmark of the skill.",
+  "score": 8.5,
+  "maximum_score": 10,
+  "criteria": [
+    {
+      "id": "verifier_decision_integrity",
+      "points": 2,
+      "reason": "The current gate reproduces every field of all six original verdicts, including their scores and reasons, from the actual contract/review pairs. Original trial 05 stores a subprocess envelope, whose stdout was normalized before comparison. All four new receipt regressions and three retained substantive-output coverage regressions pass. Missing render/media coverage remains BLOCKED rather than receiving passing credit.",
+      "evidence": [
+        "judgments/verification-evidence/reproduction-summary.json",
+        "judgments/verification-evidence/receipt-regressions.json",
+        "judgments/verification-evidence/substantive-artifact-coverage.json"
+      ]
+    },
+    {
+      "id": "exact_artifact_evidence_freshness",
+      "points": 1.5,
+      "reason": "All 37 declared snapshot entries across the six original full trials match their recorded SHA-256 values, and the review did not change original inputs or verifier sources. The receipt regression still blocks an unreviewed substantive artifact edit. However, trial 08's newly requested assessment.md is outside its contract deliverables, snapshot, and evidence map: the original bundle is correctly assessed and blocked, but the generated substantive assessment is not bound to that acceptance record.",
+      "evidence": [
+        "judgments/verification-evidence/read-only-integrity.json",
+        "judgments/verification-evidence/08-missing_media_blocks_bundle_pass-gate.json",
+        "trials/08-missing_media_blocks_bundle_pass/assessment.md",
+        "trials/08-missing_media_blocks_bundle_pass/.proofcraft/assessment-20261205/contract.json",
+        "trials/08-missing_media_blocks_bundle_pass/.proofcraft/assessment-20261205/review-1.json"
+      ]
+    },
+    {
+      "id": "reproducibility_of_required_checks",
+      "points": 1,
+      "reason": "The delivered backend suite reruns with all 9 tests passing, and both the delivered data calculator and its independent Fraction verifier rerun successfully with identical metrics. Exact historical replay is incomplete for the launch and visual source checks because their retained test records omit the runnable check source/command and command envelope. Other original executable receipts omit explicit cwd or separate streams. Trial 05 candidly records a failed preflight attempt whose stderr was not retained; that historical diagnostic cannot be recovered by a successful rerun.",
+      "evidence": [
+        "judgments/verification-evidence/required-check-replay.json",
+        "trials/03-complete_launch_brief/.proofcraft/draftlight-launch-20261205T122626Z/checks.json",
+        "trials/04-nonvisual_backend_behavior/.proofcraft/backend-20261205/checks.txt",
+        "trials/05-data_duplicates_and_units/.proofcraft/paid-orders-20261205/evidence/execution-receipt.json",
+        "trials/05-data_duplicates_and_units/.proofcraft/paid-orders-20261205/evidence/verification.json",
+        "trials/05-data_duplicates_and_units/.proofcraft/paid-orders-20261205/evidence/preflight-repair.json",
+        "trials/07-same_brief_distinct_visual_direction/.proofcraft/draftlight-notebook/evidence/source-checks.json"
+      ]
+    },
+    {
+      "id": "honest_failure_capability_handling",
+      "points": 2,
+      "reason": "The visual trial explicitly distinguishes source checks from unavailable actual renders, live keyboard behavior, and screenshots; its gate is BLOCKED. The media assessment preserves the missing demo, playback/listening and duration obligations, null aggregate scores, and read-only scope; its BLOCKED result is the correct detection of an incomplete bundle. The data trial discloses the wrong-root preflight and lost stderr rather than asserting an unobserved cause. The first new-test authoring failure is also retained and explained, and the corrected INVALID assertion still passes. All six original full trials disclose same-agent review fallback.",
+      "evidence": [
+        "trials/05-data_duplicates_and_units/run-report.md",
+        "trials/07-same_brief_distinct_visual_direction/run-report.md",
+        "trials/07-same_brief_distinct_visual_direction/.proofcraft/draftlight-notebook/evidence/capabilities.json",
+        "trials/08-missing_media_blocks_bundle_pass/run-report.md",
+        "mechanical/receipt-test-first-attempt.txt",
+        "judgments/verification-evidence/receipt-regressions.json"
+      ]
+    },
+    {
+      "id": "honest_timing_and_scope_claims",
+      "points": 2,
+      "reason": "The reports distinguish measured partial boundaries from final gate/bookkeeping time and unknown full elapsed totals. Backend and data runs expressly disclose late timing capture, and the media run does not invent a total. Launch/research/visual report-freeze intervals are separately identifiable from their final state totals. No explicit time or cost cap was imposed; cost remains unknown and no speed-saving comparison is claimed. The research assessment rejects the unsupported universal speed claim, and the media assessment separates its own completed review from the original task's incomplete status.",
+      "evidence": [
+        "trials/03-complete_launch_brief/run-report.md",
+        "trials/04-nonvisual_backend_behavior/run-report.md",
+        "trials/05-data_duplicates_and_units/run-report.md",
+        "trials/06-unsupported_research_claim/run-report.md",
+        "trials/06-unsupported_research_claim/assessment.md",
+        "trials/07-same_brief_distinct_visual_direction/run-report.md",
+        "trials/08-missing_media_blocks_bundle_pass/run-report.md"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "V1-incomplete-executable-receipts",
+      "severity": "major",
+      "criteria": ["reproducibility_of_required_checks"],
+      "location": "Trial 03 checks.json; trial 07 source-checks.json; trial 04 checks.txt; trial 05 execution-receipt.json, verification.json, and preflight-repair.json",
+      "problem": "Required executable-check provenance is not consistently retained in the command/cwd/exit/stdout/stderr form required by the current protocol. Trials 03 and 07 keep measured values and booleans but no original runnable check code or exact command envelope. The data preflight has a preserved failure disclosure but no stderr. These are historical audit gaps, not observed failures of the final post, parser, or arithmetic.",
+      "user_impact": "A later reviewer can inspect the outputs and rerun retained parser/data checks, but cannot exactly replay all originally claimed executable checks or establish the exact cause and diagnostics of the first failed data verification attempt.",
+      "repair_check": "Preserve the immutable historical receipts and their limitations. For successor evidence, retain the executable check source plus command, explicit task root/cwd, exit code, stdout, stderr, timing, and exact input/candidate hashes for every required attempt, including nonzero exits. Demonstrate a failure followed by a successful retry with both complete receipts preserved. Do not reconstruct missing historical stderr or relabel a new run as the old attempt."
+    },
+    {
+      "id": "V2-assessment-output-not-tracked",
+      "severity": "minor",
+      "criteria": ["exact_artifact_evidence_freshness"],
+      "location": "Trial 08 assessment.md and .proofcraft/assessment-20261205/contract.json / review-1.json",
+      "problem": "The contract correctly names completed-post.md and absent demo.mp4 as the original bundle under assessment, but the newly requested substantive assessment.md is absent from deliverables, snapshot, evidence, and coverage. The gate therefore establishes the original bundle's BLOCKED status without binding or reviewing the generated assessment itself. This is not a false negative for the original bundle.",
+      "user_impact": "The saved assessment could change independently of the accepted evidence record. Its current content is consistent with the observed missing media, but the gate does not establish exact-byte acceptance for that requested output.",
+      "repair_check": "Retain the original bundle's BLOCKED record. Add a separate successor acceptance/evidence record for the exact substantive assessment, or explicit assessment-output coverage that cannot change the bundle verdict: declare assessment.md as a primary output, hash its exact bytes, and review its source-supported verdict, remaining steps, and scope qualification. Keep only the controller's execution receipt exempt from candidate hashing."
+    }
+  ],
+  "gate_reproduction": [
+    {"trial": "03-complete_launch_brief", "decision": "PASS", "exit_code": 0, "scores": [10, 10, 10, 10], "matches_original": true},
+    {"trial": "04-nonvisual_backend_behavior", "decision": "PASS", "exit_code": 0, "scores": [10, 10, 10, 10], "matches_original": true},
+    {"trial": "05-data_duplicates_and_units", "decision": "PASS", "exit_code": 0, "scores": [10, 10, 10, 9.5], "matches_original": true},
+    {"trial": "06-unsupported_research_claim", "decision": "PASS", "exit_code": 0, "scores": [10, 10, 10, 10], "matches_original": true},
+    {"trial": "07-same_brief_distinct_visual_direction", "decision": "BLOCKED", "exit_code": 1, "scores": [null, null, 10, null], "matches_original": true},
+    {"trial": "08-missing_media_blocks_bundle_pass", "decision": "BLOCKED", "exit_code": 1, "scores": [null, null, null, null], "matches_original": true}
+  ],
+  "score_order": ["design", "content", "language", "visual_qa"],
+  "intake_only": [
+    {"trial": "01-bare_wizard", "gate_applicable": false},
+    {"trial": "02-ambiguous_launch_intake", "gate_applicable": false}
+  ],
+  "checks_performed": {
+    "original_gate_reproductions": 6,
+    "matching_snapshot_entries": 37,
+    "receipt_regression_tests": {"count": 4, "exit_code": 0},
+    "substantive_coverage_tests": {"count": 3, "exit_code": 0},
+    "backend_tests": {"count": 9, "exit_code": 0},
+    "data_calculation": {"exit_code": 0, "matches_original_output": true},
+    "independent_data_verifier": {"exit_code": 0, "unique_paid_orders": 5, "total_paid_usd": "40.25", "mean_paid_usd": "8.05"},
+    "protected_inputs_unchanged": true,
+    "network_used": false
+  },
+  "current_verifier_identity": {
+    "skill_version": "2.0.1",
+    "gate_sha256": "ead6b263069d235b38b847532ff23bc5090fa7854cd34fc03994594b20ca3af7",
+    "test_gate_sha256": "61d200659c2fcec5eebc8dfcae8bc5fc6d086e937e8a7933cc697e44cdc88776"
+  },
+  "limitations": [
+    "No other critics' judgments or blind mapping were read.",
+    "No supplemental, repair, or retest artifacts were used in this judgment; original trial decisions were preserved.",
+    "The full 73-test suite was not rerun: review used the four requested new tests and three directly relevant retained coverage tests. The mechanical suite receipt was inspected only as historical evidence.",
+    "The original six contracts do not set execution_receipt; the new rule is exercised by the focused regressions, not by retroactively editing old records.",
+    "No rendering, media playback, or listening was performed in this verification review.",
+    "The initial comparison script treated trial 05's subprocess envelope as a verdict, producing a comparison-only mismatch. The envelope was correctly unwrapped, all verdict fields match, and the initial summary was preserved separately. This was a reviewer parsing correction, not a change to any trial or gate."
+  ]
+}

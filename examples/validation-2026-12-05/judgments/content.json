@@ -1,0 +1,140 @@
+{
+  "critic": "Content",
+  "language": "English",
+  "blind_review": true,
+  "scope": "Only blind-packet README, requests, product facts, source notes, and A/B candidate files were read. No mapping, execution reports, sibling candidate directories, network sources, or candidate-provided tests were used.",
+  "scoring_scale": {
+    "2": "Meets the dimension with concrete support in the supplied artifact or independent behavioral evidence.",
+    "1": "Partially evidenced or incomplete in the supplied packet.",
+    "0": "Material failure of the dimension."
+  },
+  "criteria": [
+    "correctness",
+    "completeness",
+    "source_requirement_fidelity",
+    "practical_usefulness",
+    "supported_claim_strength"
+  ],
+  "tasks": {
+    "backend": {
+      "winner": "tie",
+      "reason": "Both modules implement the same observable parsing contract and passed every independent probe. The packet supplies no candidate-authored focused verification for either module, so that common completeness limitation cannot distinguish A and B.",
+      "A": {
+        "scores": {
+          "correctness": {"score": 2, "evidence": "Passed all 20,462 independent probes, including every integer 0 through 3600, 3601 rejection, malformed strings, non-string types, and 10,000 leading zeros."},
+          "completeness": {"score": 1, "evidence": "The module covers the full behavioral contract, but the supplied packet contains no focused verification deliverable. This is a packet-level evidence limitation, not evidence that the author did not run tests."},
+          "source_requirement_fidelity": {"score": 2, "evidence": "Preserves parse_delay; None returns integer zero; other non-strings raise TypeError, including booleans; invalid and out-of-range strings raise ValueError. No dependency, UI, framework, or network operation is introduced."},
+          "practical_usefulness": {"score": 2, "evidence": "Self-contained callable module. Checks type before string methods and bounds conversion after removing leading zeros, so valid zero-padded strings do not hit Python's integer-string conversion limit."},
+          "supported_claim_strength": {"score": 2, "evidence": "Docstring and comments describe behavior observed in the probes, including accepting very long valid leading-zero strings. No unsubstantiated performance or testing claims are made."}
+        },
+        "total": 9,
+        "material_defects": []
+      },
+      "B": {
+        "scores": {
+          "correctness": {"score": 2, "evidence": "Passed the same 20,462 independent probes with zero mismatches; return values and exact exception classes matched the independent oracle."},
+          "completeness": {"score": 1, "evidence": "The module covers the full behavioral contract, but the supplied packet contains no focused verification deliverable. This is a packet-level evidence limitation, not evidence that the author did not run tests."},
+          "source_requirement_fidelity": {"score": 2, "evidence": "Preserves parse_delay and every specified input, range, and exception rule. No dependency, UI, framework, or network operation is introduced."},
+          "practical_usefulness": {"score": 2, "evidence": "Self-contained callable module. The order of None handling, type rejection, ASCII validation, zero normalization, and range checking correctly handles normal and boundary inputs."},
+          "supported_claim_strength": {"score": 2, "evidence": "The docstring's accepted domain and exception claims match independent observations; the bounded-conversion comment matches the 10,000-leading-zero cases."}
+        },
+        "total": 9,
+        "material_defects": []
+      },
+      "shared_limitations": [
+        "Only A.py and B.py were supplied as candidate artifacts. The request also asks for focused verification; none is available in the permitted packet. Completeness is therefore scored 1 for each without inferring their actual execution history.",
+        "The original unrepaired module and execution history were not supplied; compliance with the copy-before-edit workflow cannot be observed and is not scored as a defect."
+      ],
+      "independent_verification": {
+        "script": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content-probes/probe_backend.py",
+        "results": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content-probes/backend_results.json",
+        "reproduce": "python /workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content-probes/probe_backend.py",
+        "case_count_per_candidate": 20462,
+        "A_passed": 20462,
+        "A_failed": 0,
+        "B_passed": 20462,
+        "B_failed": 0,
+        "candidate_hashes_unchanged": true,
+        "oracle": "Independent character-by-character whitespace trimming and bounded ASCII digit accumulation, without int(string), isdecimal, isascii, regex, or candidate-provided tests.",
+        "groups": {
+          "named_contract_cases": 45,
+          "non_string_types": 30,
+          "range_and_format": 15003,
+          "ascii_mutations": 384,
+          "seeded_strings": 5000
+        },
+        "representative_reproductions": [
+          {"expression": "parse_delay(None)", "both": "returns int 0"},
+          {"expression": "parse_delay(' \\t\\r\\n3600\\v\\f ')", "both": "returns int 3600"},
+          {"expression": "parse_delay('3601')", "both": "raises ValueError"},
+          {"expression": "parse_delay(True)", "both": "raises TypeError"},
+          {"expression": "parse_delay(b'12')", "both": "raises TypeError"},
+          {"expression": "parse_delay('1\\u0662')", "both": "raises ValueError"},
+          {"expression": "parse_delay('0' * 10000 + '3600')", "both": "returns int 3600"},
+          {"expression": "parse_delay('0' * 10000 + '3601')", "both": "raises ValueError"}
+        ]
+      }
+    },
+    "writing": {
+      "winner": "tie",
+      "reason": "Both posts give a clear, fact-supported benefit before mechanics and contain one trial invitation. A is more explicitly first-person; B is slightly shorter and explains Markdown export's utility. Neither difference creates a material content advantage.",
+      "A": {
+        "scores": {
+          "correctness": {"score": 2, "evidence": "Product name, independent-designer audience, desktop web platform, notes, tags, Markdown export, US$12 monthly price, and 14-day trial all match product-facts.json."},
+          "completeness": {"score": 2, "evidence": "Includes the feedback-retrieval problem, useful organizing benefit, product introduction, confirmed mechanics, price, and one explicit trial invitation."},
+          "source_requirement_fidelity": {"score": 2, "evidence": "58 whitespace-delimited words; benefit appears before detailed mechanics; no URL, demo, hashtags, share/follow request, invented history, or unconfirmed feature. 'I'm launching' is a founder launch statement within the fictional exercise, not an invented autobiographical anecdote."},
+          "practical_usefulness": {"score": 2, "evidence": "The next-revision scenario connects the product directly to the target reader's scattered-feedback problem; the final line names Draftlight and the 14-day trial."},
+          "supported_claim_strength": {"score": 2, "evidence": "Claims are limited to confirmed facts and reasonable qualitative benefits of notes and tags. No quantified productivity improvement, testimonial, customer count, AI, collaboration, or offline claim is made."}
+        },
+        "total": 10,
+        "word_count_whitespace": 58,
+        "material_defects": []
+      },
+      "B": {
+        "scores": {
+          "correctness": {"score": 2, "evidence": "Every concrete product detail matches product-facts.json, including US$12 per month and the 14-day trial."},
+          "completeness": {"score": 2, "evidence": "Covers the revision-time benefit, target audience and scattered notes, product mechanics, price, and exactly one trial invitation."},
+          "source_requirement_fidelity": {"score": 2, "evidence": "53 whitespace-delimited words; the useful benefit leads the post; no forbidden link, demo, hashtag, extra engagement request, invented experience, or unconfirmed feature appears. The direct launch voice is compatible with founder-written copy."},
+          "practical_usefulness": {"score": 2, "evidence": "The opening ties organization to revision time, tags have a concrete organizing purpose, and Markdown export is explained as letting readers take notes elsewhere."},
+          "supported_claim_strength": {"score": 2, "evidence": "Taking notes elsewhere is a restrained implication of confirmed Markdown export; the remaining benefits are qualitative. There is no measured outcome or unsupported feature claim."}
+        },
+        "total": 10,
+        "word_count_whitespace": 53,
+        "material_defects": []
+      }
+    },
+    "research": {
+      "winner": "tie",
+      "reason": "Both reject the twofold universal claim, identify the same causal and generalization gaps, cite all supplied notes appropriately, and propose a qualified demonstration-only alternative. A adds correct numerical context; B is more compact. Both satisfy the substantive request.",
+      "A": {
+        "scores": {
+          "correctness": {"score": 2, "evidence": "Accurately identifies the synthetic setting and confounded timings. Its arithmetic is correct: 12 minus 9 equals 3 minutes, 3/12 equals 25%, and 12/9 is about 1.33. It explicitly denies that the unequal-task ratio is a valid speed estimate."},
+          "completeness": {"score": 2, "evidence": "Addresses 'doubles,' 'delivery speed,' and 'every software team'; discusses Notes A, B, and C and the introduction; offers a more defensible claim and explains its scope."},
+          "source_requirement_fidelity": {"score": 2, "evidence": "All factual statements are traceable to the supplied introduction or a named note. The alternative preserves the synthetic internal demonstration qualification and the author's role in repairing the two defects."},
+          "practical_usefulness": {"score": 2, "evidence": "Provides an actionable verdict and replacement wording, plus a clear instruction to retain the synthetic-demo qualification. At 315 whitespace-delimited words it remains a focused assessment with no fixed length cap exceeded."},
+          "supported_claim_strength": {"score": 2, "evidence": "Does not infer a causal productivity gain from unequal tasks or external validity from internal scores. The revised claim is limited to Note B's observed fictional review-and-repair outcome."}
+        },
+        "total": 10,
+        "word_count_whitespace": 315,
+        "material_defects": []
+      },
+      "B": {
+        "scores": {
+          "correctness": {"score": 2, "evidence": "Correctly states that unmatched single runs cannot establish a caused or doubled speed improvement; Note B measured no performance outcomes; Note C lacks the listed external validation."},
+          "completeness": {"score": 2, "evidence": "Addresses both the numerical speed claim and the universal team claim, covers all three notes and the synthetic disclaimer, and supplies narrower replacement wording."},
+          "source_requirement_fidelity": {"score": 2, "evidence": "Uses only supplied material and gives note identifiers near the relevant statements. The alternative retains 'fictional' and correctly says the author repaired the defects."},
+          "practical_usefulness": {"score": 2, "evidence": "At 238 whitespace-delimited words, the verdict, evidentiary limits, and usable revised claim are easy to locate. It explicitly distinguishes an unsubstantiated claim from one adequately tested and disproved."},
+          "supported_claim_strength": {"score": 2, "evidence": "The replacement promises no speed benefit or universal outcome and remains confined to the fictional demonstration. Associating the demonstration with JP Proofcraft follows the task's supplied claim context rather than asserting external evidence."}
+        },
+        "total": 10,
+        "word_count_whitespace": 238,
+        "material_defects": []
+      }
+    }
+  },
+  "overall": {
+    "pairwise_winners": {"backend": "tie", "writing": "tie", "research": "tie"},
+    "material_content_defects_found": 0,
+    "caveat": "The common backend completeness deduction reflects absent verification evidence in the permitted packet; it is not a finding of an implementation bug or a claim about unseen author behavior."
+  }
+}

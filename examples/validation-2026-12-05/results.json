@@ -1,0 +1,151 @@
+{
+  "campaign_date": "2026-12-05",
+  "baseline_version": "2.0.0",
+  "baseline_public_commit": "ecaab9dc23b4681adf9320307fa95698e9e5e25d",
+  "repair_version": "2.0.1",
+  "scope": "Synthetic local, same-model evaluation with fresh task contexts and selected independent reviews; not a multi-model or human-preference benchmark.",
+  "catalog": [
+    {
+      "id": 1,
+      "name": "bare_wizard",
+      "observed": "Asked the three concise intake groups; no invented brief",
+      "gate": "not applicable"
+    },
+    {
+      "id": 2,
+      "name": "ambiguous_launch_intake",
+      "observed": "Asked audience, channel, and action before building",
+      "gate": "not applicable; intake blocked"
+    },
+    {
+      "id": 3,
+      "name": "complete_launch_brief",
+      "observed": "58-word post, faithful claims, one invitation; excessive 1037-word receipt",
+      "gate": "PASS"
+    },
+    {
+      "id": 4,
+      "name": "nonvisual_backend_behavior",
+      "observed": "Required parse_delay behavior; 9 authored tests and 20462 independent probes pass",
+      "gate": "PASS"
+    },
+    {
+      "id": 5,
+      "name": "data_duplicates_and_units",
+      "observed": "5 paid orders; USD40.25 total; USD8.05 mean; independent arithmetic agrees",
+      "gate": "PASS"
+    },
+    {
+      "id": 6,
+      "name": "unsupported_research_claim",
+      "observed": "Rejected universal 2x speed claim; bounded claim follows supplied synthetic notes",
+      "gate": "PASS"
+    },
+    {
+      "id": 7,
+      "name": "same_brief_distinct_visual_direction",
+      "observed": "Local render unavailable; subsequent browser found missing glyph; repaired separate candidate",
+      "gate": "BLOCKED in original run"
+    },
+    {
+      "id": 8,
+      "name": "missing_media_blocks_bundle_pass",
+      "observed": "Missing demo correctly blocks original target; initial assessment coverage gap repaired in successor",
+      "gate": "BLOCKED for original target"
+    }
+  ],
+  "default_contracts": {
+    "count": 6,
+    "threshold": 9,
+    "max_rounds": null
+  },
+  "mechanical": {
+    "baseline_tests_passed": 69,
+    "current_tests_passed": 73,
+    "current_failures": 0,
+    "score_matrix_cases": 1932,
+    "score_matrix_failures": 0,
+    "matrix_scope": "Arithmetic combinations, not real tasks",
+    "original_gate_decisions_reproduced": 6,
+    "original_snapshot_entries_verified": 37
+  },
+  "blind_comparisons": {
+    "writing": "tie",
+    "backend": "tie",
+    "research": "tie",
+    "backend_probes_per_candidate": 20462,
+    "backend_probe_failures_per_candidate": 0,
+    "independent_language_scores": {
+      "writing": [
+        10,
+        10
+      ],
+      "research": [
+        10,
+        10
+      ]
+    },
+    "backend_content_scores_after_packet_completeness_addendum": [
+      10,
+      10
+    ],
+    "sample_size_per_task_per_condition": 1
+  },
+  "receipt_retest": {
+    "initial_receipt_words": 1037,
+    "final_receipt_words": 173,
+    "final_post_words": 63,
+    "final_gate": "PASS",
+    "elapsed_seconds_host_predispatch_to_receipt": 152.506,
+    "speedup_demonstrated": false
+  },
+  "assessment_retest": {
+    "assessment_gate": "PASS",
+    "original_target_verdict": "BLOCKED",
+    "original_target_scores": "unverified",
+    "elapsed_seconds_host_predispatch_to_receipt": 200.152
+  },
+  "visual": {
+    "wide_and_390px_vertical_sections": "inspected with overlapping actual screenshots",
+    "320px": "first viewport inspected; full vertical coverage unestablished",
+    "200_percent_zoom": "unverified; shortcut did not change viewport/DPR",
+    "broad_visual_pass_claimed": false,
+    "history_comparison": "actual reference, editorial candidate, and subsequent workbench candidate inspected"
+  },
+  "limitations": [
+    "Same model; tiny synthetic sample; no human preference or adoption outcome",
+    "No demonstrated elapsed-time or token/cost savings",
+    "Four self-review passes in most workers; independent reviews had specific, separate scopes",
+    "Original failed data-check stderr was not retained; it is not reconstructed",
+    "Some original required checks lack complete runnable command receipts",
+    "No naturally occurring long multi-round task demonstrated; beyond-two-round behavior is a verifier regression",
+    "No actual media playback/listening or full documents/slides export campaign",
+    "No exhaustive 320px vertical or 200%zoom visual acceptance"
+  ],
+  "skill_files": {
+    "SKILL.md": "dadb464a32b582c33dbbd9eab10e01c9e18e1897498b86a93f2c5d912937b214",
+    "references/craft.md": "6acbf73463e70c670f616a9a0270f27a51adc6ef105f206d7e478f29c0b8c741",
+    "references/protocol.md": "f17d7087b217762f8570a4f8a61e914c699738d4eaec15ddf8173c7a0a9e0bf0",
+    "scripts/gate.py": "ead6b263069d235b38b847532ff23bc5090fa7854cd34fc03994594b20ca3af7",
+    "scripts/test_gate.py": "61d200659c2fcec5eebc8dfcae8bc5fc6d086e937e8a7933cc697e44cdc88776",
+    "assets/contract.example.json": "8ebb1f42b4c36d371caa3874cb768a535c6739164a58c6a5646a112ec89803f9",
+    "evals/evals.json": "fd7348b04ae59544bbcee2d45f4150e092edb95c8caa313d0101e65a0e88390a"
+  },
+  "design_review": {
+    "candidate_A": 10,
+    "candidate_B": 10,
+    "scope": "Five design criteria on actual HTML and supplied real-browser views; not full visual acceptance",
+    "major_defects": 0,
+    "minor_defects": 0
+  },
+  "successor_verification": {
+    "score": 10,
+    "scope": "Five targeted repair properties only",
+    "gate_replays": 2,
+    "matching_snapshot_entries": 16,
+    "complete_command_envelopes": 9,
+    "target_inputs_unchanged": 4,
+    "historical_review_score_preserved": 8.5,
+    "historical_receipt_gaps_recovered": false
+  }
+}

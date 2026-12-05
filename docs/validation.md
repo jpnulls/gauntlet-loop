@@ -1,5 +1,19 @@
 # Validation record
 
+## JP Proofcraft 2.0.1 · 2026-12-05
+
+The [new eight-scenario campaign](../examples/validation-2026-12-05/README.md) ran all catalog cases, three same-task plain-prompt controls, independent critics with specific scopes, and actual cloud-browser checks. Original blocked outcomes and missing historical logs remain preserved.
+
+**73 verifier tests pass**, including four new receipt regressions. A separate 1,932-case score matrix had zero failures. Independent verification reproduced six original gate decisions and 37 file fingerprints; independent backend probes passed 20,462 inputs for each candidate.
+
+Blinded writing, backend, and research comparisons all **tied**. There is no demonstrated general quality advantage or speedup. The small copy retest reduced its execution receipt from 1,037 to 173 words, but observed elapsed time did not improve. Cost and token telemetry were unavailable.
+
+Fixes separate a post-verdict execution receipt from substantive deliverables, track a review-only assessment independently from its target, require complete command receipts, resolve fixtures from explicit task roots, and use portable control icons. The missing-media successor correctly records **assessment PASS / original target BLOCKED**.
+
+Rendered editorial and workbench candidates differ in composition, hierarchy, type, and product demonstration. Independent Design review found no defect in the supplied views and scored each 10/10 on its bounded rubric. Desktop and 390px vertical sections, 320px first views, keyboard focus, anchors, and the Markdown disclosure were observed. Full vertical 320px coverage and 200% zoom remain unverified; no broad visual acceptance pass is claimed.
+
+This is a small, same-model synthetic evaluation, not a cross-model or human-preference benchmark. The [full report and evidence archive](../examples/validation-2026-12-05/README.md) include raw outcomes, exact timing boundaries, failures, successor checks, screenshots, and limitations.
+
 ## JP Proofcraft 2.0.0 · 2026-12-05
 
 The upgrade responds to a launch-copy test that produced accurate but overly procedural text. The audit found material-intake ambiguity, visual-centric criteria, mixed-artifact evidence gaps, and mechanical coverage omissions. These were repaired in the workflow and schema-2 verifier.

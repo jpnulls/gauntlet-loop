@@ -35,7 +35,7 @@ For code, Design concerns architecture and behavior; for research it concerns re
 ## Visual QA
 
 - Inspect the rendered artifact at the agreed viewport sizes. Associate evidence with the candidate revision, route or page, viewport and interaction state. Source inspection alone cannot establish visual correctness.
-- Check overflow, clipping, alignment, image crops, font loading and fallback, unsupported glyphs, hierarchy and contrast. For essential icons, use a self-contained vector or verified font asset instead of assuming Unicode coverage; recheck the delivered render. Test keyboard focus, navigation, touch targets and the primary interaction.
+- Check overflow, clipping, alignment, image crops, font loading and fallback, unsupported glyphs, hierarchy and contrast. For control icons, prefer a self-contained SVG/CSS shape and a meaningful text label when font coverage is unverified; do not wait for a missing-glyph report to make the asset portable. Recheck the delivered render after the repair. Test keyboard focus, navigation, touch targets and the primary interaction.
 - Inspect relevant loading, empty, error, success and disabled states; long labels, localized content and reduced motion. Include dark mode or right-to-left layouts when required by the brief.
 - Name the exact element and observable failure. Recheck repaired states and affected neighbors. Missing runtime access or screenshots are evidence gaps, never an automatic pass.
 

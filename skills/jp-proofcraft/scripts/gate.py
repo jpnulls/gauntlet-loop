@@ -168,6 +168,11 @@ def validate_contract(contract):
     deliverables = strings(contract.get("deliverables"), "deliverables")
     for path in deliverables:
         relative(path)
+    receipt = contract.get("execution_receipt")
+    if receipt is not None:
+        relative(receipt)
+        require(receipt not in deliverables,
+                "Execution receipt is post-verdict metadata, not a primary deliverable")
     obligations = contract.get("required_coverage")
     require(isinstance(obligations, list) and bool(obligations),
             "required_coverage must be a nonempty array")
@@ -216,7 +221,10 @@ def validate_manifest(manifest):
 
 def new_report(contract, manifest, round_number):
     validate_contract(contract)
-    validate_manifest(manifest)
+    files = validate_manifest(manifest)
+    if contract["schema_version"] == 2:
+        require(contract.get("execution_receipt") not in files,
+                "Execution receipt must be excluded from the candidate snapshot")
     positive_int(round_number, "round")
     cap = contract["max_rounds"]
     require(cap is None or round_number <= cap, "Report exceeds max_rounds")
@@ -252,6 +260,9 @@ def check(root, contract, report):
     require(report.get("contract_hash") == expected_contract, "Contract hash mismatch")
     manifest = report.get("snapshot")
     files = validate_manifest(manifest)
+    if version == 2:
+        require(contract.get("execution_receipt") not in files,
+                "Execution receipt must be excluded from the candidate snapshot")
     blocked, failures = [], []
     for path, expected in files.items():
         try:

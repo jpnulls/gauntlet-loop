@@ -1,6 +1,6 @@
 # JP Proofcraft
 
-**By [Jeferson Propheta](https://github.com/jpnulls) · Version 2.0.0**
+**By [Jeferson Propheta](https://github.com/jpnulls) · Version 2.0.1**
 
 A multipurpose agent skill that builds, reviews, and repairs work against a concrete definition of done.
 
@@ -146,7 +146,7 @@ python3 skills/jp-proofcraft/scripts/test_gate.py
 
 Python 3.10+ enables the optional verifier. Without it, the coordinator must apply the acceptance conditions explicitly and disclose the missing deterministic check. See the [execution protocol](skills/jp-proofcraft/references/protocol.md) for commands and compatibility behavior.
 
-The [validation record](docs/validation.md) separates recorded exercises and their limits. Historical 1.x examples remain available for traceability; they are not a comparative benchmark of version 2.0 or every supported host.
+The [latest test campaign](examples/validation-2026-12-05/README.md) includes eight executed scenarios, 73 passing verifier tests, and three blind comparison ties. It found and repaired receipt, evidence, and icon defects; it did not demonstrate a speedup. The [validation record](docs/validation.md) separates recorded exercises and their limits. Historical 1.x examples remain available for traceability; they are not a comparative benchmark of version 2.0 or every supported host.
 
 ## Keep the loop efficient
 

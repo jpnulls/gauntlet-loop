@@ -176,5 +176,6 @@
       "states": "Agreed default, success, and failure states behave as required.",
       "delivery_integrity": "The reviewed revision, assets, links, and runtime match delivery."
     }
-  }
+  },
+  "execution_receipt": "run-report.md"
 }

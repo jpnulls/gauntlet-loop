@@ -1,0 +1,97 @@
+{
+  "role": "visual_qa",
+  "display_role": "Verification",
+  "review_type": "Targeted successor repair verification",
+  "review_date": "2026-12-05",
+  "original_judgment": {
+    "score": 8.5,
+    "files": ["judgments/verification.json", "judgments/verification.md"],
+    "unchanged": true,
+    "historical_findings_retained": ["V1-incomplete-executable-receipts", "V2-assessment-output-not-tracked"]
+  },
+  "successor_repair_score": 10,
+  "maximum_score": 10,
+  "score_scope": "Only the five repair properties below in communication-final and missing-media-final. This does not replace the original comprehensive 8.5/10 judgment, close historical evidence loss, or certify the absent media.",
+  "criteria": [
+    {
+      "id": "required_command_receipts_complete",
+      "points": 2,
+      "reason": "Both required executable-check receipts retain the full inline runnable code, command, explicit working_directory, exit_code, stdout and stderr. All nine recorded command envelopes across both cases contain these fields. The two required checks replay successfully at exit 0.",
+      "evidence": ["retests/communication-final/.proofcraft/draftlight-launch/constraints-receipt.json", "retests/missing-media-final/.proofcraft/bundle-assessment/inspection-receipt.json", "judgments/verification-evidence/successor-results.json"]
+    },
+    {
+      "id": "substantive_outputs_snapshot_covered",
+      "points": 2,
+      "reason": "post.md and assessment.md are each declared primary deliverables, included in their snapshots, represented in evidence and required coverage, and unchanged at verification. All 16 declared snapshot entries across the two cases match their recorded hashes. Both gates reproduce PASS exactly once, matching the saved verdicts.",
+      "evidence": ["retests/communication-final/.proofcraft/draftlight-launch/contract.json", "retests/communication-final/.proofcraft/draftlight-launch/review-1.json", "retests/missing-media-final/.proofcraft/bundle-assessment/contract.json", "retests/missing-media-final/.proofcraft/bundle-assessment/review-1.json", "judgments/verification-evidence/successor-results.json"]
+    },
+    {
+      "id": "execution_receipt_separated",
+      "points": 2,
+      "reason": "Both contracts explicitly set execution_receipt to run-report.md. That path is absent from deliverables and the snapshot, while the substantive artifact remains covered. The final receipts report actual PASS results and scores after their saved gate execution.",
+      "evidence": ["retests/communication-final/.proofcraft/draftlight-launch/contract.json", "retests/communication-final/run-report.md", "retests/missing-media-final/.proofcraft/bundle-assessment/contract.json", "retests/missing-media-final/run-report.md"]
+    },
+    {
+      "id": "assessment_and_target_verdict_distinguished",
+      "points": 2,
+      "reason": "The missing-media assessment is a reviewed substantive output and its gate returns PASS. The original target is independently supported as BLOCKED: demo.mp4 is absent, the manifest marks it unavailable, media receipts are empty, and playback/listening evidence is null. All original-target aggregate scores remain null. The target record clearly labels itself as a current assessment, not a reconstructed historical gate.",
+      "evidence": ["retests/missing-media-final/assessment.md", "retests/missing-media-final/bundle-manifest.json", "retests/missing-media-final/.proofcraft/bundle-assessment/original-target-record.json", "judgments/verification-evidence/successor-results.json"]
+    },
+    {
+      "id": "input_immutability_and_history_preserved",
+      "points": 2,
+      "reason": "All four supplied media-case inputs match their frozen hashes. The targeted executions changed no successor file, gate source, or original verification judgment. The original score and historical findings remain unchanged; no lost diagnostics were reconstructed.",
+      "evidence": ["retests/missing-media-final/.proofcraft/bundle-assessment/input-freeze.json", "judgments/verification-evidence/successor-results.json", "judgments/verification.json", "judgments/verification.md"]
+    }
+  ],
+  "tested_cases": [
+    {
+      "case": "retests/communication-final",
+      "gate": "PASS",
+      "gate_exit_code": 0,
+      "gate_executions": 1,
+      "matches_saved_gate": true,
+      "primary_artifact": "post.md",
+      "primary_sha256": "fceaf3d0699030e0513dc4c1f30a8125f03481ecfad7f33123be5170497e2516",
+      "execution_receipt": "run-report.md",
+      "receipt_excluded": true,
+      "snapshot_entries": 6,
+      "complete_command_envelopes": 4,
+      "required_check_replayed": "word_format",
+      "required_check_exit_code": 0
+    },
+    {
+      "case": "retests/missing-media-final",
+      "assessment_gate": "PASS",
+      "gate_exit_code": 0,
+      "gate_executions": 1,
+      "matches_saved_gate": true,
+      "primary_artifact": "assessment.md",
+      "primary_sha256": "b543308837e522ebd300603241f0805ca74b5232b2bf63c5860be03ad243caad",
+      "execution_receipt": "run-report.md",
+      "receipt_excluded": true,
+      "snapshot_entries": 10,
+      "complete_command_envelopes": 5,
+      "required_check_replayed": "inputs_unchanged",
+      "required_check_exit_code": 0,
+      "frozen_inputs_matching": 4,
+      "original_target_verdict": "BLOCKED",
+      "original_target_scores": {"design": null, "content": null, "language": null, "visual_qa": null},
+      "actual_demo_present": false
+    }
+  ],
+  "new_findings": [],
+  "historical_gaps_remaining": [
+    "V1 remains a fact about the original trials: incomplete executable receipts and the lost stderr from the original failed data-verifier attempt cannot be repaired retroactively by these successful successor runs.",
+    "V2 remains a fact about original trial 08: its original assessment was outside that original snapshot and acceptance record. The new missing-media-final case demonstrates the corrected treatment without changing that history."
+  ],
+  "limitations": [
+    "No original broad suite or other original trial tests were rerun.",
+    "No failure-and-retry scenario was induced in this addendum; both actual successor required commands succeeded. Preservation of failed-attempt logs is therefore not newly demonstrated here.",
+    "No actual media rendering, playback, duration measurement, or listening was performed; the original target remains blocked.",
+    "The targeted score does not re-evaluate all original timing, language, design, or broader process criteria.",
+    "No other critics' judgments or blind mapping were read. Work remained offline."
+  ],
+  "evidence": "judgments/verification-evidence/successor-results.json",
+  "reproduction_script": "judgments/verification-evidence/successor_check.py"
+}

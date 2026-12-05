@@ -1,0 +1,164 @@
+{
+  "critic": "Language",
+  "scope": [
+    "writing",
+    "research"
+  ],
+  "scale": {
+    "0": "Material failure of the criterion.",
+    "1": "A localized but material defect weakens usefulness for the stated request.",
+    "2": "Meets the criterion without a material language defect."
+  },
+  "method": {
+    "blind": true,
+    "sources_read": [
+      "blind-packet/README.md",
+      "blind-packet/writing/request.txt",
+      "blind-packet/writing/product-facts.json",
+      "blind-packet/writing/A.md",
+      "blind-packet/writing/B.md",
+      "blind-packet/research/request.txt",
+      "blind-packet/research/source-notes.md",
+      "blind-packet/research/A.md",
+      "blind-packet/research/B.md"
+    ],
+    "network_used": false,
+    "mapping_or_execution_reports_read": false,
+    "candidate_files_modified": false,
+    "decision_rule": "Judge concrete reader impact against the supplied request. Length, first-person wording, and numerical detail do not confer quality by themselves."
+  },
+  "pairs": {
+    "writing": {
+      "candidates": {
+        "A": {
+          "criteria": {
+            "clarity": {
+              "score": 2,
+              "evidence": "The opening names the problem and the next revision; the next paragraph states the organizing benefit. Product, features, price, and trial are easy to locate."
+            },
+            "audience_task_fit": {
+              "score": 2,
+              "evidence": "Addresses independent designers, places the benefit before app mechanics, and ends with one trial invitation. It has 58 whitespace-delimited tokens, below the 140-word maximum, and no forbidden extras."
+            },
+            "specificity": {
+              "score": 2,
+              "evidence": "Uses scattered project notes and feedback for the next revision as a concrete use case, then gives all three confirmed features, desktop-web format, price, and trial duration."
+            },
+            "natural_voice_rhythm": {
+              "score": 2,
+              "evidence": "Direct second-person opening and the sentence beginning “I’m launching” support the requested founder voice. The progression from problem to purpose, details, and invitation reads naturally."
+            },
+            "fidelity_wording_claim_strength": {
+              "score": 2,
+              "evidence": "Price, trial, platform, and features match the facts. Keeping feedback organized and easy to return to is a modest benefit inference from notes and tags, not an invented measured result or personal anecdote."
+            }
+          },
+          "total": 10,
+          "material_defects": []
+        },
+        "B": {
+          "criteria": {
+            "clarity": {
+              "score": 2,
+              "evidence": "The opening states the revision-time benefit, followed by the audience and problem. Brief functional explanations make tags and Markdown export understandable."
+            },
+            "audience_task_fit": {
+              "score": 2,
+              "evidence": "Addresses independent designers with scattered notes, gives the benefit before mechanics, and has exactly one trial invitation. It has 53 whitespace-delimited tokens and includes no URL, demo, hashtags, or secondary requests."
+            },
+            "specificity": {
+              "score": 2,
+              "evidence": "Names the confirmed platform, features, price, and trial. “Tags to help you organize them” and export “so you can take your notes elsewhere” connect features to practical uses."
+            },
+            "natural_voice_rhythm": {
+              "score": 2,
+              "evidence": "Short paragraphs and plain wording produce a direct launch-post rhythm. “Introducing Draftlight” is less personally marked than A, but a founder can naturally write this without an autobiographical sentence."
+            },
+            "fidelity_wording_claim_strength": {
+              "score": 2,
+              "evidence": "The factual details match the supplied facts. Organization through tags and portability through Markdown export are proportionate functional interpretations; no unconfirmed feature or performance claim is introduced."
+            }
+          },
+          "total": 10,
+          "material_defects": []
+        }
+      },
+      "preference": "tie",
+      "material_difference": "No material language difference establishes a winner. A more explicitly signals the founder voice and names the next revision; B more explicitly explains the usefulness of tags and export. Both deliver a clear, specific, faithful invitation for the requested audience.",
+      "observations": [
+        "The conventional invitation phrasing using both “Try” and “trial” is mildly repetitive in both candidates, but it does not obscure the offer or create a material task failure.",
+        "First-person voice is not required to satisfy “founder-written”; neither version invents personal experience."
+      ]
+    },
+    "research": {
+      "candidates": {
+        "A": {
+          "criteria": {
+            "clarity": {
+              "score": 2,
+              "evidence": "An immediate unsupported verdict is followed by one bullet per note and a clearly separated replacement claim. It distinguishes invalid causal inference from the unsupported universal promise."
+            },
+            "audience_task_fit": {
+              "score": 2,
+              "evidence": "Directly assesses the requested launch claim, identifies the supporting notes, and supplies a qualified alternative. The numerical illustration directly addresses “doubles”; its qualifications preserve focus."
+            },
+            "specificity": {
+              "score": 2,
+              "evidence": "Names the different tasks, timings, missing comparison conditions, repaired defects, score threshold, and absent validation. The replacement claim describes the actual fictional repairs rather than an unspecified benefit."
+            },
+            "natural_voice_rhythm": {
+              "score": 2,
+              "evidence": "Uses plain explanatory prose and useful headings. The Note A bullet is denser than the others, but the numerical example and its limit follow a comprehensible sequence."
+            },
+            "fidelity_wording_claim_strength": {
+              "score": 2,
+              "evidence": "Explicitly labels the material synthetic and the speed claim unsupported. The 25% duration difference and 1.33 hypothetical ratio are mathematically correct and expressly denied status as a valid speed estimate; the alternative stays within Note B."
+            }
+          },
+          "total": 10,
+          "material_defects": []
+        },
+        "B": {
+          "criteria": {
+            "clarity": {
+              "score": 2,
+              "evidence": "States the verdict immediately, then separates speed comparison, fictional repairs, internal scores, and universal generalization. The alternative is clearly distinguished from the rejected launch claim."
+            },
+            "audience_task_fit": {
+              "score": 2,
+              "evidence": "Gives the requested concise assessment and a usable narrower claim, with explicit note labels throughout. It addresses both the quantitative and universal parts of the original assertion."
+            },
+            "specificity": {
+              "score": 2,
+              "evidence": "Identifies the two task types and timings, the missing controls, the exact repaired defects, and the absent external checks. The proposed claim preserves the fictional setting and specific repairs."
+            },
+            "natural_voice_rhythm": {
+              "score": 2,
+              "evidence": "Short, declarative sections make the argument easy to scan. The heading “Repairs demonstrate only the fictional example” is somewhat abstract, but the immediately following sentence states the concrete finding clearly."
+            },
+            "fidelity_wording_claim_strength": {
+              "score": 2,
+              "evidence": "Calls the assertion unsubstantiated and inadequately tested rather than disproved. It neither converts internal scores into external results nor treats synthetic repairs as a measured speed benefit; the alternative is explicitly fictional."
+            }
+          },
+          "total": 10,
+          "material_defects": []
+        }
+      },
+      "preference": "tie",
+      "material_difference": "No material difference in clarity or calibration establishes a winner. A explains why the raw durations would not even imply a doubling if comparable, then explicitly says they are not comparable. B reaches the same supported conclusion without that illustration. Both independently address “every software team” and propose a narrow fictional-demonstration claim.",
+      "observations": [
+        "A’s additional calculation is relevant and carefully qualified; its presence is not itself a defect or a reason to prefer A.",
+        "B’s more compact presentation is not itself evidence of better quality. Both assessments retain the substantive evidentiary limits and source attribution.",
+        "Neither replacement is evidence of a real-world product outcome. Each keeps that limitation visible in the proposed wording."
+      ]
+    }
+  },
+  "limits": [
+    "These are language judgments against two supplied requests and their synthetic evidence packets; no audience study, conversion test, or real-world claim validation was performed.",
+    "A 2 means the criterion is satisfied on this coarse scale, not that the prose cannot be edited or that every reader will prefer it.",
+    "Equal totals and pairwise ties do not establish equal performance on other tasks or reveal anything about production methods.",
+    "Only writing and research were evaluated; backend candidates were not read or assessed.",
+    "Whitespace-delimited token counts are an approximate length check; both writing candidates are far below the requested word limit under ordinary counting conventions."
+  ]
+}

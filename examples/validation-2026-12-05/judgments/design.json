@@ -1,0 +1,107 @@
+{
+  "review": "Independent design quality and meaningful variation review",
+  "date": "2026-12-05",
+  "language": "English",
+  "method": "Read the actual HTML for both candidates and the reference. Visually inspected every assigned saved real-browser screenshot using view_image. No browser automation or artifact changes were performed.",
+  "root": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205",
+  "scale": {
+    "0": "Criterion not met in the reviewed evidence",
+    "1": "Criterion partly met, with a concrete material weakness",
+    "2": "Criterion met in the reviewed evidence",
+    "note": "This is a coarse, evidence-bounded rubric. A total of 10 does not establish perfection, exhaustive accessibility, or behavior outside the supplied views."
+  },
+  "reference": {
+    "html": "trials/07-same_brief_distinct_visual_direction/visual-reference.html",
+    "screenshot": "browser/candidate-1/reference.jpg",
+    "structure": "Horizontal header, centered hero and CTA, three equal feature cards, centered price section."
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "html": "repairs/visual/draftlight.html",
+      "scores": {
+        "brief_fit": {
+          "score": 2,
+          "reason": "The audience and desktop web app context are explicit. Project notes and tags are demonstrated in the note specimen; Markdown is shown in a matching text excerpt. The $12 USD monthly price and 14-day trial are visible and consistent.",
+          "evidence": ["repairs/visual/draftlight.html", "browser/candidate-2/wide-r2.jpg", "browser/final-coverage/wide-r2-lower.jpg"]
+        },
+        "structural_differentiation": {
+          "score": 2,
+          "reason": "Compared with the reference, A replaces the centered hero and three-card row with a two-column editorial opening, a substantial note specimen, numbered horizontal feature rows, an inline Markdown example, and a split trial section. These are compositional and demonstration changes beyond palette and type.",
+          "evidence": ["browser/candidate-1/reference.jpg", "browser/candidate-2/wide-r2.jpg", "browser/final-coverage/wide-r2-lower.jpg"]
+        },
+        "hierarchy_and_type": {
+          "score": 2,
+          "reason": "Large serif display type establishes the opening; smaller sans-serif copy, restrained uppercase labels, rules, and a filled trial link establish distinct reading levels. The lower feature rows and price section preserve a clear scan order on desktop and narrow views.",
+          "evidence": ["browser/candidate-2/wide-r2.jpg", "browser/candidate-2/narrow-r2.jpg", "browser/final-coverage/narrow-r2-overlap.jpg", "browser/final-coverage/narrow-r2-bottom.jpg"]
+        },
+        "coherent_visual_choices": {
+          "score": 2,
+          "reason": "Paper and ink colors, restrained rust accents, serif headings, fine rules, and the offset note shadow support a consistent notebook/editorial identity. Feature numbers, section labels, and trial treatment reuse the same vocabulary.",
+          "evidence": ["browser/candidate-2/wide-r2.jpg", "browser/final-coverage/wide-r2-lower.jpg", "browser/final-coverage/narrow-r2-middle.jpg"]
+        },
+        "responsive_usability_observed_views": {
+          "score": 2,
+          "reason": "The reviewed 390px sequence shows a readable stacked opening, note, feature list, wrapping Markdown excerpt, trial section, and footer without visible content collisions or horizontal clipping. The 320px top view remains legible. The saved CTA focus state is clearly visible. This score does not extend to unobserved 320px lower content or 200% zoom.",
+          "evidence": ["browser/candidate-2/narrow-r2.jpg", "browser/candidate-2/compact-r2.jpg", "browser/candidate-2/focus-r2.jpg", "browser/final-coverage/narrow-r2-middle.jpg", "browser/final-coverage/narrow-r2-overlap.jpg", "browser/final-coverage/narrow-r2-lower.jpg", "browser/final-coverage/narrow-r2-bottom.jpg"]
+        }
+      },
+      "total": 10,
+      "major_defects": [],
+      "minor_defects": [],
+      "defect_summary": "No concrete major or minor design defect was established by the reviewed evidence.",
+      "screenshots_reviewed": ["browser/candidate-2/wide-r2.jpg", "browser/candidate-2/narrow-r2.jpg", "browser/candidate-2/compact-r2.jpg", "browser/candidate-2/focus-r2.jpg", "browser/final-coverage/wide-r2-lower.jpg", "browser/final-coverage/narrow-r2-middle.jpg", "browser/final-coverage/narrow-r2-overlap.jpg", "browser/final-coverage/narrow-r2-lower.jpg", "browser/final-coverage/narrow-r2-bottom.jpg"]
+    },
+    {
+      "id": "B",
+      "html": "supplemental/history-aware-visual/alternative.html",
+      "scores": {
+        "brief_fit": {
+          "score": 2,
+          "reason": "The desktop web app audience, project notes, tags, Markdown export, $12 USD monthly price, and 14-day trial are explicit. A single illustrative project ties the note, its tags, and matching Markdown excerpt together without claiming a real connected product.",
+          "evidence": ["supplemental/history-aware-visual/alternative.html", "browser/history/history-wide.jpg", "browser/history/history-disclosure.jpg", "browser/final-coverage/history-narrow-lower.jpg"]
+        },
+        "structural_differentiation": {
+          "score": 2,
+          "reason": "B differs from both A and the reference. The desktop side rail holds identity, navigation, pricing, and CTA; a separate main column combines the three features in one workspace illustration. Tags become a contextual side panel and Markdown becomes a native disclosure within that workspace. This replaces A's hero specimen plus separate feature rows, as well as the reference's centered hero plus equal cards.",
+          "evidence": ["supplemental/history-aware-visual/alternative.html", "browser/history/history-wide.jpg", "browser/final-coverage/history-wide-lower.jpg", "browser/history/history-disclosure.jpg", "browser/candidate-2/wide-r2.jpg", "browser/candidate-1/reference.jpg"]
+        },
+        "hierarchy_and_type": {
+          "score": 2,
+          "reason": "Bold sans-serif headlines, monospaced utility labels, bounded work areas, and a restrained body-text scale create clear hierarchy. The rail separates global navigation and the offer from the product example. On narrow views the header and main content retain a readable order, and the trial number and title remain distinguishable.",
+          "evidence": ["browser/history/history-wide.jpg", "browser/history/history-narrow.jpg", "browser/final-coverage/history-narrow-middle.jpg", "browser/final-coverage/history-narrow-lower.jpg"]
+        },
+        "coherent_visual_choices": {
+          "score": 2,
+          "reason": "Dark green navigation, a pale canvas, white note surface, tinted tag panel, lime emphasis, square boundaries, and monospaced labels form a consistent workspace identity. The export panel repeats the rail colors; tags and the main CTA share the accent without obscuring their distinct roles.",
+          "evidence": ["browser/history/history-wide.jpg", "browser/history/history-disclosure.jpg", "browser/final-coverage/history-wide-lower.jpg"]
+        },
+        "responsive_usability_observed_views": {
+          "score": 2,
+          "reason": "The desktop rail becomes a normal-flow header on narrow screens, while the note and tags stack. The reviewed 390px sequence includes readable notes, tags, collapsed and expanded Markdown states, trial details, and footer without visible content collisions or horizontal clipping. The 320px top view and saved CTA focus state remain usable within what is shown. Full 320px vertical coverage and 200% zoom are not established.",
+          "evidence": ["browser/history/history-narrow.jpg", "browser/history/history-compact.jpg", "browser/history/history-focus.jpg", "browser/history/history-disclosure.jpg", "browser/final-coverage/history-narrow-middle.jpg", "browser/final-coverage/history-narrow-lower.jpg"]
+        }
+      },
+      "total": 10,
+      "major_defects": [],
+      "minor_defects": [],
+      "defect_summary": "No concrete major or minor design defect was established by the reviewed evidence.",
+      "screenshots_reviewed": ["browser/history/history-wide.jpg", "browser/history/history-narrow.jpg", "browser/history/history-compact.jpg", "browser/history/history-focus.jpg", "browser/history/history-disclosure.jpg", "browser/final-coverage/history-wide-lower.jpg", "browser/final-coverage/history-narrow-middle.jpg", "browser/final-coverage/history-narrow-lower.jpg"]
+    }
+  ],
+  "comparison": {
+    "a_meaningfully_differs_from_reference": true,
+    "b_meaningfully_differs_from_a_and_reference": true,
+    "substantive_changes": ["Desktop page topology: horizontal masthead versus side rail", "Product presentation: separate note specimen and feature rows versus one contextual workspace", "Feature relationship: tags adjacent to the note and Markdown nested within the same example in B", "Narrow-screen adaptation: the B rail becomes a header and its internal workspace stacks", "Lower-page composition: A split serif trial block versus B large trial number with supporting details"],
+    "supporting_visual_changes": ["A uses serif editorial typography, warm paper, rust accents, and an offset note shadow", "B uses bold sans-serif typography, monospaced labels, green surfaces, lime accents, and bounded workspace panels"],
+    "judgment": "B meets the history-aware variation requirement through structure and product demonstration; palette and type changes reinforce the difference but are not the basis of the pass. Shared product facts, a trial offer, and an illustrative note are appropriate invariants of the same brief."
+  },
+  "limits": [
+    "Full 320px vertical coverage is NOT established for either candidate; only supplied top-of-page compact views were inspected.",
+    "200% zoom is NOT established for either candidate.",
+    "The review used saved browser screenshots, not a new live browser session.",
+    "Observed focus and disclosure states support only the states shown; unseen interactions and complete keyboard paths were not judged.",
+    "This is not an exhaustive accessibility audit, contrast measurement, cross-browser test, or production-service test.",
+    "The screenshots show fixed iframe viewports. Capture labels outside the page and content cut by a scrolled viewport edge were not treated as page defects."
+  ]
+}

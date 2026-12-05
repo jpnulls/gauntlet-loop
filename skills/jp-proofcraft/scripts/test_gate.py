@@ -496,6 +496,44 @@ class GateV2Tests(unittest.TestCase):
         self.assertEqual([], result["warnings"])
         self.assertFalse(result["can_build_next"])
 
+    def test_post_verdict_receipt_does_not_create_a_self_hash_cycle(self):
+        self.contract["execution_receipt"] = "run-report.md"
+        self.rehash_contract()
+        first = self.assert_decision("PASS", 0)
+        (self.root / "run-report.md").write_text(
+            f"{first['decision']} — scores: {first['scores']}\n")
+        second = self.assert_decision("PASS", 0)
+        self.assertEqual(first["snapshot_id"], second["snapshot_id"])
+        (self.root / "artifact.txt").write_text("An unreviewed substantive edit.\n")
+        self.assert_decision("BLOCKED")
+
+    def test_execution_receipt_cannot_replace_a_primary_deliverable(self):
+        self.contract["execution_receipt"] = "artifact.txt"
+        self.rehash_contract()
+        self.assert_decision("INVALID", 2)
+
+    def test_execution_receipt_cannot_enter_the_candidate_snapshot(self):
+        self.contract["execution_receipt"] = "run-report.md"
+        (self.root / "run-report.md").write_text("Unfinished process receipt.\n")
+        snap = gate.snapshot(self.root, ["artifact.txt", "test.log", "view.png", "run-report.md"])
+        with self.assertRaises(gate.Invalid):
+            gate.new_report(self.contract, snap, 1)
+        self.report["snapshot"] = snap
+        for critic in self.report["critics"]:
+            critic["snapshot_id"] = snap["id"]
+        self.rehash_contract()
+        self.assert_decision("INVALID", 2)
+
+    def test_execution_receipt_path_must_be_canonical_or_null(self):
+        for path in ("", "../report.md", "/report.md", "./report.md", [], True):
+            with self.subTest(path=path):
+                self.contract["execution_receipt"] = path
+                self.rehash_contract()
+                self.assert_decision("INVALID", 2)
+        self.contract["execution_receipt"] = None
+        self.rehash_contract()
+        self.assert_decision("PASS", 0)
+
     def test_v1_compatibility_explicitly_discloses_unenforced_obligations(self):
         self.contract["schema_version"] = self.report["schema_version"] = 1
         self.report["coverage"] = []

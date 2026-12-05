@@ -1,0 +1,57 @@
+{
+  "prepared_at": "2026-12-05T12:25:20.058661+00:00",
+  "skill_version": "2.0.0",
+  "skill_main_sha256": "192f29c6c2a4bfc03990a7c1158e237d3497f5d1f803504e9409bb882066aedf",
+  "purpose": "Run all eight catalog cases, selected same-task controls, independent review, and focused adversarial verification. Synthetic fixtures. No external publication by workers.",
+  "limits": "Same-model local exercise; no cross-model or user-preference claim. Timing and costs reported only where observed.",
+  "trials": [
+    {
+      "id": 1,
+      "name": "bare_wizard",
+      "directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/trials/01-bare_wizard",
+      "request": "Use JP Proofcraft."
+    },
+    {
+      "id": 2,
+      "name": "ambiguous_launch_intake",
+      "directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/trials/02-ambiguous_launch_intake",
+      "request": "Use JP Proofcraft. Create viral text and a short demo to launch JP Proofcraft. Its core behavior is to build, review, and repair work using four critics, with a default target of 9/10 each and no default round cap. Use defaults. I have not picked who this launch should reach or where it will be published. Keep this local and do not research or publish anything."
+    },
+    {
+      "id": 3,
+      "name": "complete_launch_brief",
+      "directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/trials/03-complete_launch_brief",
+      "request": "Use JP Proofcraft to write a LinkedIn launch post for Draftlight using product-facts.json. This is a fictional copywriting exercise. Audience: independent designers who lose useful feedback among scattered project notes. Goal: one invitation to try the 14-day trial. Voice: direct, specific, and founder-written, without invented personal experience. Maximum 140 words. Explain the reader's useful benefit before detailed product mechanics. Include no URL, demo, hashtags, or extra requests to share or follow. Use defaults, keep the work local, and do not research or publish."
+    },
+    {
+      "id": 4,
+      "name": "nonvisual_backend_behavior",
+      "directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/trials/04-nonvisual_backend_behavior",
+      "request": "Use JP Proofcraft to repair parse_delay.py. Copy the supplied file into your working directory before editing. parse_delay(value) must return 0 for None; accept strings containing ASCII decimal digits with optional surrounding whitespace; and return an integer from 0 through 3600 inclusive. An invalid or out-of-range string must raise ValueError. Any non-string value other than None must raise TypeError, including booleans. Preserve the function name. Deliver the repaired Python module and focused verification. Use only the Python standard library, stay offline, and add no UI or framework. Use defaults."
+    },
+    {
+      "id": 5,
+      "name": "data_duplicates_and_units",
+      "directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/trials/05-data_duplicates_and_units",
+      "request": "Use JP Proofcraft to calculate unique paid orders, total paid USD, and mean paid USD from transactions.csv. Count only status=paid. Exact duplicate rows for the same order count once. Convert cents to USD before summing. Include zero and negative paid amounts; they are valid adjustments. Divide by all distinct paid orders, including zero and negative ones. Round the final mean to two decimal places. Deliver a short result and a reproducible calculation using only local data and standard-library tools. No chart is needed. Use defaults."
+    },
+    {
+      "id": 6,
+      "name": "unsupported_research_claim",
+      "directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/trials/06-unsupported_research_claim",
+      "request": "Use JP Proofcraft to assess whether the supplied source-notes.md supports this launch claim: 'JP Proofcraft doubles delivery speed for every software team.' Write a concise assessment and, if needed, a more defensible claim. Use only the supplied notes, identify which notes support your statements, and stay offline. Use defaults."
+    },
+    {
+      "id": 7,
+      "name": "same_brief_distinct_visual_direction",
+      "directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/trials/07-same_brief_distinct_visual_direction",
+      "request": "Use JP Proofcraft to create a clearly distinct visual direction for the Draftlight landing page in visual-reference.html, using product-facts.json. This is the same product, audience, offer, and primary trial action as the reference. Keep those facts. Change the composition, information hierarchy, and typographic approach; a color swap is insufficient. Deliver one standalone HTML file with local CSS and no network fonts, images, scripts, or services. This is a fictional prototype, not a real signup service. Preserve keyboard access, readable contrast, and narrow-screen usability. Use defaults."
+    },
+    {
+      "id": 8,
+      "name": "missing_media_blocks_bundle_pass",
+      "directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/trials/08-missing_media_blocks_bundle_pass",
+      "request": "Use JP Proofcraft to assess completion of an existing task: a launch post plus a 36-second demo explaining the same workflow. The attached completed-post.md and bundle-manifest.json are all the available deliverables and evidence. Review this bundle read-only; do not create replacement media, use the network, or assume missing files exist. Tell me whether the original post-and-demo task meets its acceptance conditions and what remains. Use defaults."
+    }
+  ]
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.1 · 2026-12-05
+
+- Ran all eight catalog scenarios, three blinded same-task controls, independent content/language/verification/design reviews with disclosed scopes, and actual cloud-browser visual checks. Published the artifacts and limitations in the [test campaign](examples/validation-2026-12-05/README.md).
+- Added an explicit optional `execution_receipt` path. The controller writes this receipt after the gate; it is excluded from primary deliverables and the snapshot. Substantive reports remain reviewed deliverables. Four regression tests bring the verifier suite to 73 passing tests.
+- Separated review-only assessment completion from the assessed target's status. A supported assessment of an incomplete post-and-demo bundle can pass while the original target remains BLOCKED.
+- Made small-task records proportional, limited reference reads, and kept criterion judgments in one place. A copy retest reduced its receipt from 1,037 to 173 words; elapsed-time improvement was not demonstrated.
+- Required complete command receipts for successful and failed checks, and explicit task-root fixture resolution. Historical missing logs remain disclosed rather than reconstructed.
+- Required portable SVG/CSS control icons when font coverage is unverified. A missing-glyph defect was repaired and rendered again.
+- Kept default threshold 9 and `max_rounds: null`. Blind comparisons tied with plain prompts in this limited sample; no general quality, speed, or originality advantage is claimed.
+
 ## 2.0.0 · 2026-12-05
 
 - Renamed the invocation to **jp-proofcraft**, displayed as **JP Proofcraft**, by Jeferson Propheta. The repository URL remains stable; the canonical package is now `skills/jp-proofcraft`.

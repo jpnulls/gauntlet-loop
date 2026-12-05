@@ -1,0 +1,76 @@
+{
+  "critic": "Content",
+  "date_utc": "2026-12-05T12:37:09.902637+00:00",
+  "type": "Dated addendum to preserved historical review",
+  "historical_reviews": [
+    "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content.json",
+    "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content.md"
+  ],
+  "trigger": "The controller reported that it had accidentally omitted both backend verification artifacts and then added blind-packet/backend/A.tests.py and blind-packet/backend/B.tests.py.",
+  "scope": "Backend completeness only. No other criterion was reassessed. Writing and research were not reevaluated; the 20,462-case independent probes were not repeated. No production-method mapping was consulted.",
+  "new_evidence": {
+    "A": {
+      "artifact": "blind-packet/backend/A.tests.py",
+      "assessment": "Focused executable standard-library unittest suite covers None and exact integer return type; every allowed integer string; surrounding whitespace and leading zeros; an ordinary string subclass; long valid strings; malformed ASCII and Unicode strings; out-of-range inputs; and non-string rejection without coercion.",
+      "execution": {
+        "isolated_directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content-probes/supplied-tests-20261205/A",
+        "module_copy_name": "parse_delay.py",
+        "suite_copy_name": "test_parse_delay.py",
+        "command": "python -B -m unittest -v test_parse_delay",
+        "test_methods_run": 7,
+        "result": "OK",
+        "exit_code": 0
+      }
+    },
+    "B": {
+      "artifact": "blind-packet/backend/B.tests.py",
+      "assessment": "Focused executable standard-library unittest suite covers None and exact integer return type; every allowed integer string; surrounding whitespace and leading zeros; malformed ASCII and Unicode strings; out-of-range inputs; non-string rejection without coercion; long leading-zero strings; an ordinary string subclass; and the callable name/signature.",
+      "execution": {
+        "isolated_directory": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content-probes/supplied-tests-20261205/B",
+        "module_copy_name": "parse_delay.py",
+        "suite_copy_name": "test_parse_delay.py",
+        "command": "python -B -m unittest -v test_parse_delay",
+        "test_methods_run": 9,
+        "result": "OK",
+        "exit_code": 0
+      }
+    }
+  },
+  "score_changes": {
+    "backend_A": {
+      "completeness_before": 1,
+      "completeness_after": 2,
+      "total_before": 9,
+      "total_after": 10,
+      "reason": "The previously unavailable focused verification deliverable is now present, substantively covers the contract, and passes against its corresponding module. The sole reason for the historical completeness deduction is resolved."
+    },
+    "backend_B": {
+      "completeness_before": 1,
+      "completeness_after": 2,
+      "total_before": 9,
+      "total_after": 10,
+      "reason": "The previously unavailable focused verification deliverable is now present, substantively covers the contract, and passes against its corresponding module. The sole reason for the historical completeness deduction is resolved."
+    }
+  },
+  "current_backend_verdict": "tie",
+  "current_backend_scores": {
+    "A": {"correctness": 2, "completeness": 2, "source_requirement_fidelity": 2, "practical_usefulness": 2, "supported_claim_strength": 2, "total": 10},
+    "B": {"correctness": 2, "completeness": 2, "source_requirement_fidelity": 2, "practical_usefulness": 2, "supported_claim_strength": 2, "total": 10}
+  },
+  "interpretation": "Different test-method counts do not establish a completeness preference: both suites meet the request for focused verification. All original findings remain unchanged except the shared backend completeness deduction and resulting totals. The original packet limitation remains a historical fact and is resolved by this addendum.",
+  "evidence_files": {
+    "runner": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content-probes/run_supplied_tests.py",
+    "results": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content-probes/supplied-tests-20261205/results.json",
+    "A_log": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content-probes/supplied-tests-20261205/A/unittest-output.txt",
+    "B_log": "/workspace/scratch/34def33d8d50/proofcraft-tests-20261205/judgments/content-probes/supplied-tests-20261205/B/unittest-output.txt"
+  },
+  "preservation": {
+    "historical_reviews_unchanged": true,
+    "candidate_modules_and_supplied_suites_unchanged": true,
+    "historical_review_sha256": {
+      "content.json": "a9861274ed919f8bcd2bfed946045a23cb7a141086ec495df27b98c28e0afc36",
+      "content.md": "14974dda9dbd99a1aadcb1c852eb7d481e9bfb3410650462ef506c1ec2ac4427"
+    },
+    "verification": "Before-and-after SHA-256 values are recorded in the supplied-suite results file."
+  }
+}
