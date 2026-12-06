@@ -1,0 +1,48 @@
+{
+  "checked_at_utc": "2026-12-06T01:22:31.679613+00:00",
+  "product": "JP Proofcraft",
+  "version": "2.1.0",
+  "verified_source_commit": "5be08851c8b2e00dafc43e99c79da08a8fefcbbe",
+  "verified_tree": "b4f5ecd84e358a3acb1fa4b213eeb24948f861da",
+  "reviewed_snapshot": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+  "reviewed_files_unchanged": true,
+  "public_package": {
+    "files_checked": 28,
+    "git_blob_hash_matches": 28,
+    "mismatches": []
+  },
+  "installed_skill": {
+    "version_read_from_cloud": "2.1.0",
+    "git_revision": "a4e1e73a1b2b04d3d97722f6ae351557b0183ef7",
+    "remote_reconciled": true,
+    "scoped_worktree_clean": true,
+    "public_runtime_files_match": 26,
+    "host_metadata_differences": [
+      "agents/openai.yaml",
+      "assets/icon.svg"
+    ]
+  },
+  "workflows": [
+    {
+      "name": "Validate JP Proofcraft",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/jpnulls/gauntlet-loop/actions/runs/47592670950"
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/jpnulls/gauntlet-loop/actions/runs/47592670311"
+    }
+  ],
+  "live_guide": {
+    "url": "https://jpnulls.github.io/gauntlet-loop/?proofcraft=5be08851c8b2e00dafc43e99c79da08a8fefcbbe",
+    "http_status": 200,
+    "version_2_1_0_present": true,
+    "exact_guide_match": true,
+    "live_sha256": "9caf614a23a9ebe709d9fcefdc1fb00e8c91dd370d4f643eae207129a3129f0d",
+    "expected_sha256": "9caf614a23a9ebe709d9fcefdc1fb00e8c91dd370d4f643eae207129a3129f0d"
+  },
+  "scope_note": "This post-publication receipt records the source commit above. Appending this metadata does not change the reviewed package or guide. It is not a new visual/media audit."
+}

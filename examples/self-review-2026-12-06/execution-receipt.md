@@ -17,4 +17,4 @@ Whole-run elapsed time and cost are **unknown**. A partial window beginning afte
 
 ## Publication
 
-The installed update was committed as `a4e1e73a1b2b04d3d97722f6ae351557b0183ef7`. Remote synchronization, public publication, Actions and live-page checks are being completed after this acceptance record.
+Published source: [`5be0885`](https://github.com/jpnulls/gauntlet-loop/commit/5be08851c8b2e00dafc43e99c79da08a8fefcbbe). [Validation CI](https://github.com/jpnulls/gauntlet-loop/actions/runs/47592670950) and [Pages deployment](https://github.com/jpnulls/gauntlet-loop/actions/runs/47592670311) both succeeded. All 28 public package files match the prepared tree. The installed skill was pushed, reconciled and read back as 2.1.0; its runtime files match, with the two documented host metadata differences. The live guide returned HTTP 200 and matched the reviewed HTML byte for byte. [Publication checks](publication-check.json) preserve the observed scope and identifiers. These post-publication metadata records do not change the accepted package.
