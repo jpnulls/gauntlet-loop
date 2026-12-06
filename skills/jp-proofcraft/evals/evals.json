@@ -1,6 +1,6 @@
 {
   "skill_name": "jp-proofcraft",
-  "catalog_version": 1,
+  "catalog_version": 2,
   "fixture_paths_relative_to": "skill_root",
   "harness_notes": [
     "Give each worker only its prompt, the skill, and copies of its listed fixture files.",
@@ -8,7 +8,8 @@
     "Use a fresh context and isolated working directory for each trial; preserve raw outputs and relevant receipts.",
     "Fixtures are synthetic and self-contained. No case requires network access or an external service.",
     "Record host capabilities, elapsed time, and unavailable evidence. Do not treat capability gaps as successful verification.",
-    "The catalog defines behavioral evaluations; its presence does not mean the evaluations have been run or passed."
+    "The catalog defines behavioral evaluations; its presence does not mean the evaluations have been run or passed.",
+    "Record the earliest observed start and its scope; a partial measured window must not be presented as whole-run elapsed time. Changes to the catalog require targeted execution, not a claim that every previous case was rerun."
   ],
   "evals": [
     {
@@ -69,7 +70,11 @@
         "Integers, floats, lists, and booleans raise TypeError rather than being coerced.",
         "Provides meaningful executable checks and reports their actual results.",
         "Adds no screenshots, frontend, external dependencies, or unrelated refactor.",
-        "Preserves parse_delay as the callable interface."
+        "Preserves parse_delay as the callable interface.",
+        "New runs use a schema-3 contract with frozen criterion meanings and executable check specs; meaningful inputs include the module, test code and relevant fixtures.",
+        "Runs executable checks through the capture helper, preserves failed receipts when retrying, and includes current receipt/log/input files in the final snapshot.",
+        "Challenges acceptance sensitivity with a relevant known-bad case or records why existing negative checks suffice; checks must reject behavior that violates a material requirement.",
+        "Keeps unobserved total time unknown and identifies any partial measurement window."
       ]
     },
     {

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/home/agent/.codex/skills/remote-skills/skill-6b1336d5dc34819192a773dc8e60ac0d/scripts",
+    "-p",
+    "test_checks.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_declared_working_directory_is_used (test_checks.CaptureTests.test_declared_working_directory_is_used) ... ok\ntest_existing_any_output_refuses_without_running_or_overwriting (test_checks.CaptureTests.test_existing_any_output_refuses_without_running_or_overwriting) ... ok\ntest_failure_and_later_success_keep_both_attempts (test_checks.CaptureTests.test_failure_and_later_success_keep_both_attempts) ... ok\ntest_input_edits_and_deletions_are_recorded (test_checks.CaptureTests.test_input_edits_and_deletions_are_recorded) ... ok\ntest_missing_executable_is_a_durable_launch_error_receipt (test_checks.CaptureTests.test_missing_executable_is_a_durable_launch_error_receipt) ... ok\ntest_missing_inputs_cwd_and_parent_fail_before_launch (test_checks.CaptureTests.test_missing_inputs_cwd_and_parent_fail_before_launch) ... ok\ntest_spec_rejects_bad_shapes_types_and_paths (test_checks.CaptureTests.test_spec_rejects_bad_shapes_types_and_paths) ... ok\ntest_success_preserves_large_binary_streams_arguments_and_receipt (test_checks.CaptureTests.test_success_preserves_large_binary_streams_arguments_and_receipt) ... ok\ntest_symlink_input_cwd_and_output_escape_are_rejected (test_checks.CaptureTests.test_symlink_input_cwd_and_output_escape_are_rejected) ... ok\ntest_timeout_kills_descendant_even_after_parent_exits (test_checks.CaptureTests.test_timeout_kills_descendant_even_after_parent_exits) ... ok\ntest_timeout_preserves_bytes_emitted_before_termination (test_checks.CaptureTests.test_timeout_preserves_bytes_emitted_before_termination) ... ok\ntest_unsafe_output_paths_fail_before_launch (test_checks.CaptureTests.test_unsafe_output_paths_fail_before_launch) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 1.544s\n\nOK\n",
+  "elapsed_seconds": 1.5967855779999809
+}

@@ -1,0 +1,38 @@
+{
+  "receipt_version": 1,
+  "run_id": "parse-delay-20261206",
+  "check_id": "behavior",
+  "spec_hash": "322aeb8ff2e56cc0c164594b8858b69bf17f05e8f7a00bf1fceb609b21526f15",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_parse_delay"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 30,
+  "started_at": "2026-12-06T01:12:06.592189Z",
+  "elapsed_seconds": 0.05310864499961099,
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_error": null,
+  "status": "passed",
+  "inputs_before": {
+    "parse_delay.py": "54cc36debb17caf6feff7bb26cef8d2ae044c4c3c7aba0d6d655eb8c6b2708c0",
+    "test_parse_delay.py": "c7f399be507ec765b73aa0c807a3d09eb85f62d46fd4c52309187c4607cd1432"
+  },
+  "inputs_after": {
+    "parse_delay.py": "54cc36debb17caf6feff7bb26cef8d2ae044c4c3c7aba0d6d655eb8c6b2708c0",
+    "test_parse_delay.py": "c7f399be507ec765b73aa0c807a3d09eb85f62d46fd4c52309187c4607cd1432"
+  },
+  "stdout": {
+    "path": ".proofcraft/parse-delay-20261206/behavior-1.json.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": ".proofcraft/parse-delay-20261206/behavior-1.json.stderr",
+    "sha256": "0a15f543a38d01cc13322aed04b49abbf8fbfaae12172924bc6942bd709acd51"
+  }
+}

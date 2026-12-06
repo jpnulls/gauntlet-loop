@@ -1,0 +1,79 @@
+{
+  "run_id": "parse-delay-20261206",
+  "phase": "complete",
+  "round": 1,
+  "timing_scope": "Partial measured window; initial skill and module discovery reads were untimed.",
+  "measured_window_started_at": "2026-12-06T01:10:43.511052+00:00",
+  "whole_run_started_at": null,
+  "elapsed_seconds": null,
+  "cost": {
+    "amount": null,
+    "currency": "USD",
+    "measurement": "unknown"
+  },
+  "current_candidate": "0d569089d9e13419b5b92162bb9e919030ae6c360e00fdac4ca58ed9e4b98972",
+  "best_evaluated_candidate": {
+    "snapshot_id": "0d569089d9e13419b5b92162bb9e919030ae6c360e00fdac4ca58ed9e4b98972",
+    "snapshot": ".proofcraft/parse-delay-20261206/snapshot-1.json",
+    "deliverables": [
+      "parse_delay.py",
+      "test_parse_delay.py"
+    ]
+  },
+  "open_findings": [
+    {
+      "severity": "minor",
+      "location": "parse_delay.py:21-23",
+      "problem": "The exact upper-bound validation follows int(digits), whereas the frozen boundaries criterion requires range validation before conversion. Conversion is already bounded to four digits, so this is a structural discrepancy rather than an observed behavioral failure.",
+      "criteria": [
+        "boundaries"
+      ],
+      "user_impact": "Current caller results remain correct, but the implementation does not provide the stated invariant that conversion receives only values already validated as within 0 through 3600.",
+      "repair_check": "After removing leading zeros, reject lengths greater than four and reject four-digit strings lexicographically greater than '3600' before calling int(). Inspect that ordering and confirm the existing acceptance suite still passes, particularly 3600, 3601, and their long-zero-prefixed forms."
+    }
+  ],
+  "capabilities": {
+    "engineering": "adapted",
+    "standard_library_tests": "executed: behavior and original-fixture sensitivity captures",
+    "captured_command_gate": "executed: schema-3 gate returned PASS without warnings",
+    "independent_review": "executed: four fresh read-only critic contexts, with waves as slots permitted",
+    "visual_review": "skipped: no visual deliverable"
+  },
+  "acceptance_challenge": "Character-class checks alone miss sign/underscore/Unicode acceptance; bounds alone miss bool and numeric coercion; direct int conversion misses long valid zero prefixes. Tests will check each behavior and run against the original fixture.",
+  "next_action": "None; the accepted candidate is ready for delivery.",
+  "measured_window_elapsed_seconds": 237.874954,
+  "review_provenance": {
+    "design": {
+      "agent": "/root/proofcraft_forward_code_v21/design_critic",
+      "fresh_context": true,
+      "read_only": true
+    },
+    "content": {
+      "agent": "/root/proofcraft_forward_code_v21/content_critic",
+      "fresh_context": true,
+      "read_only": true
+    },
+    "language": {
+      "agent": "/root/proofcraft_forward_code_v21/language_critic",
+      "fresh_context": true,
+      "read_only": true
+    },
+    "visual_qa": {
+      "agent": "/root/proofcraft_forward_code_v21/verification_critic",
+      "fresh_context": true,
+      "read_only": true
+    }
+  },
+  "status": "PASS",
+  "completed_at": "2026-12-06T01:14:41.386006+00:00",
+  "scores": {
+    "design": 9.5,
+    "content": 10,
+    "language": 10,
+    "visual_qa": 10
+  },
+  "deliverable_completion": {
+    "parse_delay.py": "complete",
+    "test_parse_delay.py": "complete"
+  }
+}

@@ -1,0 +1,7 @@
+Original fixture: 7 methods executed
+Detected 24 failures and 2 errors
+Detected: test_invalid_strings_raise_value_error
+Detected: test_non_strings_raise_type_error
+Detected: test_out_of_range_strings_raise_value_error
+Detected: test_surrounding_whitespace_and_zero_prefixes
+PASS: the same suite detects original syntax, range, and type defects.

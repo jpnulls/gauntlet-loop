@@ -1,0 +1,389 @@
+{
+  "schema_version": 3,
+  "round": 1,
+  "contract_hash": "78375f19729f1000f084085a7a53556b2d15726806c5f8ffb0f4742a1e94d777",
+  "snapshot": {
+    "id": "0d569089d9e13419b5b92162bb9e919030ae6c360e00fdac4ca58ed9e4b98972",
+    "files": {
+      "parse_delay.py": "54cc36debb17caf6feff7bb26cef8d2ae044c4c3c7aba0d6d655eb8c6b2708c0",
+      "test_parse_delay.py": "c7f399be507ec765b73aa0c807a3d09eb85f62d46fd4c52309187c4607cd1432",
+      ".proofcraft/parse-delay-20261206/original_parse_delay.py": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+      ".proofcraft/parse-delay-20261206/check_sensitivity.py": "c95a84fc6eb7d38e896ce36e9df8d33d118d9c4d34a995e6ed719574f9cbbc35",
+      ".proofcraft/parse-delay-20261206/behavior-1.json": "66e265d4e9ca982f8a6735489bf2dbb9d966140bec747f407003242cf0486419",
+      ".proofcraft/parse-delay-20261206/behavior-1.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".proofcraft/parse-delay-20261206/behavior-1.json.stderr": "0a15f543a38d01cc13322aed04b49abbf8fbfaae12172924bc6942bd709acd51",
+      ".proofcraft/parse-delay-20261206/sensitivity-1.json": "dd052ca9b6b9badf1a173f76212db8e66049f40a859ecad2b29cb1442491e1f3",
+      ".proofcraft/parse-delay-20261206/sensitivity-1.json.stdout": "ce9bf3c627a07ebc8eb03512cdb73266a8a74879dd158d43d5634003c6d85e45",
+      ".proofcraft/parse-delay-20261206/sensitivity-1.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".proofcraft/parse-delay-20261206/environment.json": "20687b08fc9e27ec59b73f93e9467519fa20c8103bd638f42250c90bfb8859e6"
+    }
+  },
+  "evidence": {
+    "module": {
+      "path": "parse_delay.py",
+      "kind": "source"
+    },
+    "tests": {
+      "path": "test_parse_delay.py",
+      "kind": "source"
+    },
+    "behavior": {
+      "path": ".proofcraft/parse-delay-20261206/behavior-1.json",
+      "kind": "test"
+    },
+    "behavior_log": {
+      "path": ".proofcraft/parse-delay-20261206/behavior-1.json.stderr",
+      "kind": "test"
+    },
+    "sensitivity": {
+      "path": ".proofcraft/parse-delay-20261206/sensitivity-1.json",
+      "kind": "test"
+    },
+    "sensitivity_log": {
+      "path": ".proofcraft/parse-delay-20261206/sensitivity-1.json.stdout",
+      "kind": "test"
+    },
+    "original": {
+      "path": ".proofcraft/parse-delay-20261206/original_parse_delay.py",
+      "kind": "source"
+    },
+    "sensitivity_source": {
+      "path": ".proofcraft/parse-delay-20261206/check_sensitivity.py",
+      "kind": "source"
+    },
+    "environment": {
+      "path": ".proofcraft/parse-delay-20261206/environment.json",
+      "kind": "inspection"
+    }
+  },
+  "critics": [
+    {
+      "role": "design",
+      "snapshot_id": "0d569089d9e13419b5b92162bb9e919030ae6c360e00fdac4ca58ed9e4b98972",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "boundaries",
+          "points": 1.5,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior_log"
+          ],
+          "reason": "The function explicitly handles None, rejects unsupported types, strips surrounding whitespace, validates ASCII decimal syntax, and rejects more than four significant digits before conversion. However, the exact upper-bound check occurs after int(digits), so the frozen requirement that range validation precede conversion is only partly met. The captured tests confirm correct rejection of 3601 and other out-of-range strings."
+        },
+        {
+          "id": "contracts",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior",
+            "behavior_log"
+          ],
+          "reason": "The public parse_delay(value) name and signature are preserved. None returns integer zero; isinstance(value, str) accepts ordinary string subclasses while rejecting bool and other nonstrings with TypeError. Invalid syntax and excessive values raise ValueError. The captured passing suite covers every canonical integer from 0 through 3600, the distinct exception paths, and a string subclass."
+        },
+        {
+          "id": "bounded_conversion",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior_log"
+          ],
+          "reason": "After syntax validation, lstrip('0') removes arbitrarily long zero prefixes and supplies '0' for an all-zero string. A length check limits int() to at most four digits. Consequently, long accepted prefixes and long rejected significant numbers do not depend on Python's integer-string conversion limit. Captured passing cases include 10,000 zeros, a 10,000-zero prefix followed by 3600 or 3601, and 10,000 nines."
+        },
+        {
+          "id": "simplicity",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests"
+          ],
+          "reason": "The implementation is one small function using built-in string operations and integer conversion, with explicit validation branches and no imports, framework, UI, or unrelated facilities. The accompanying tests use standard-library unittest and organize checks around the material input categories."
+        },
+        {
+          "id": "operability",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior",
+            "behavior_log"
+          ],
+          "reason": "The implementation operates on local values, creates no external resources, and modifies no shared state. Successful paths return exact integers; validation failures use the specified exception classes. The captured suite passed with unchanged implementation and test input hashes, matching the reviewed snapshot."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "minor",
+          "location": "parse_delay.py:21-23",
+          "problem": "The exact upper-bound validation follows int(digits), whereas the frozen boundaries criterion requires range validation before conversion. Conversion is already bounded to four digits, so this is a structural discrepancy rather than an observed behavioral failure.",
+          "criteria": [
+            "boundaries"
+          ],
+          "user_impact": "Current caller results remain correct, but the implementation does not provide the stated invariant that conversion receives only values already validated as within 0 through 3600.",
+          "repair_check": "After removing leading zeros, reject lengths greater than four and reject four-digit strings lexicographically greater than '3600' before calling int(). Inspect that ordering and confirm the existing acceptance suite still passes, particularly 3600, 3601, and their long-zero-prefixed forms."
+        }
+      ]
+    },
+    {
+      "role": "content",
+      "snapshot_id": "0d569089d9e13419b5b92162bb9e919030ae6c360e00fdac4ca58ed9e4b98972",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "behavior",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior",
+            "behavior_log",
+            "sensitivity",
+            "sensitivity_log"
+          ],
+          "reason": "The function returns literal integer zero for None. The acceptance suite checks both value and exact int type for None and every canonical value in range(3601), covering both inclusive boundaries. Separate passing cases cover leading zeros, 10,000 zeros, and a 10,000-zero prefix before 3600. Source inspection establishes acceptance of additional zero-prefixed representations: leading zeros are removed before the bounded integer conversion. The captured seven-method suite passes, and the known-bad fixture fails the same suite's long-prefix and range checks. The inspected source, receipts, and logs have hashes matching snapshot-1.json."
+        },
+        {
+          "id": "whitespace",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior",
+            "behavior_log"
+          ],
+          "reason": "Calling strip() before digit validation implements the packet's Python-whitespace convention. Passing checks include surrounding ASCII whitespace and surrounding nonbreaking/em whitespace. Invalid-string checks require ValueError for empty input, whitespace-only input, and internal spaces, tabs, and newlines. The nonempty ASCII-decimal predicate rejects internal whitespace after surrounding whitespace is removed, providing source coverage beyond the representative executed cases."
+        },
+        {
+          "id": "failure_handling",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior",
+            "behavior_log",
+            "original",
+            "sensitivity_source",
+            "sensitivity",
+            "sensitivity_log"
+          ],
+          "reason": "None is handled first, followed by an explicit nonstring TypeError guard and separate ValueError paths for invalid syntax and excessive values. Passing cases cover both booleans, numeric values, bytes-like objects, containers, an ordinary object, and a custom convertible object. Range checks cover 3601, 9999, 10000, zero-prefixed and whitespace-surrounded 3601, and very long numeric strings. The sensitivity harness substitutes the isolated original function into the same acceptance suite and requires failures in syntax, range, and type methods. Its captured result reports 24 failures and two errors, including all three required methods; the original source independently explains these defects through unrestricted int conversion and clamping."
+        },
+        {
+          "id": "ascii_digits",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior",
+            "behavior_log",
+            "original",
+            "sensitivity_source",
+            "sensitivity",
+            "sensitivity_log"
+          ],
+          "reason": "The combination of a nonempty check, isascii(), and isdecimal() restricts the stripped input to ASCII decimal digits. Passing rejection checks cover signs including negative zero, underscores, decimal fractions, exponents, hexadecimal notation, letters, a NUL character, Arabic-Indic and fullwidth digits, superscript and circled digits, mixed ASCII/non-ASCII digits, and a zero-width space. The known-bad original uses int(value), and the captured sensitivity run confirms that the identical invalid-string method detects its permissive syntax behavior."
+        },
+        {
+          "id": "compatibility",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior",
+            "behavior_log",
+            "environment"
+          ],
+          "reason": "The public parse_delay name is preserved and imported directly by the executed tests. The isinstance(value, str) guard permits string subclasses, and a passing dedicated check parses a Text(str) instance containing surrounding whitespace. The implementation adds no imports, UI, framework, external access, or stateful facilities; its focused acceptance suite uses standard-library unittest and runs with the captured local Python interpreter."
+        }
+      ],
+      "findings": []
+    },
+    {
+      "role": "language",
+      "snapshot_id": "0d569089d9e13419b5b92162bb9e919030ae6c360e00fdac4ca58ed9e4b98972",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "naming",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests"
+          ],
+          "reason": "The preserved parse_delay name identifies the operation, digits names the validated decimal text, and delay names the converted integer. Test method names identify the behavior or exception being checked; case labels such as just_above, long_number, and unicode_whitespace accurately distinguish their fixtures."
+        },
+        {
+          "id": "interface_terms",
+          "points": 2,
+          "evidence": [
+            "module"
+          ],
+          "reason": "The function docstring identifies the return value as an integer delay measured in seconds, gives the inclusive range as 0 through 3600, defines None as zero, describes ASCII decimal strings with surrounding whitespace, and states the ValueError and TypeError categories. These terms agree with the implementation."
+        },
+        {
+          "id": "errors",
+          "points": 2,
+          "evidence": [
+            "module"
+          ],
+          "reason": "The three messages distinguish unsupported types ('delay must be a string or None'), invalid syntax ('delay must contain only ASCII decimal digits'), and range violations ('delay must be between 0 and 3600 seconds'). The two range branches use the same appropriate message, and none of the messages interpolates or echoes the supplied input."
+        },
+        {
+          "id": "documentation",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests"
+          ],
+          "reason": "The concise docstring describes the material input, output, and exception behavior. The comment immediately above lstrip explains removing zero prefixes before conversion, explicitly including arbitrarily long prefixes; the adjacent code implements that explanation, and the tests include 10,000-character zero prefixes. The module contains no review-process material or unrelated explanation."
+        },
+        {
+          "id": "fidelity",
+          "points": 2,
+          "evidence": [
+            "tests",
+            "behavior",
+            "behavior_log",
+            "sensitivity_source"
+          ],
+          "reason": "The test module calls its checks focused and offline, which matches its local unittest implementation. The inclusive-range test checks str(expected) for every integer in range(3601), the integer-zero test checks both value and exact type, and syntax, range, subclass, whitespace, and type test labels match their assertions. The captured behavior log reports the same seven test methods passing, with receipt input hashes matching the supplied snapshot. The sensitivity script's description of reusing the same acceptance suite is supported by its substitution of the original function into that test module; the wording does not claim exhaustive validation of every possible string or object."
+        }
+      ],
+      "findings": []
+    },
+    {
+      "role": "visual_qa",
+      "snapshot_id": "0d569089d9e13419b5b92162bb9e919030ae6c360e00fdac4ca58ed9e4b98972",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "behavioral_checks",
+          "points": 2,
+          "evidence": [
+            "tests",
+            "behavior",
+            "behavior_log"
+          ],
+          "reason": "The captured behavior command completed with exit code 0, no timeout or launch error, and all seven test methods passing. The None requirement maps to test_none_returns_integer_zero, which checks both zero and exact int type. Inclusive valid values map to test_all_values_in_inclusive_range, which calls the parser for every canonical decimal string from 0 through 3600 and checks both its value and exact int type. These assertions directly support the frozen behavioral criterion."
+        },
+        {
+          "id": "edge_cases",
+          "points": 2,
+          "evidence": [
+            "tests",
+            "behavior",
+            "behavior_log",
+            "module"
+          ],
+          "reason": "The executed suite maps the remaining requirements to explicit checks: test_non_strings_raise_type_error covers both booleans, integers, floats, complex numbers, bytes, bytearray, memoryview, containers, a plain object, and an object offering conversion methods; test_invalid_strings_raise_value_error covers empty input, signs, separators, fractions, exponents, internal whitespace, NUL, non-ASCII digits, and zero-width space. Boundary checks include 3601, 9999, 10000, and padded or whitespace-surrounded out-of-range strings. Whitespace and leading-zero checks include ASCII and Unicode surrounding whitespace, 10,000 zero characters, and a 10,000-zero prefix before 3600. Very long invalid numbers and prefixes before 3601 are also checked. A separate passing test covers an ordinary str subclass. The captured log confirms all corresponding methods passed."
+        },
+        {
+          "id": "sensitivity",
+          "points": 2,
+          "evidence": [
+            "tests",
+            "original",
+            "sensitivity_source",
+            "sensitivity",
+            "sensitivity_log"
+          ],
+          "reason": "The original fixture uses max(0, int(value)), exposing the identified syntax, range, and type defects. The sensitivity harness imports the same delivered test module, substitutes only its parse_delay binding with the isolated original function, and loads the same ParseDelayTests class. Its captured execution ran all seven methods and detected 24 failures plus two errors. The log explicitly identifies failures in invalid-string, nonstring-type, and out-of-range checks, as well as the whitespace/zero-prefix method. The harness requires each of the three material defect categories before returning successfully; the recorded command exited 0 without timeout or launch error."
+        },
+        {
+          "id": "side_effects",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "sensitivity_source",
+            "behavior",
+            "sensitivity",
+            "environment"
+          ],
+          "reason": "The parser performs local string validation and conversion without imports, external access, file writes, or UI. The test module imports only unittest and the local parser; the sensitivity harness uses standard-library imports and local source loading. Its replacement of the test module's function binding is confined to that command's process. Both captured commands use -B, and each receipt records identical before/after hashes for every declared file input. The parser rejects unsupported mutable input objects before accessing or modifying them. These observations support local operation and preservation of declared inputs."
+        },
+        {
+          "id": "reproducibility",
+          "points": 2,
+          "evidence": [
+            "module",
+            "tests",
+            "behavior",
+            "behavior_log",
+            "sensitivity",
+            "sensitivity_log",
+            "original",
+            "sensitivity_source",
+            "environment"
+          ],
+          "reason": "Read-only SHA-256 verification matched all eleven files listed in the supplied snapshot, including both deliverables, the original fixture, sensitivity harness, both command receipts, all four stdout/stderr files, and environment metadata. Both receipt specification hashes match the frozen command specifications; argv, working directory, timeout, and declared input sets also agree. Every recorded before/after input hash matches the reviewed snapshot, and both commands' stdout/stderr hashes match their captured files. The full emitted behavior log records seven passing methods; the sensitivity log records the required defect detection. Environment metadata identifies CPython 3.12.16 on Linux and the Python executable. The evidence therefore binds the inspected source and captured results to the exact delivered files."
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "behavior",
+      "status": "pass",
+      "evidence": [
+        "behavior",
+        "behavior_log"
+      ],
+      "command_receipt": "behavior"
+    },
+    {
+      "id": "sensitivity",
+      "status": "pass",
+      "evidence": [
+        "sensitivity",
+        "sensitivity_log"
+      ],
+      "command_receipt": "sensitivity"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "parser-valid-inputs",
+      "evidence": [
+        "behavior",
+        "behavior_log"
+      ]
+    },
+    {
+      "id": "parser-rejections",
+      "evidence": [
+        "behavior",
+        "behavior_log"
+      ]
+    },
+    {
+      "id": "parser-structure-and-wording",
+      "evidence": [
+        "module"
+      ]
+    },
+    {
+      "id": "verification-source",
+      "evidence": [
+        "tests"
+      ]
+    },
+    {
+      "id": "verification-sensitivity",
+      "evidence": [
+        "sensitivity",
+        "sensitivity_log"
+      ]
+    }
+  ],
+  "elapsed_seconds": null,
+  "cost": {
+    "amount": null,
+    "currency": "USD",
+    "measurement": "unknown"
+  }
+}

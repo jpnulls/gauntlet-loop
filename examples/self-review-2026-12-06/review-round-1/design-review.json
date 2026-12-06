@@ -1,0 +1,81 @@
+{
+  "role": "design",
+  "snapshot_id": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "scope_fit",
+      "points": 2,
+      "evidence": [
+        "skill",
+        "profiles",
+        "intake",
+        "evals",
+        "readme"
+      ],
+      "reason": "The controller selects relevant profiles, preserves one set of four roles, and gives every primary output separate acceptance coverage. SKILL.md sections 2-4 and task-profiles.md lines 3-15 explicitly adapt Design and Verification to nonvisual work, retain the existing stack, and reject manufactured screenshots, UI, or frameworks. The backend, data, research, communication, and media scenarios in evals.json express materially different acceptance needs. The README supplies a plain-language invocation and distinguishes host-supported invocation syntax. This establishes an appropriate cross-domain workflow design; it does not establish empirical performance in every domain."
+    },
+    {
+      "id": "workflow",
+      "points": 2,
+      "evidence": [
+        "skill",
+        "protocol",
+        "intake",
+        "gate_source",
+        "candidate_probes",
+        "binding_demo"
+      ],
+      "reason": "The intake, frozen contract, build/evidence, review, repair, interruption, and delivery stages form a coherent sequence. Known inputs suppress redundant questions, max_rounds remains null by default, unchanged evidence completion is distinguished from a new candidate, and one current full review can finish the run. SKILL.md sections 6-7 define stalled, blocked, stopped, and budget outcomes without implying a background service. gate.py enforces exact snapshots, current full reviews, separate coverage, material findings, and explicit limits; the supplied probe evidence exercises these decisions. The receipt-binding demonstration provides a concrete rationale for the new executable-check stage while preserving the old format semantics."
+    },
+    {
+      "id": "proportionality",
+      "points": 1.5,
+      "evidence": [
+        "skill",
+        "protocol",
+        "readme",
+        "comparison",
+        "binding_demo",
+        "unit_receipt"
+      ],
+      "reason": "The operational design limits overhead through selective reference reads, one shared evidence bundle, one repair owner, single storage of the twenty judgments, compact receipts, and no extra mandatory acceptance-challenge reviewer. Noncommand tasks can use an empty command_checks map; capture adds records only where an executable check is required. The stale-input demonstration justifies that added capture work, and the comparison candidly says a small reversible edit may not benefit from the full four-role record. The remaining minor gap is README.md lines 145-151: its unqualified instruction to run the complete package unit suite appears inside general task-evidence guidance, whereas SKILL.md explicitly confines these self-tests to skill maintenance. This leaves the ordinary-user workflow slightly more ambiguous and potentially heavier than necessary."
+    },
+    {
+      "id": "boundaries",
+      "points": 2,
+      "evidence": [
+        "skill",
+        "protocol",
+        "gate_source",
+        "capture_source",
+        "binding_demo",
+        "unit_receipt",
+        "comparison"
+      ],
+      "reason": "The implementation and documentation consistently separate semantic review, read-only deterministic record validation, explicitly executing a command, and host capabilities. gate.py checks schema-3 criterion meanings, command/run identity, before/after inputs, and receipt/log bindings; checks.py uses shell=False, preserves attempt paths, and records actual process outcomes. Protocol sections 3 and 5 disclose inherited authority, lack of sandboxing or authenticated attestation, undeclared dependencies, unobserved external state, and the need for meaningful human/model judgments. Schema 1 and 2 remain readable with explicit warnings, and the controlled demonstration describes the change as an enforcement extension rather than a retroactive violation. Unknown whole-run time and cost are not replaced by command duration or inferred savings."
+    },
+    {
+      "id": "comparative_fit",
+      "points": 2,
+      "evidence": [
+        "comparison",
+        "comparison_sources",
+        "readme"
+      ],
+      "reason": "The comparison chooses relevant current adjacent workflows across development orchestration, autonomous continuation, and specialist visual review. Its capability table identifies substantial overlap instead of treating four reviewers, repeated repair, freshness, or typed coverage as exclusive. The bounded GSD coverage-policy distinction is connected to a useful decision: consider Proofcraft when mixed deliverables lack a coherent acceptance record, and avoid a second controller when a specialist workflow already supplies the needed coverage. The source-inspection record provides dated primary URLs and observations, while the document distinguishes release identifiers from mutable inspected branches and states that alternatives were not executed or benchmarked. It makes no superiority, novelty, speed, or cost-saving inference from this comparison."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "criteria": [
+        "proportionality"
+      ],
+      "location": "README.md:145-151; skills/jp-proofcraft/SKILL.md final paragraph",
+      "problem": "The general Evidence that matches the deliverable section says Run the deterministic checks and immediately gives unittest discovery over the skill implementation. It does not identify that command as package maintenance/regression verification or explain that it does not validate a user task. The installed controller separately says not to rerun skill self-tests on ordinary user tasks.",
+      "user_impact": "A new user or host following the README can run an unrelated package test suite during ordinary work, adding avoidable steps and making the distinction between implementation self-tests and acceptance checks for the actual deliverable less clear.",
+      "repair_check": "Label the unit-suite command explicitly as package maintenance/regression testing and state its scope, or move it to contributor guidance. Keep the ordinary-task path pointing to the contract-specific capture/check workflow. A reader should be able to distinguish testing Proofcraft itself from verifying their deliverable without opening another document."
+    }
+  ]
+}

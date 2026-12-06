@@ -1,7 +1,7 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "run_id": "replace-with-this-run-id",
-  "template_note": "Illustrative rendered-UI contract. Replace its brief, paths, obligations, and rubric before use. These are requirements, not evidence or passing results.",
+  "template_note": "Illustrative rendered-UI contract. Replace its brief, paths, obligations, and rubric before use. These are requirements, not evidence or passing results. Declare each required executable command in command_checks before use; this template invents no project command.",
   "working_language": "en",
   "task_profile": "interfaces_and_visual_design",
   "threshold": 9,
@@ -177,5 +177,6 @@
       "delivery_integrity": "The reviewed revision, assets, links, and runtime match delivery."
     }
   },
-  "execution_receipt": "run-report.md"
+  "execution_receipt": "run-report.md",
+  "command_checks": {}
 }

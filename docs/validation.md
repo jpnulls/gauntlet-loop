@@ -1,5 +1,25 @@
 # Validation record
 
+## JP Proofcraft 2.1.0 · 2026-12-05 (America/Sao_Paulo)
+
+The [self-review campaign](../examples/self-review-2026-12-06/README.md) records the frozen 2.0.1 baseline, implemented 2.1.0 changes, candidate trials, regression results and current review status. The directory uses December 6 in UTC; the review began on December 5 in São Paulo. This section separates baseline observations and implementation from the campaign's eventual acceptance decision.
+
+### Baseline findings
+
+The baseline's 73 regression tests and 25 additional independent probes passed. These results supported the existing verifier's tested behavior; they did not establish a general quality advantage. A small writing exercise produced a 91-word notice that preserved the required facts. Its timing marker followed the initial reads, so the recorded duration was a partial window, not trustworthy whole-run elapsed time. The campaign preserves that limitation.
+
+The current [five-project comparison](comparison.md) found substantial overlap with Superpowers, Ralph Loop, GSD Core, Impeccable and Hallmark. It established no exclusive mechanism or comparative superiority. The defensible distinction is a portable mixed-deliverable acceptance policy, including mandatory coverage in new Proofcraft contracts. That distinction still needs outcome and overhead measurements.
+
+### Implemented changes and their test boundary
+
+Schema 3 requires `criterion_observations` and an explicit `command_checks` map. `gate.py run-check` captures authorized executable checks, including complete byte logs, command identity, bounded timeout, exit result, elapsed capture window, and declared input hashes before and after execution. Gate validation checks those records against the frozen specification and reviewed snapshot. Regression work covers command capture, receipt integrity, stale inputs and compatibility; current counts and exact outcomes belong to the linked campaign rather than a provisional total here.
+
+The workflow now challenges whether a plausible wrong result could satisfy its acceptance checks, exercises a meaningful known-bad case where applicable, and keeps this work inside the existing critics. It also requires an early observable timing marker and a frozen old controller/rubric/verifier during self-maintenance. These instructions improve the stated method; their practical effect must be judged from executed trials.
+
+`check` is read-only; `run-check` executes a command with existing host authority. Capture is not a sandbox or authenticated attestation. The mechanism cannot establish completeness of declared dependencies, truth of observations, reviewer independence or aesthetic quality. Command duration is not total workflow time. The [protocol](../skills/jp-proofcraft/references/protocol.md) documents these boundaries and older-schema warnings.
+
+The campaign is the source for candidate backend behavior, test results and completion status. No speedup, universal quality improvement or cross-host compatibility conclusion follows from the baseline or implementation alone. Earlier records below remain unchanged.
+
 ## JP Proofcraft 2.0.1 · 2026-12-05
 
 The [new eight-scenario campaign](../examples/validation-2026-12-05/README.md) ran all catalog cases, three same-task plain-prompt controls, independent critics with specific scopes, and actual cloud-browser checks. Original blocked outcomes and missing historical logs remain preserved.

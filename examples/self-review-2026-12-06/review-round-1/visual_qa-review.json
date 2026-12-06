@@ -1,0 +1,93 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "executable_checks",
+      "points": 2,
+      "evidence": [
+        "gate_source",
+        "capture_source",
+        "gate_tests",
+        "capture_tests",
+        "command_tests",
+        "unit_receipt",
+        "unit_log",
+        "backend_gate"
+      ],
+      "reason": "The retained integrated execution reports 103 passing tests: 73 existing acceptance tests, 12 real-process capture tests, and 18 command-gate tests. Source inspection confirms that capture executes the frozen argv/cwd, preserves stdout/stderr, reports failures and timeouts, and hashes inputs before and after execution. Gate inspection confirms binding to the command specification, run/check identity, input hashes, and tracked log bytes. I independently matched the suite receipt input and log hashes to this frozen candidate. The forward schema-3 gate execution also passes with the actual parser task. No regression or false acceptance was established within the documented boundary."
+    },
+    {
+      "id": "adversarial_coverage",
+      "points": 2,
+      "evidence": [
+        "capture_tests",
+        "command_tests",
+        "candidate_probes",
+        "binding_demo",
+        "backend_sensitivity",
+        "backend_sensitivity_log"
+      ],
+      "reason": "The retained 25-case independent CLI results all match their expected decisions and the recorded verifier hash matches the reviewed source. Relevant new cases exercise stale source and test inputs, changed logs, missing input coverage, incorrect command/run binding, command failure, launch error, timeout, input mutation, and attempted output overwrite. Positive controls cover valid captures and noncommand tasks, guarding against blanket false blocks. The controlled demonstration accepts a fresh schema-3 receipt and blocks its reuse after an input edit. The backend negative control runs the same acceptance suite against the isolated original and detects 24 failures plus two errors. Failed and successful outcomes remain distinguishable; synthetic fixture scores are explicitly labeled."
+    },
+    {
+      "id": "behavioral_use",
+      "points": 2,
+      "evidence": [
+        "evals",
+        "backend_module",
+        "backend_tests",
+        "backend_contract",
+        "backend_reviews",
+        "backend_behavior",
+        "backend_behavior_log",
+        "backend_sensitivity",
+        "backend_sensitivity_log",
+        "backend_receipt",
+        "campaign"
+      ],
+      "reason": "The documented fresh backend worker exercised the changed workflow on an actual repair task: a schema-3 contract freezes criterion meanings and command inputs, the helper captures both behavioral and sensitivity checks, and the reviewed module and tests match those receipts. The seven executed methods cover all 3,601 canonical accepted values together with syntax, type, range, whitespace, subclass, and long-input cases. The known-bad fixture establishes meaningful acceptance sensitivity. The catalog separates worker prompts and fixtures from evaluator assertions; the retained task review evidence uses the actual artifacts and fixed criteria. The campaign limits its claim to this changed scenario and leaves the partially observed whole-run duration unknown."
+    },
+    {
+      "id": "reproducibility",
+      "points": 2,
+      "evidence": [
+        "unit_receipt",
+        "unit_log",
+        "candidate_probes",
+        "binding_demo",
+        "backend_behavior",
+        "backend_behavior_log",
+        "backend_sensitivity",
+        "backend_sensitivity_log",
+        "backend_gate",
+        "backend_receipt",
+        "campaign",
+        "protocol"
+      ],
+      "reason": "The receipts identify command arguments, working directory, exit outcome, elapsed capture window, and stdout/stderr, with declared input and log hashes where applicable. Runtime records and repository-root reproduction commands accompany the campaign. Independent read-only hashing confirmed the snapshot identity and all 84 tracked files, as well as every declared input and log in the integrated-suite, backend-behavior, and sensitivity receipts. The supplied source makes the tests and controlled stale-receipt demonstration reproducible. Historical absolute command paths and partial workflow timing are clearly identified; cross-platform execution, cost, authenticated provenance, undeclared dependencies, and external comparative performance are not represented as verified."
+    },
+    {
+      "id": "delivery_integrity",
+      "points": 2,
+      "evidence": [
+        "skill",
+        "protocol",
+        "intake",
+        "readme",
+        "comparison",
+        "comparison_sources",
+        "campaign",
+        "package_integrity",
+        "skill_format",
+        "example_contract",
+        "changelog",
+        "validation",
+        "roadmap"
+      ],
+      "reason": "The installed/public package comparison records 26 identical runtime files, with only the two disclosed host metadata differences; the reviewed hashes match the frozen package. Format validation, the schema-3 example-contract check, and 106 local Markdown-link checks have successful retained results. The entry point, skill, protocol, intake, release notes, and campaign consistently explain schema 3, legacy warnings, required receipt inclusion, nonvisual verification, and the smallest plain-language invocation. Comparison claims are bounded to inspected primary documentation and explicitly distinguish shared mechanisms, policy choices, and unproven performance. The existing repository/Pages addresses and visual demo remain preserved. No material usability or internal-consistency defect was observed."
+    }
+  ],
+  "findings": []
+}

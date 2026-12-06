@@ -1,0 +1,38 @@
+{
+  "role": "language",
+  "snapshot_id": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 2,
+      "evidence": ["skill", "intake", "protocol", "readme"],
+      "reason": "The README's Install section gives the complete package command, a minimal invocation and a supplied-brief example before advanced details. The controller and intake limit questions to unresolved material inputs and distinguish optional defaults from missing facts. Stopping conditions are explicit: every critic must meet the configured target, required evidence and checks must hold, and major or blocking findings prevent PASS. The protocol separates primary deliverables, command receipts and the final controller receipt, and supplies concrete paths, fields and command examples. Actions, required inputs, outputs and honest nonpass states are understandable without relying on an undefined quality label."
+    },
+    {
+      "id": "precision",
+      "points": 2,
+      "evidence": ["protocol", "gate_source", "capture_source", "comparison", "comparison_sources", "campaign", "unit_receipt", "unit_log", "binding_demo", "backend_receipt"],
+      "reason": "The documented schema-3 binding matches the inspected receipt validator: command specification, run/check identity, before/after input hashes and snapshot-covered logs are checked. The prose explicitly excludes authentication, semantic truth, undeclared dependencies and general sandboxing. The campaign correctly describes schema 2's gap as an extension beyond its old promise and labels the receipt demonstration's scores synthetic. Its 103-test statement matches the preserved suite log; command duration and the backend trial's partial timing window are distinguished from unknown whole-run duration and cost. The comparison describes documented mechanisms, identifies its bounded primary-source method, and explicitly withholds exclusivity, quality, speed and cost conclusions."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": ["skill", "readme", "guide", "changelog", "intake", "protocol", "rubric", "evals", "campaign", "comparison"],
+      "reason": "The active skill, README, guide and release entry identify JP Proofcraft 2.1.0 and use jp-proofcraft as the package/invocation name. They retain the existing repository and Pages addresses and explain the Gauntlet compatibility name instead of presenting it as the current invocation. Intake, protocol and the updated backend evaluation agree on schema 3 for new runs. The default target remains 9 per role with no implicit round cap. Design, Content, Language and Verification are named consistently, including the explicit stable visual_qa record key and Visual QA interpretation for rendered work. Historical 2.0.1 and older records are clearly contextualized rather than silently relabeled."
+    },
+    {
+      "id": "economy",
+      "points": 2,
+      "evidence": ["skill", "intake", "protocol", "readme", "campaign", "comparison"],
+      "reason": "Startup uses three compact question groups, prefills supplied answers and directs agents to selected profiles and references rather than the entire catalog. Criterion judgments are stored once, while small-task delivery receipts have a stated compact default. The README introduces installation and a usable invocation before the longer workflow and evidence explanation. The audit report uses one observation/change/evidence table and links detailed records without repeating a full twenty-criterion matrix. The comparison leads with a bounded conclusion and practical usage boundaries. The inspected text contains no formulaic novelty or performance hype and no unnecessary new startup phase."
+    },
+    {
+      "id": "fidelity",
+      "points": 2,
+      "evidence": ["skill", "readme", "campaign", "comparison", "comparison_sources", "protocol", "validation", "roadmap", "backend_receipt"],
+      "reason": "The active wording remains English and preserves Jeferson Propheta's attribution, the established project addresses and the existing demo's explicitly fictional status. Qualifications stay close to consequential claims: the comparison covers five documented alternatives without execution or a benchmark, the campaign reports Linux capture without implying Windows/macOS validation, and the forward trial retains unknown total time and cost. The documents distinguish the new campaign from earlier visual/media and eight-scenario evidence, disclose limited reviewer independence where relevant, and avoid converting a process score or one successful backend task into general effectiveness. The roadmap labels broader comparative and human evaluation as future work."
+    }
+  ],
+  "findings": []
+}

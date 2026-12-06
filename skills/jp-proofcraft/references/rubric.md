@@ -30,7 +30,7 @@ Every point needs a concise reason and evidence. “Looks professional,” “fo
 
 Classify findings as **blocker** (primary outcome impossible, significant data/security risk, or unusable delivery), **major** (material requirement/caveat failure), or **minor** (limited polish without material impact). Any unresolved blocker or major prevents PASS regardless of the sum.
 
-Each schema-2 finding names `criteria` (affected criterion IDs), `location`, `problem`, and `severity`; include `user_impact` and `repair_check` for execution. A material finding must affect the relevant score. The verifier rejects a major/blocker finding paired with full points on all affected criteria; do not hide a contradiction in prose or silently apply an arbitrary numerical penalty.
+Each schema-2 or schema-3 finding names `criteria` (affected criterion IDs), `location`, `problem`, and `severity`; include `user_impact` and `repair_check` for execution. A material finding must affect the relevant score. The verifier rejects a major/blocker finding paired with full points on all affected criteria; do not hide a contradiction in prose or silently apply an arbitrary numerical penalty.
 
 Report all material defects and at most three optional refinements. Finding fewer issues is allowed. Do not invent flaws, reward effort, demand an unnecessary redesign, or turn one stylistic preference into a universal requirement.
 

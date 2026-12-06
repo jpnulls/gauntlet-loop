@@ -44,7 +44,7 @@ Select a relevant [task profile](task-profiles.md), then ask: would two plausibl
 | Caveats | Must keep/do/avoid, required format, source/license constraints, exclusions. |
 | Delivery | Existing project or requested output; external publication only within authorization. |
 
-Use schema 2 in [protocol.md](protocol.md). Keep narrative facts and assumptions distinct. The contract template is a rendered-UI example, not a universal preset. A short text task needs a small text contract, not a list of browser states. Requirements and appropriate standards remain task-specific.
+Use schema 3 in [protocol.md](protocol.md). Keep narrative facts and assumptions distinct. The contract template is a rendered-UI example, not a universal preset. A short text task needs a small text contract, not a list of browser states. Requirements and appropriate standards remain task-specific.
 
 ## Budget choices
 

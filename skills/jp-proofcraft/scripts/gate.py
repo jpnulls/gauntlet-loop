@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Jeferson Propheta. SPDX-License-Identifier: MIT
-"""Verify Proofcraft evidence and acceptance; never run models or project commands.
+"""Verify Proofcraft acceptance or capture a declared executable check.
 
 Snapshot IDs hash canonical {"files": {relative_path: sha256, ...}}. Contract
 hashes cover the complete canonical JSON object. Exit: 0 PASS, 1 nonpass,
@@ -14,7 +14,10 @@ import json
 import math
 import re
 import sys
+from datetime import datetime
 from pathlib import Path, PurePosixPath
+
+import checks as command_capture
 
 ROLES = ("design", "content", "language", "visual_qa")
 KINDS = {"screenshot", "trace", "test", "source", "inspection"}
@@ -146,7 +149,7 @@ def snapshot(root, paths):
 
 def validate_contract(contract):
     require(type(contract.get("schema_version")) is int
-            and contract["schema_version"] in (1, 2), "Unsupported contract schema")
+            and contract["schema_version"] in (1, 2, 3), "Unsupported contract schema")
     nonempty(contract.get("run_id"), "run_id")
     require(contract.get("visual_mode") in ("rendered", "text"),
             "visual_mode must be rendered or text")
@@ -206,6 +209,99 @@ def validate_contract(contract):
         require(finite_number(cost_cap.get("amount")) and cost_cap["amount"] >= 0,
                 "cost_limit.amount must be a finite nonnegative number")
         currency(cost_cap.get("currency"), "cost_limit.currency")
+    if contract["schema_version"] >= 3:
+        observations = contract.get("criterion_observations")
+        require(isinstance(observations, dict) and set(observations) == set(ROLES),
+                "criterion_observations must define all four roles")
+        for role in ROLES:
+            require(isinstance(observations[role], dict)
+                    and set(observations[role]) == set(criteria[role]),
+                    f"criterion_observations must define every {role} criterion")
+            for meaning in observations[role].values():
+                nonempty(meaning, "Criterion observation")
+        commands = contract.get("command_checks")
+        require(isinstance(commands, dict), "command_checks must be an object, possibly empty")
+        require(set(commands) <= set(contract["required_checks"]),
+                "Every command check must name a required check")
+        for cid, spec in commands.items():
+            command_capture.validate_spec(spec)
+            require(bool({"test", "trace"}.intersection(check_kinds[cid])),
+                    f"Command check {cid} must allow test or trace evidence")
+
+
+def inspect_command_receipt(root, contract, cid, item, evidence, files):
+    """Check declared capture provenance; this is not external attestation."""
+    blocked, failures = [], []
+    ref = item.get("command_receipt")
+    if ref is None:
+        return [f"Missing captured command receipt: {cid}"], []
+    nonempty(ref, "command_receipt")
+    if ref not in evidence or ref not in (item.get("evidence") or []):
+        return [f"Command receipt must be a check evidence reference: {cid}"], []
+    record = evidence[ref]
+    if record["kind"] not in {"test", "trace"} or record["path"] not in files:
+        return [f"Command receipt needs tracked test or trace evidence: {cid}"], []
+    try:
+        receipt_path = (root / relative(record["path"])).resolve(strict=True)
+        require(receipt_path.is_relative_to(root), "Command receipt escapes root")
+        receipt = read_json(receipt_path)
+    except (OSError, ValueError, RuntimeError) as error:
+        return [f"Unavailable or malformed command receipt {cid}: {error}"], []
+    require(type(receipt.get("receipt_version")) is int and receipt["receipt_version"] == 1,
+            "Unsupported command receipt version")
+    spec = contract["command_checks"][cid]
+    require(receipt.get("run_id") == contract["run_id"] and receipt.get("check_id") == cid,
+            f"Command receipt belongs to a different run or check: {cid}")
+    require(receipt.get("spec_hash") == digest(spec)
+            and receipt.get("argv") == spec["argv"] and receipt.get("cwd") == spec["cwd"]
+            and type(receipt.get("timeout_seconds")) in (int, float)
+            and receipt["timeout_seconds"] == spec["timeout_seconds"],
+            f"Command receipt differs from the frozen command spec: {cid}")
+    stamp = nonempty(receipt.get("started_at"), "Command started_at")
+    try:
+        parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        require(parsed.utcoffset() is not None and parsed.utcoffset().total_seconds() == 0,
+                "Command started_at must use UTC")
+    except ValueError as error:
+        raise Invalid(f"Invalid command started_at: {error}") from error
+    require(finite_number(receipt.get("elapsed_seconds")) and receipt["elapsed_seconds"] >= 0,
+            "Command elapsed_seconds must be finite and nonnegative")
+    before, after = receipt.get("inputs_before"), receipt.get("inputs_after")
+    require(isinstance(before, dict) and isinstance(after, dict)
+            and set(before) == set(after) == set(spec["inputs"]),
+            f"Command input coverage differs from the spec: {cid}")
+    for path in spec["inputs"]:
+        require(isinstance(before[path], str) and SHA256.fullmatch(before[path]),
+                "Invalid before-input hash")
+        require(after[path] is None or (isinstance(after[path], str) and SHA256.fullmatch(after[path])),
+                "Invalid after-input hash")
+        if path not in files or before[path] != after[path] or after[path] != files.get(path):
+            blocked.append(f"Command input is missing, changed, or stale for {cid}: {path}")
+    for name in ("stdout", "stderr"):
+        log = receipt.get(name)
+        require(isinstance(log, dict), f"Command {name} must name a log")
+        path = relative(log.get("path"))
+        require(path == record["path"] + "." + name, f"Unexpected command {name} path")
+        require(isinstance(log.get("sha256"), str) and SHA256.fullmatch(log["sha256"]),
+                f"Invalid command {name} hash")
+        if path not in files or files[path] != log["sha256"]:
+            blocked.append(f"Command {name} is missing or changed for {cid}")
+    exit_code, timed_out = receipt.get("exit_code"), receipt.get("timed_out")
+    launch_error = receipt.get("launch_error")
+    require(exit_code is None or type(exit_code) is int, "Invalid command exit_code")
+    require(type(timed_out) is bool, "Invalid command timed_out")
+    if launch_error is not None:
+        nonempty(launch_error, "Command launch_error")
+        require(exit_code is None and not timed_out, "Inconsistent command launch failure")
+    else:
+        require(timed_out or exit_code is not None, "Command has no exit result")
+    actual_status = ("launch_error" if launch_error is not None else "timed_out" if timed_out
+                     else "changed_inputs" if before != after else "failed" if exit_code != 0
+                     else "passed")
+    require(receipt.get("status") == actual_status, f"Inconsistent captured command status: {cid}")
+    if actual_status != "passed":
+        failures.append(f"Captured command did not pass {cid}: {actual_status}")
+    return blocked, failures
 
 
 def validate_manifest(manifest):
@@ -222,7 +318,7 @@ def validate_manifest(manifest):
 def new_report(contract, manifest, round_number):
     validate_contract(contract)
     files = validate_manifest(manifest)
-    if contract["schema_version"] == 2:
+    if contract["schema_version"] >= 2:
         require(contract.get("execution_receipt") not in files,
                 "Execution receipt must be excluded from the candidate snapshot")
     positive_int(round_number, "round")
@@ -238,11 +334,15 @@ def new_report(contract, manifest, round_number):
                         for role in ROLES],
             "checks": [{"id": cid, "status": "unverified", "evidence": []}
                        for cid in contract["required_checks"]]}
-    if contract["schema_version"] == 2:
+    if contract["schema_version"] >= 2:
         report["coverage"] = [{"id": item["id"], "evidence": []}
                               for item in contract["required_coverage"]]
         report["elapsed_seconds"] = None
         report["cost"] = None
+    if contract["schema_version"] >= 3:
+        for item in report["checks"]:
+            if item["id"] in contract["command_checks"]:
+                item["command_receipt"] = None
     return report
 
 
@@ -260,7 +360,7 @@ def check(root, contract, report):
     require(report.get("contract_hash") == expected_contract, "Contract hash mismatch")
     manifest = report.get("snapshot")
     files = validate_manifest(manifest)
-    if version == 2:
+    if version >= 2:
         require(contract.get("execution_receipt") not in files,
                 "Execution receipt must be excluded from the candidate snapshot")
     blocked, failures = [], []
@@ -270,7 +370,7 @@ def check(root, contract, report):
                 blocked.append(f"Changed snapshot file: {path}")
         except (OSError, ValueError, RuntimeError) as error:
             blocked.append(f"Unavailable snapshot file: {path}: {error}")
-    if version == 2:
+    if version >= 2:
         blocked.extend(f"Primary deliverable missing from snapshot: {path}"
                        for path in contract["deliverables"] if path not in files)
     snapshot_valid = not blocked
@@ -339,7 +439,7 @@ def check(root, contract, report):
         if role in ("design", "visual_qa"):
             acceptable = {"screenshot"} if contract["visual_mode"] == "rendered" else {
                 "screenshot", "trace", "inspection", "source"}
-            if version == 2 and contract["visual_mode"] == "text":
+            if version >= 2 and contract["visual_mode"] == "text":
                 acceptable.add("test")
             if not kinds.intersection(acceptable):
                 blocked.append(f"{role} lacks required {contract['visual_mode']} evidence")
@@ -354,7 +454,7 @@ def check(root, contract, report):
             require(severity in ("blocker", "major", "minor"), "Invalid finding severity")
             nonempty(finding.get("location"), "Finding location")
             nonempty(finding.get("problem"), "Finding problem")
-            if version == 2:
+            if version >= 2:
                 affected = strings(finding.get("criteria"), "Finding criteria")
                 require(set(affected) <= ids, "Finding names an unknown criterion")
                 if severity in ("blocker", "major"):
@@ -375,17 +475,22 @@ def check(root, contract, report):
         require(status in ("pass", "fail", "unverified"), "Invalid check status")
         check_refs = item.get("evidence")
         inspect_refs(check_refs, f"check.{cid}")
-        if version == 2:
+        if version >= 2:
             for key in check_refs or []:
                 if key in evidence and evidence[key]["kind"] not in contract["check_evidence_kinds"][cid]:
                     blocked.append(f"Wrong evidence kind for check {cid}: {key}")
+        if version >= 3 and cid in contract["command_checks"]:
+            command_blocks, command_failures = inspect_command_receipt(
+                root, contract, cid, item, evidence, files)
+            blocked.extend(command_blocks)
+            failures.extend(command_failures)
         if status == "unverified":
             blocked.append(f"Unverified required check: {cid}")
         elif status == "fail":
             failures.append(f"Failed required check: {cid}")
     blocked.extend(f"Missing required check: {cid}"
                    for cid in contract["required_checks"] if cid not in checked)
-    if version == 2:
+    if version >= 2:
         obligations = {item["id"]: item for item in contract["required_coverage"]}
         coverage = report.get("coverage", [])
         require(isinstance(coverage, list), "coverage must be an array")
@@ -424,7 +529,7 @@ def check(root, contract, report):
         decision = "ROUND_LIMIT"
     budget_blocked, budget_exhausted = [], False
     time_over, cost_over = False, False
-    if version == 2:
+    if version >= 2:
         elapsed = report.get("elapsed_seconds")
         require(elapsed is None or (finite_number(elapsed) and elapsed >= 0),
                 "elapsed_seconds must be null or a finite nonnegative number")
@@ -464,6 +569,8 @@ def check(root, contract, report):
             decision = "TIME_LIMIT"
     warnings = (["Schema 1 compatibility: primary deliverables, declared coverage, typed check evidence, "
                  "and recorded time/cost limits are not enforced."] if version == 1 else [])
+    if version < 3:
+        warnings.append("Legacy schema: criterion meanings and captured command receipts are not enforced.")
     return {"decision": decision, "round": round_number, "scores": scores,
             "underlying_decision": underlying_decision,
             "can_build_next": decision != "PASS" and not budget_blocked and not budget_exhausted
@@ -492,6 +599,11 @@ def main(argv=None):
     new.add_argument("--snapshot", required=True)
     new.add_argument("--round", required=True, type=int)
     new.add_argument("--out")
+    run = commands.add_parser("run-check", help="Execute and capture one frozen command check")
+    run.add_argument("--root", required=True)
+    run.add_argument("--contract", required=True)
+    run.add_argument("--check", required=True)
+    run.add_argument("--out", required=True, help="New receipt path relative to root; parent must exist")
     args = parser.parse_args(argv)
     try:
         if args.command == "snapshot":
@@ -502,12 +614,21 @@ def main(argv=None):
             contract = read_json(args.file)
             validate_contract(contract)
             result = {"contract_hash": digest(contract)}
+        elif args.command == "run-check":
+            contract = read_json(args.contract)
+            validate_contract(contract)
+            require(contract["schema_version"] >= 3, "run-check requires schema 3")
+            require(args.check in contract["command_checks"], "No frozen command spec for this check")
+            result = command_capture.capture(root_dir(args.root), contract["run_id"],
+                                             args.check, contract["command_checks"][args.check], args.out)
         else:
             result = check(root_dir(args.root), read_json(args.contract), read_json(args.report))
-        if getattr(args, "out", None):
+        if getattr(args, "out", None) and args.command != "run-check":
             with Path(args.out).open("x", encoding="utf-8") as stream:
                 stream.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
         print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+        if args.command == "run-check":
+            return 0 if result["status"] == "passed" else 1
         return 0 if args.command != "check" or result["decision"] == "PASS" else 1
     except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
         print(json.dumps({"decision": "INVALID", "errors": [str(error)]}))

@@ -1,0 +1,105 @@
+{
+  "role": "content",
+  "snapshot_id": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "correctness",
+      "points": 2,
+      "evidence": [
+        "skill",
+        "protocol",
+        "intake",
+        "gate_source",
+        "capture_source",
+        "command_tests",
+        "unit_receipt",
+        "unit_log",
+        "candidate_probes",
+        "binding_demo",
+        "backend_gate"
+      ],
+      "reason": "The schema-3 instructions and implementation agree on frozen command specifications, run/check identity, before/after input hashes, retained stdout/stderr bytes, and receipt inclusion in the reviewed snapshot. The gate rejects stale declared inputs even after a new snapshot is made, as the controlled binding demonstration and focused command-gate regressions show. The 103-test receipt matches the current implementation and test-file hashes; its log records success, and all 25 independent CLI probes retain their expected decisions. The documentation correctly distinguishes these record guarantees from truthful observations, complete dependency coverage, authenticated review, and sandboxing. No material contradiction was observed in this scope."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "campaign",
+        "baseline_audit",
+        "baseline_probes",
+        "evals",
+        "backend_module",
+        "backend_tests",
+        "backend_contract",
+        "backend_behavior",
+        "backend_behavior_log",
+        "backend_sensitivity",
+        "backend_sensitivity_log",
+        "backend_receipt",
+        "unit_log",
+        "comparison",
+        "comparison_sources",
+        "readme"
+      ],
+      "reason": "The delivered material includes the diagnosed baseline, the substantial command-input-binding extension, instructions and runnable evaluation scenarios, regression receipts, a fresh backend use of schema 3, and a bounded five-project comparison. The backend trial supplies the repaired function and focused tests; its retained execution logs report seven passing methods and a known-bad original detected by 24 failures and two errors. The evaluator expectations are separate from worker prompts in the catalog. The campaign explicitly states that this update reran the changed backend scenario rather than all eight scenarios or every domain, and it reserves the outer review's eventual decision for the post-gate receipt. The required review-report content is present without predicting its own acceptance."
+    },
+    {
+      "id": "claim_support",
+      "points": 2,
+      "evidence": [
+        "comparison",
+        "comparison_sources",
+        "campaign",
+        "validation",
+        "readme",
+        "unit_log",
+        "binding_demo",
+        "baseline_notice",
+        "baseline_notes",
+        "baseline_notice_receipt",
+        "backend_tests",
+        "backend_behavior_log",
+        "backend_sensitivity_log",
+        "backend_receipt"
+      ],
+      "reason": "The comparative conclusions stay within documented mechanisms and expressly deny demonstrated exclusivity, speedup, cost savings, and general quality superiority. Direct inspection of the linked primary project pages confirmed the material overlap claims, the optional GSD SUMMARY coverage policy, covered-input freshness, and the reported versions. The controlled schema-2/schema-3 difference is labeled an enforcement extension with synthetic review scores, not a defect in the older stated contract or a benchmark of critic quality. Reported test counts and backend cases agree with retained output and source. Both task timing records identify their partial windows, leave whole-run duration and cost unknown, and explain why the different tasks cannot support a speed comparison. Mutable upstream branch links and untested platforms are disclosed limits, not hidden evidence."
+    },
+    {
+      "id": "preservation",
+      "points": 2,
+      "evidence": [
+        "skill",
+        "intake",
+        "rubric",
+        "profiles",
+        "gate_source",
+        "gate_tests",
+        "unit_log",
+        "candidate_probes",
+        "readme",
+        "package_integrity"
+      ],
+      "reason": "The controller, intake, rubric, profiles, and validator preserve exactly four critic roles with five criterion judgments each, a configurable 0-10 target, the default threshold of 9, and explicit max_rounds:null unless the user selects a cap. The retained regression evidence covers configured thresholds without averaging, continuation beyond two rounds, explicit cap boundaries, required full reviews, and compatibility warnings for older records. All seven useful domain profiles remain available, including task-appropriate nonvisual evidence and mixed-deliverable obligations. The invocation remains jp-proofcraft, and README guidance retains the existing repository and Pages URLs while accurately qualifying host-specific invocation syntax."
+    },
+    {
+      "id": "user_value",
+      "points": 2,
+      "evidence": [
+        "skill",
+        "protocol",
+        "capture_source",
+        "binding_demo",
+        "backend_tests",
+        "backend_sensitivity",
+        "backend_sensitivity_log",
+        "baseline_notice_receipt",
+        "campaign",
+        "comparison",
+        "roadmap"
+      ],
+      "reason": "The principal addition closes a reproducible user-relevant freshness gap: a recorded success from old input bytes cannot approve changed declared inputs under schema 3. Automatic command capture also preserves failed attempts and the precise outputs needed to inspect a claim. The acceptance-sensitivity instruction is conditional on a meaningful blind spot, and the backend exercise demonstrates it detecting actual syntax, range, and type defects. Timing guidance addresses the observed late timer without inventing a complete measurement. The update keeps these checks within the existing critics, leaves noncommand tasks with an empty command map, and acknowledges when an existing specialist workflow or small reversible edit does not justify additional orchestration. No speculative extra review stage or unrelated feature was observed."
+    }
+  ],
+  "findings": []
+}

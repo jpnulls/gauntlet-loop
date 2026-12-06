@@ -1,0 +1,47 @@
+{
+  "receipt_version": 1,
+  "run_id": "self-review-command-suite",
+  "check_id": "unit_suite",
+  "spec_hash": "6fcd3651cfb49d6e0879c951072a9d0826f94f2117a40bf9ffc3254e26b51d6a",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "skills/jp-proofcraft/scripts",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 30,
+  "started_at": "2026-12-06T01:11:54.865415Z",
+  "elapsed_seconds": 2.053113662999749,
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_error": null,
+  "status": "passed",
+  "inputs_before": {
+    "skills/jp-proofcraft/scripts/checks.py": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+    "skills/jp-proofcraft/scripts/gate.py": "adf1e91c2c28a8114a6931f69ec83353e03aadf8154afb753ffe39e9e4f05f11",
+    "skills/jp-proofcraft/scripts/test_checks.py": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+    "skills/jp-proofcraft/scripts/test_command_gate.py": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+    "skills/jp-proofcraft/scripts/test_gate.py": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4"
+  },
+  "inputs_after": {
+    "skills/jp-proofcraft/scripts/checks.py": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+    "skills/jp-proofcraft/scripts/gate.py": "adf1e91c2c28a8114a6931f69ec83353e03aadf8154afb753ffe39e9e4f05f11",
+    "skills/jp-proofcraft/scripts/test_checks.py": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+    "skills/jp-proofcraft/scripts/test_command_gate.py": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+    "skills/jp-proofcraft/scripts/test_gate.py": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4"
+  },
+  "stdout": {
+    "path": "examples/self-review-2026-12-06/evidence/unit-suite-1.json.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "examples/self-review-2026-12-06/evidence/unit-suite-1.json.stderr",
+    "sha256": "0fe6c6cd603561383009db90cb651d2f219919bc5d4f5c367700171ea2e10c66"
+  }
+}

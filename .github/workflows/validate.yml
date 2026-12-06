@@ -18,6 +18,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Test evidence and acceptance rules
-        run: python3 skills/jp-proofcraft/scripts/test_gate.py
+        run: python3 -m unittest discover -s skills/jp-proofcraft/scripts -p 'test_*.py' -v
       - name: Validate the example contract
         run: python3 skills/jp-proofcraft/scripts/gate.py contract-hash skills/jp-proofcraft/assets/contract.example.json

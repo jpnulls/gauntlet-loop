@@ -1,0 +1,157 @@
+{
+  "schema_version": 3,
+  "run_id": "self-review-command-suite",
+  "working_language": "en",
+  "task_profile": [
+    "code_automation",
+    "research_decisions",
+    "documents_plans"
+  ],
+  "threshold": 9,
+  "max_rounds": null,
+  "visual_mode": "text",
+  "time_limit_minutes": null,
+  "cost_limit": null,
+  "brief": {
+    "outcome": "Critically review JP Proofcraft using its own frozen process, repair substantial observed weaknesses, execute meaningful behavioral checks and honestly establish comparative differentiation.",
+    "audience": "JP and users of portable agent skills",
+    "channel": "Installed skill, public GitHub package and evidence documentation",
+    "scope": [
+      "skills/jp-proofcraft/SKILL.md",
+      "skills/jp-proofcraft/scripts/gate.py",
+      "skills/jp-proofcraft/evals/evals.json",
+      "docs/comparison.md",
+      "examples/self-review-2026-12-06/README.md",
+      "README.md"
+    ],
+    "caveats": [
+      "Keep repository and Pages URLs unchanged.",
+      "Do not claim universal uniqueness or proven superiority from a bounded source comparison.",
+      "No additional live social posts, unrelated application edits or paid services.",
+      "Keep existing cinematic demo and unrelated visual design intact.",
+      "Cost/token metering unavailable; report unknown instead of inferring savings."
+    ],
+    "assumptions": [
+      "English throughout.",
+      "Until-pass, threshold 9 and no optional round/time/cost cap requested.",
+      "Existing source-only changes to documentation require content/link checks; no new visual direction requested."
+    ]
+  },
+  "success_observations": [
+    "At least one substantial, reproducibly motivated improvement is implemented and validated without regressing required behavior.",
+    "Current primary comparisons and task results clearly separate distinctive implementation, shared capabilities and unproven performance."
+  ],
+  "failure_examples": [
+    "All critics agree because they only check compliance with their own prose, while a concrete acceptance check misses its intended failure.",
+    "The skill is called unique or faster on the strength of marketing language, a synthetic score or shorter instructions alone."
+  ],
+  "criteria": {
+    "design": [
+      "scope_fit",
+      "workflow",
+      "proportionality",
+      "boundaries",
+      "comparative_fit"
+    ],
+    "content": [
+      "correctness",
+      "completeness",
+      "claim_support",
+      "preservation",
+      "user_value"
+    ],
+    "language": [
+      "clarity",
+      "precision",
+      "consistency",
+      "economy",
+      "fidelity"
+    ],
+    "visual_qa": [
+      "executable_checks",
+      "adversarial_coverage",
+      "behavioral_use",
+      "reproducibility",
+      "delivery_integrity"
+    ]
+  },
+  "criterion_observations": {
+    "design": {
+      "scope_fit": "The skill adapts code, research, communication, data and visual work without imposing unrelated visual work or framework dependencies.",
+      "workflow": "Intake, build, evidence, repair, interruption and stopping rules form one coherent executable workflow with until-pass defaults.",
+      "proportionality": "The protocol uses the least complete workflow and records appropriate to the task; new checks justify their overhead.",
+      "boundaries": "The implementation distinguishes semantic judgment, deterministic validation, host capabilities and historical compatibility.",
+      "comparative_fit": "The comparison uses relevant current alternatives and gives an actionable, bounded account of where this skill adds value."
+    },
+    "content": {
+      "correctness": "Updated instructions, helper behavior and examples agree; material diagnosed failures are resolved or explicitly blocked.",
+      "completeness": "The requested self-review, substantial repairs, behavioral checks and comparison are delivered with their evidence.",
+      "claim_support": "Claims of uniqueness, speed, quality and execution match retrieved primary sources or observed tests; no unsupported superiority.",
+      "preservation": "The update preserves four critics, five criteria, configurable target, no implicit round cap, useful domain profiles and invocation.",
+      "user_value": "Changes address demonstrated user-relevant failure or workflow friction, and do not add speculative ceremony."
+    },
+    "language": {
+      "clarity": "Users and executing agents can understand the action, input, output and stopping conditions without decoding vague terms.",
+      "precision": "Technical wording accurately states what is enforced, observed, inferred or unverified.",
+      "consistency": "JP Proofcraft, jp-proofcraft, version labels, defaults, role names and installation guidance agree across active materials.",
+      "economy": "Instructions and release documentation avoid repeated matrices, formulaic hype and unnecessary detail at startup.",
+      "fidelity": "English wording preserves caveats, evidence limits, author attribution and existing project scope."
+    },
+    "visual_qa": {
+      "executable_checks": "Changed scripts execute and meaningful regressions plus existing acceptance tests pass.",
+      "adversarial_coverage": "Actual counterexamples exercise relevant false-pass and false-block risks; evidence is retained for failed attempts.",
+      "behavioral_use": "Fresh task-local workers exercise material changed behavior without evaluator expectations or builder conclusions.",
+      "reproducibility": "Receipts identify commands, cwd, exit code, stdout/stderr, versions and exact candidate files as applicable.",
+      "delivery_integrity": "The reviewed package, necessary references and public documentation are internally consistent and usable."
+    }
+  },
+  "deliverables": [
+    "skills/jp-proofcraft/scripts/gate.py"
+  ],
+  "required_coverage": [
+    {
+      "id": "implementation",
+      "deliverable": "skills/jp-proofcraft/scripts/gate.py",
+      "description": "Acceptance implementation and captured checks",
+      "evidence_kinds": [
+        "test"
+      ],
+      "review_roles": [
+        "content",
+        "visual_qa"
+      ]
+    }
+  ],
+  "required_checks": [
+    "unit_suite"
+  ],
+  "check_evidence_kinds": {
+    "unit_suite": [
+      "test"
+    ]
+  },
+  "command_checks": {
+    "unit_suite": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "skills/jp-proofcraft/scripts",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "skills/jp-proofcraft/scripts/checks.py",
+        "skills/jp-proofcraft/scripts/gate.py",
+        "skills/jp-proofcraft/scripts/test_checks.py",
+        "skills/jp-proofcraft/scripts/test_command_gate.py",
+        "skills/jp-proofcraft/scripts/test_gate.py"
+      ],
+      "timeout_seconds": 30
+    }
+  }
+}

@@ -5,13 +5,15 @@ description: Create, review, and improve code, interfaces, research, data, plans
 
 # JP Proofcraft
 
-Author: **Jeferson Propheta** · Version: **2.0.1** · Invocation: **jp-proofcraft**
+Author: **Jeferson Propheta** · Version: **2.1.0** · Invocation: **jp-proofcraft**
 
 Use English throughout. Produce the requested work, inspect it, repair observed defects, and finish with an honest result. AAA means exceptional fitness and craft within the agreed scope; it is not a certification. A numerical score does not establish popularity, correctness, or human preference by itself.
 
 This is the successor to Gauntlet Loop. Keep one controller and exactly four critic roles. Resolve the invocation through the host's supported mention/command syntax; a skill cannot register a native slash menu by instruction alone.
 
 ## 1. Resolve the brief with a short wizard
+
+Record the earliest observable start before optional reference reads, intake, or research. Reuse a trustworthy host task-start timestamp if available. If earlier work was not timed, label the measured window and leave whole-run elapsed time unknown; never substitute command duration or a later checkpoint for the complete run.
 
 Read the request, available project/materials, and any checkpoint. Prefill known answers. Use a native question interface when suitable, otherwise one compact numbered batch. Ask only unresolved material inputs:
 
@@ -38,7 +40,9 @@ Before building, record:
 - Each primary deliverable, its requirements, and applicable evidence obligations.
 - Five task-specific criteria for each critic, the threshold, assumptions, caveats, and explicit budgets.
 
-Freeze this compact brief in `contract.json`; use schema 2 from [protocol.md](references/protocol.md) and adapt [contract.example.json](assets/contract.example.json). Freeze criterion meanings, not merely their identifiers. Contract changes require an actual changed requirement and invalidate affected reviews; do not rewrite the finish line to approve existing work. Depth follows the task's complexity and consequences, not the length of this skill.
+Freeze this compact brief in `contract.json`; use schema 3 from [protocol.md](references/protocol.md) and adapt [contract.example.json](assets/contract.example.json). Freeze criterion meanings, not merely their identifiers. Contract changes require an actual changed requirement and invalidate affected reviews; do not rewrite the finish line to approve existing work. Depth follows the task's complexity and consequences, not the length of this skill.
+
+Challenge the acceptance coverage before building: map each material requirement to an observation or check, then ask what plausible wrong result could still pass. Close an exposed gap. Where a meaningful executable check exists, exercise one relevant known-bad case in an isolated fixture when this can reveal a real blind spot; do not add tests that merely repeat chosen wording. Content and Verification check this mapping in their normal review, without an extra mandatory agent or approval round.
 
 For public-facing work, separate the deliverable from the run report. The artifact should serve its audience; scores, orchestration, test receipts, and host details belong in the report unless readers need them to understand the offer or a claim. Keep material qualifications close to the claim they qualify. Never invent personal anecdotes, customers, quotes, outcomes, or measured improvements to make writing more persuasive.
 
@@ -72,9 +76,9 @@ Exercise the actual success condition: an API's behavior, a calculation's result
 
 For a small, reversible task, keep the acceptance record compact and proportional. Preserve all four roles and their five criterion judgments, but store those judgments once in the review record. Do not duplicate the full matrix in a prose report or write a separate essay for each phase. Batch related local record creation when their inputs are already known, and reuse relevant checks instead of creating tests that merely assert the chosen wording.
 
-Capture the command, working directory, exit code, stdout, and stderr for required executable checks, including failed attempts. Preserve failed receipts when retrying; never replace them with a success-only log. Resolve fixture paths from an explicit task root rather than brittle parent-directory counting.
+For required executable checks, freeze `command_checks` in schema 3: argument list, working directory, relevant input files, and timeout. Use `gate.py run-check` from [protocol.md](references/protocol.md) to capture the actual command, exit result, complete output, elapsed capture window, and before/after input hashes. Preserve failed attempts; retry to a new receipt path. Snapshot the receipt, both logs, and every declared input. Commands run with the host's existing authority, without a shell or sandbox; inspect the command and use only authorized operations. Include dependencies and test code that affect its result. For noncommand tasks use `command_checks: {}` and relevant inspection evidence. If capture is unavailable, retain equivalent host evidence, disclose the limitation, and do not claim the schema-3 executable gate passed.
 
-Freeze one shared candidate/evidence bundle before review. Include primary output files, relevant dependencies, actual receipts, and every required coverage obligation. The schema-2 verifier checks declared deliverables and typed evidence coverage. It cannot authenticate a reviewer or judge the truth of an observation.
+Freeze one shared candidate/evidence bundle before review. Include primary output files, relevant dependencies, actual receipts, and every required coverage obligation. The schema-3 verifier checks declared deliverables, typed coverage, criterion meanings, and captured command/input bindings. It cannot authenticate a reviewer or judge the truth of an observation.
 
 For UI, inspect actual narrow and wide renders plus required states and interactions. For documents/slides, inspect the delivered export. For code/data/research, use applicable source, test, trace, or inspection evidence; do not manufacture screenshots or visual styling. For media, require playback and actual listening where fit/intelligibility matters. A waveform, successful encoding, or a loudness value cannot prove musical quality. Check facts shared across companions, including names, prices, duration, claims, and links.
 
@@ -105,7 +109,7 @@ PASS = every current full critic score >= the configured target
        AND the agreed explicit budgets were respected
 ```
 
-No averaging across critics or deliverables can hide a failure. Missing evidence is unverified, not a favorable score. A material finding must affect its criterion score; schema 2 rejects a major/blocking finding paired with full points on all affected criteria.
+No averaging across critics or deliverables can hide a failure. Missing evidence is unverified, not a favorable score. A material finding must affect its criterion score; schema 2 and later reject a major/blocking finding paired with full points on all affected criteria.
 
 If acceptance fails and useful work remains possible, merge findings by root cause and make one coherent repair batch. Prioritize correctness, primary behavior, factual/security/accessibility failures, then weak dimensions and repairs that resolve several defects. Reconcile disagreements against evidence; retain the stricter observed defect until resolved. Keep the best evaluated candidate and a reversible scoped patch; do not overwrite unrelated work or blindly roll back a shared project.
 
@@ -127,12 +131,12 @@ Until-pass mode has no implicit round cap. If two repair cycles close no materia
 
 ## 7. Deliver and retain a small checkpoint
 
-Lead with the actual deliverable. Use a compact receipt by default: status, four scores, rounds, observed time, checks, and remaining gaps. For a small task, aim for 100–200 words without repeating the brief, feature list, or full criterion matrix. Expand only when the user requests an audit trail or material findings need explanation; detailed criterion records stay in the checkpoint. Finalize the controller’s execution receipt after the gate. For a file receipt, record its path as `execution_receipt` in schema 2; keep it out of `deliverables` and the candidate snapshot, even when the user requests that receipt. Include the actual final status and scores in the receipt instead of only linking to them. A substantive user-requested report is still a primary deliverable; never relabel it as a receipt to evade review. Never omit material failures to meet a length target.
+Lead with the actual deliverable. Use a compact receipt by default: status, four scores, rounds, observed time, checks, and remaining gaps. For a small task, aim for 100–200 words without repeating the brief, feature list, or full criterion matrix. Expand only when the user requests an audit trail or material findings need explanation; detailed criterion records stay in the checkpoint. Finalize the controller’s execution receipt after the gate. For a file receipt, record its path as `execution_receipt`; keep it out of `deliverables` and the candidate snapshot, even when the user requests that receipt. Include the actual final status and scores in the receipt instead of only linking to them. A substantive user-requested report is still a primary deliverable; never relabel it as a receipt to evade review. Never omit material failures to meet a length target.
 
 Separately report **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT**, **BLOCKED**, **STALLED**, or **STOPPED**; actual rounds and elapsed time; four scores; per-deliverable completion; checks; and specific remaining gaps. Do not claim independent review, listening, real-world effectiveness, originality, or tool execution without evidence. A process pass is not an external benchmark.
 
 Keep private state in `.proofcraft/<run-id>/`: brief/contract, direction when relevant, immutable reports/evidence, best candidate, blocker, and next action. Resume older `.gauntlet/` runs when deliberately migrating; never restart intake solely because the brand changed. Revalidate affected dependencies. Keep credentials and sensitive data out of checkpoints and public examples.
 
-Use [gate.py](scripts/gate.py) with Python 3.10+ when available. It checks the recorded acceptance contract, arithmetic, declared files, evidence kinds/coverage, findings, round limits, and measured budget records. Old schema-1 reports remain readable with a limitations warning. Without Python, apply the same rule explicitly and disclose that the deterministic verifier did not run.
+Use [gate.py](scripts/gate.py) with Python 3.10+ when available. It checks the recorded acceptance contract, arithmetic, declared files, evidence kinds/coverage, findings, round limits, and measured budget records. Older schema-1 and schema-2 reports remain readable with explicit limitations warnings. Without Python, apply the same rule explicitly and disclose that the deterministic verifier did not run.
 
-When the user requests distribution, apply [distribution.md](references/distribution.md) within scope and budget. For skill maintenance, use [evals/evals.json](evals/evals.json) as reusable regression scenarios and keep expectations out of worker prompts. Run verifier tests after changing its implementation; do not rerun skill self-tests on ordinary user tasks. Consult [sources.md](references/sources.md) for provenance when needed.
+When the user requests distribution, apply [distribution.md](references/distribution.md) within scope and budget. For self-maintenance, freeze the active controller, rubric, and verifier before editing them. Judge the proposed update against those frozen rules; separately exercise its new behavior. Changing the candidate must not silently change its judge. For skill maintenance, use [evals/evals.json](evals/evals.json) as reusable regression scenarios and keep expectations out of worker prompts. Run verifier tests after changing its implementation; do not rerun skill self-tests on ordinary user tasks. Consult [sources.md](references/sources.md) for provenance when needed.

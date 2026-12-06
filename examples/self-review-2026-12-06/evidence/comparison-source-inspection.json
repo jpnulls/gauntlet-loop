@@ -1,0 +1,42 @@
+{
+  "observed_date_utc": "2026-12-06",
+  "observed_date_America_Sao_Paulo": "2026-12-05",
+  "method": "Bounded primary-source review; no alternatives installed or benchmarked",
+  "sources": [
+    {
+      "project": "Superpowers",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md",
+      "observed": "Requires actual fresh command output before completion claims."
+    },
+    {
+      "project": "Superpowers",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md",
+      "observed": "Separate implementation and review, repair loops, final review and persistent work ledger."
+    },
+    {
+      "project": "Ralph Loop",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/ralph-loop/README.md",
+      "observed": "Stop hook repeats until completion promise or optional iteration limit."
+    },
+    {
+      "project": "GSD Core",
+      "url": "https://github.com/open-gsd/gsd-core/blob/next/docs/COMMANDS.md",
+      "observed": "Optional SUMMARY coverage entries classify per-deliverable evidence; non-inferable backstop checks may remain unverified."
+    },
+    {
+      "project": "GSD Core",
+      "url": "https://github.com/open-gsd/gsd-core/blob/next/docs/how-to/verify-and-ship.md",
+      "observed": "Covered-input content digests invalidate stale passed verification."
+    },
+    {
+      "project": "Impeccable",
+      "url": "https://github.com/pbakaus/impeccable/blob/main/skill/reference/critique.md",
+      "observed": "Two independent assessments, persistent snapshots, evidence and degraded-review disclosure."
+    },
+    {
+      "project": "Hallmark",
+      "url": "https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/references/gates.md",
+      "observed": "Fresh-context hero and finish reviews, actual render inspection, recapture and repair."
+    }
+  ]
+}

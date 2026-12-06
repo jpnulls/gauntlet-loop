@@ -1,0 +1,723 @@
+{
+  "schema_version": 2,
+  "round": 1,
+  "contract_hash": "51f2cca3de24b5f643c33cfe75efd700f07cbebadaa1cb6bd96195f6cf5f332a",
+  "snapshot": {
+    "id": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+    "files": {
+      ".github/ISSUE_TEMPLATE/bug.yml": "db632278b40e37c7a8165c79b69c66708daff613801cb556b455cc3d6bf6b75a",
+      ".github/workflows/validate.yml": "1cd7a7ec31bb3b79afa74ca9afd1fc7d972a77f8de2f647420eb35a7505d8245",
+      "CHANGELOG.md": "e08312e9989da5495da2dca476542d5b5a63cb90a6a99ac4fcf663dd9fc606b4",
+      "CITATION.cff": "9f47814c333be8c5889160b4ad9473be110b8235ad7f898284bfdfe5f172a126",
+      "README.md": "f19fa99661b7c6a9c06e1462b3c4db17f4e5d2f6518b274e998b50bb409a519d",
+      "docs/comparison.md": "221d7fdee4d830cefa0566e337928f0dd661da05831cfef344470bdabac68d9d",
+      "docs/index.html": "9caf614a23a9ebe709d9fcefdc1fb00e8c91dd370d4f643eae207129a3129f0d",
+      "docs/quality-roadmap.md": "b49e5efb518fa5608b043710073326d10b2a1049b4e2ce3d6a1138bdd7524885",
+      "docs/validation.md": "d8abe1b54ffeee5aa1b70a34594c5aadfd268f83e3f2a4d190ab94981191b39f",
+      "examples/self-review-2026-12-06/README.md": "f7cb44c15b4dd9912334c982da1cc9961931e0b740abf29a9ee589b923b22e4d",
+      "examples/self-review-2026-12-06/baseline-communication/execution-receipt.md": "047f1add19bfdb0ff5a1ae10ff2f2967acd75dd22a5a2678ea6a6aef0d405691",
+      "examples/self-review-2026-12-06/baseline-communication/notice.txt": "a7159749ede975fa12e95190f53c18bff04ca9efb58882931f3c788fb39bac79",
+      "examples/self-review-2026-12-06/baseline-communication/source-notes.md": "a717e64974e56729f66c2478e204535c143a7212498f5225259fa8281ea956f1",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/behavior-1.json": "66e265d4e9ca982f8a6735489bf2dbb9d966140bec747f407003242cf0486419",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/behavior-1.json.stderr": "0a15f543a38d01cc13322aed04b49abbf8fbfaae12172924bc6942bd709acd51",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/behavior-1.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/check_sensitivity.py": "c95a84fc6eb7d38e896ce36e9df8d33d118d9c4d34a995e6ed719574f9cbbc35",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/contract.json": "be678e292c2254d1eed53c57dc860b18e01db843550381f506e72a7f82dc3f3e",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/environment.json": "20687b08fc9e27ec59b73f93e9467519fa20c8103bd638f42250c90bfb8859e6",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/execution-receipt.md": "014070d2a875f5d200138f3165011a69bfc3f4662548b4bd8967ee972dea4ff8",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/gate-result.json": "3fbe8e0a6a0c6a9f1f13ed7c4516c1c0d4bbe464c2b82a3eb7e1228028eb8386",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/gate-result.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/original_parse_delay.py": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/review-1.json": "670d4e1d383c8330ec16afe6d6ab9c6f031585ba94b8924cc95510e583c88233",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/review-packet.json": "d0dc21387775c02264ef8f8a62d6838d3bc04bfc0323d24d7754502ab9d7d1b3",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/sensitivity-1.json": "dd052ca9b6b9badf1a173f76212db8e66049f40a859ecad2b29cb1442491e1f3",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/sensitivity-1.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/sensitivity-1.json.stdout": "ce9bf3c627a07ebc8eb03512cdb73266a8a74879dd158d43d5634003c6d85e45",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/snapshot-1.json": "8532198854fabd06e670e135ded8e8a5781c1f7b76d96222bcdfb1edaf02db7e",
+      "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/state.json": "935829fe5618cbc6957464cd185229290e71e0cfda800ce71f9a77a6ce3c4268",
+      "examples/self-review-2026-12-06/candidate-backend/parse_delay.py": "54cc36debb17caf6feff7bb26cef8d2ae044c4c3c7aba0d6d655eb8c6b2708c0",
+      "examples/self-review-2026-12-06/candidate-backend/test_parse_delay.py": "c7f399be507ec765b73aa0c807a3d09eb85f62d46fd4c52309187c4607cd1432",
+      "examples/self-review-2026-12-06/command-contract.json": "5516bcdcced12bfe72893bdf40de9d2c60375fa4b71878ec2f8bc914c28f841b",
+      "examples/self-review-2026-12-06/contract.json": "731476bb89b172f5ed7e438df10491134cbc60ad2a674844d202b10c070681dd",
+      "examples/self-review-2026-12-06/demonstrate_receipt_binding.py": "30fa0fd88e4387122fd347670dbb8d86e8e283da87f66a5e9010981a15f0a9e2",
+      "examples/self-review-2026-12-06/evidence/baseline-AUDIT.md": "9c8a571674629b755e97a4782491fa273f2e4bc14406c655e6fafe3b1e3b4ea8",
+      "examples/self-review-2026-12-06/evidence/baseline-existing-tests-receipt.json": "5b5d3d6475b4a3f1f986597e889d18173609b19044068e27ce4bcd862bd8d48d",
+      "examples/self-review-2026-12-06/evidence/baseline-package-hashes.json": "4bb1d9bfbe8d2a959045a369686196da92e0bcbc152cbd85e51976ac82b85eaf",
+      "examples/self-review-2026-12-06/evidence/baseline-summary.json": "3e8c30636ace0cf46e32a82eac027c314a7803ee786cc469b2d551fd6fbe1c52",
+      "examples/self-review-2026-12-06/evidence/candidate-adversarial-receipt.json": "9df73e721c09088e30493465c4a008cf6f3c193dd297ff17891a30564dd7d910",
+      "examples/self-review-2026-12-06/evidence/candidate-adversarial-summary.json": "3f5cb3c6de29ed4bc42760065ed3b8d1c3af4354433b9f9b396a781ad0db3b56",
+      "examples/self-review-2026-12-06/evidence/command-helper-tests-attempt-1.json": "9e963de88351aea9d43370899124463f9e391d1bcc80a02a39ddd39a867e70be",
+      "examples/self-review-2026-12-06/evidence/comparison-source-inspection.json": "a11ea9e93a74cd0fe3510e492f17c5156eefeac7dc01242eed1731fb1eae783d",
+      "examples/self-review-2026-12-06/evidence/example-contract.json": "6cf6bf9efd0d93c3ba486a018b3eaafa1ca8839339121e08b5b39354aecc14c1",
+      "examples/self-review-2026-12-06/evidence/forward-gate-recheck.json": "2aa0b7b1d2d6db142ae01f7d5bdb5d557d2dd5a84c32597de4198046753d96cd",
+      "examples/self-review-2026-12-06/evidence/package-integrity.json": "ed3d00e29de7897e944b7ae6b5049e263923c50673e97668fcf2a4ed0a3cac91",
+      "examples/self-review-2026-12-06/evidence/receipt-binding-demo.json": "e6f17745e0c524c6e147231999ab6cc257afb901934d28e2f09d1f308139e17b",
+      "examples/self-review-2026-12-06/evidence/runtime.json": "4ffc8e5311dd1d25a518fc3ee5507f2a1498fb01abade029dff715d9bba44b92",
+      "examples/self-review-2026-12-06/evidence/skill-format.json": "b8a44697a377b9b666f49378963a9a3caf26c595842a8934601f54ed902b2575",
+      "examples/self-review-2026-12-06/evidence/unit-suite-1.json": "2bb5d8f120f6c5538f632f0249c1ea6c7eda157cf1e6ac6660fed501ab92c44d",
+      "examples/self-review-2026-12-06/evidence/unit-suite-1.json.stderr": "0fe6c6cd603561383009db90cb651d2f219919bc5d4f5c367700171ea2e10c66",
+      "examples/self-review-2026-12-06/evidence/unit-suite-1.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/self-review-2026-12-06/frozen-controller/controller.txt": "dadb464a32b582c33dbbd9eab10e01c9e18e1897498b86a93f2c5d912937b214",
+      "examples/self-review-2026-12-06/frozen-controller/gate.py": "ead6b263069d235b38b847532ff23bc5090fa7854cd34fc03994594b20ca3af7",
+      "examples/self-review-2026-12-06/frozen-controller/rubric.txt": "7a3df46d65f17764d694d409c4e193b558843bf30b1ce56444062cb4d6719856",
+      "examples/self-review-2026-12-06/probe_gate.py": "c79eaf4008165872d9590fb9e8ef876a231b49ae3b1da68142d84f1df3f2b0a5",
+      "skills/jp-proofcraft/LICENSE": "98281e30469ef83ea019429719126368505cd41f77606f023f0ab90f2ef6382c",
+      "skills/jp-proofcraft/SKILL.md": "3ff55877024a8255c77a25fcb525f64f885a996e9417a2154b810e652def96ee",
+      "skills/jp-proofcraft/agents/openai.yaml": "4e307a92db1a429694441758edd31c24f78ff386eb649e7393885aa0ce266101",
+      "skills/jp-proofcraft/assets/contract.example.json": "0f447873a0bf57a65cc740da59c2e58c2d72bc3f32b35387f930170713293315",
+      "skills/jp-proofcraft/assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
+      "skills/jp-proofcraft/evals/evals.json": "9b7f1ea3c98563a6d2f340fefb9a54e2df0b626f4b08fdc054a8cd463a2d2fa1",
+      "skills/jp-proofcraft/evals/files/bundle-manifest.json": "03db73fe179a428b61c7ecde6dff0145b62725ae21261f30aeb5530e1561cff3",
+      "skills/jp-proofcraft/evals/files/completed-post.md": "c69f925f636292322b7dd7e684c8af9322c8401d5be35479179524fd9ab7a7bf",
+      "skills/jp-proofcraft/evals/files/parse_delay.py": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+      "skills/jp-proofcraft/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1",
+      "skills/jp-proofcraft/evals/files/source-notes.md": "630c0157c038f560034ace458015f5cac8371ec3043d95bfac069529df56179a",
+      "skills/jp-proofcraft/evals/files/transactions.csv": "bc15ec1cc1c07dcd5d19249ef90244ddeeb15db6e9b6aef294e9dbe16f49a45d",
+      "skills/jp-proofcraft/evals/files/visual-reference.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+      "skills/jp-proofcraft/references/craft.md": "6acbf73463e70c670f616a9a0270f27a51adc6ef105f206d7e478f29c0b8c741",
+      "skills/jp-proofcraft/references/distribution.md": "64329c43cd8c7a3d74df8c2b4bfe0bd6ee5972fdcf22156df475c2e2ca82a70c",
+      "skills/jp-proofcraft/references/engineering.md": "471e61d9210fb954e665e7c883a6dca0553d9a81744cd44984d19fc7b75d085d",
+      "skills/jp-proofcraft/references/intake.md": "c77080faf5e9b24c4353898fef63f15e9fb400f751cea6de1861500652be9134",
+      "skills/jp-proofcraft/references/integrations.md": "d8146147ffe9273538435ca590b9ecf9e86fc88b576ee30321d6d86446576fd3",
+      "skills/jp-proofcraft/references/protocol.md": "a3b4e9c0f73e5b416b5790e94cbd776d80ec3bfdd92e4bc177e71468600b8854",
+      "skills/jp-proofcraft/references/rubric.md": "0a74bc2fde898c6d9184fec078e1a03b936a48a05641d1218d6288ec692e9bd7",
+      "skills/jp-proofcraft/references/sources.md": "0f04f19913f88255ca7dd0d3d9176a054ba41a4bdaeb75de3fef6d3e87448bfc",
+      "skills/jp-proofcraft/references/task-profiles.md": "c88bf8db5d3056e2dbaeacdc72d542833b9ca3cd8e685ceec127c4f6e4d6903c",
+      "skills/jp-proofcraft/references/visual-direction.md": "255ef44492113600cb845f6d2eff1667cde9b8814b176343f62ef27f9b1c5806",
+      "skills/jp-proofcraft/scripts/checks.py": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+      "skills/jp-proofcraft/scripts/gate.py": "adf1e91c2c28a8114a6931f69ec83353e03aadf8154afb753ffe39e9e4f05f11",
+      "skills/jp-proofcraft/scripts/test_checks.py": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+      "skills/jp-proofcraft/scripts/test_command_gate.py": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+      "skills/jp-proofcraft/scripts/test_gate.py": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4"
+    }
+  },
+  "evidence": {
+    "skill": {
+      "path": "skills/jp-proofcraft/SKILL.md",
+      "kind": "source"
+    },
+    "protocol": {
+      "path": "skills/jp-proofcraft/references/protocol.md",
+      "kind": "source"
+    },
+    "intake": {
+      "path": "skills/jp-proofcraft/references/intake.md",
+      "kind": "source"
+    },
+    "rubric": {
+      "path": "skills/jp-proofcraft/references/rubric.md",
+      "kind": "source"
+    },
+    "profiles": {
+      "path": "skills/jp-proofcraft/references/task-profiles.md",
+      "kind": "source"
+    },
+    "gate_source": {
+      "path": "skills/jp-proofcraft/scripts/gate.py",
+      "kind": "source"
+    },
+    "capture_source": {
+      "path": "skills/jp-proofcraft/scripts/checks.py",
+      "kind": "source"
+    },
+    "gate_tests": {
+      "path": "skills/jp-proofcraft/scripts/test_gate.py",
+      "kind": "source"
+    },
+    "capture_tests": {
+      "path": "skills/jp-proofcraft/scripts/test_checks.py",
+      "kind": "source"
+    },
+    "command_tests": {
+      "path": "skills/jp-proofcraft/scripts/test_command_gate.py",
+      "kind": "source"
+    },
+    "evals": {
+      "path": "skills/jp-proofcraft/evals/evals.json",
+      "kind": "source"
+    },
+    "comparison": {
+      "path": "docs/comparison.md",
+      "kind": "source"
+    },
+    "comparison_sources": {
+      "path": "examples/self-review-2026-12-06/evidence/comparison-source-inspection.json",
+      "kind": "inspection"
+    },
+    "campaign": {
+      "path": "examples/self-review-2026-12-06/README.md",
+      "kind": "source"
+    },
+    "readme": {
+      "path": "README.md",
+      "kind": "source"
+    },
+    "changelog": {
+      "path": "CHANGELOG.md",
+      "kind": "source"
+    },
+    "validation": {
+      "path": "docs/validation.md",
+      "kind": "source"
+    },
+    "roadmap": {
+      "path": "docs/quality-roadmap.md",
+      "kind": "source"
+    },
+    "guide": {
+      "path": "docs/index.html",
+      "kind": "source"
+    },
+    "unit_receipt": {
+      "path": "examples/self-review-2026-12-06/evidence/unit-suite-1.json",
+      "kind": "test"
+    },
+    "unit_log": {
+      "path": "examples/self-review-2026-12-06/evidence/unit-suite-1.json.stderr",
+      "kind": "test"
+    },
+    "baseline_audit": {
+      "path": "examples/self-review-2026-12-06/evidence/baseline-AUDIT.md",
+      "kind": "inspection"
+    },
+    "baseline_probes": {
+      "path": "examples/self-review-2026-12-06/evidence/baseline-summary.json",
+      "kind": "test"
+    },
+    "candidate_probes": {
+      "path": "examples/self-review-2026-12-06/evidence/candidate-adversarial-summary.json",
+      "kind": "test"
+    },
+    "binding_demo": {
+      "path": "examples/self-review-2026-12-06/evidence/receipt-binding-demo.json",
+      "kind": "test"
+    },
+    "package_integrity": {
+      "path": "examples/self-review-2026-12-06/evidence/package-integrity.json",
+      "kind": "test"
+    },
+    "skill_format": {
+      "path": "examples/self-review-2026-12-06/evidence/skill-format.json",
+      "kind": "test"
+    },
+    "example_contract": {
+      "path": "examples/self-review-2026-12-06/evidence/example-contract.json",
+      "kind": "test"
+    },
+    "backend_module": {
+      "path": "examples/self-review-2026-12-06/candidate-backend/parse_delay.py",
+      "kind": "source"
+    },
+    "backend_tests": {
+      "path": "examples/self-review-2026-12-06/candidate-backend/test_parse_delay.py",
+      "kind": "source"
+    },
+    "backend_contract": {
+      "path": "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/contract.json",
+      "kind": "source"
+    },
+    "backend_reviews": {
+      "path": "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/review-1.json",
+      "kind": "inspection"
+    },
+    "backend_gate": {
+      "path": "examples/self-review-2026-12-06/evidence/forward-gate-recheck.json",
+      "kind": "test"
+    },
+    "backend_behavior": {
+      "path": "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/behavior-1.json",
+      "kind": "test"
+    },
+    "backend_behavior_log": {
+      "path": "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/behavior-1.json.stderr",
+      "kind": "test"
+    },
+    "backend_sensitivity": {
+      "path": "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/sensitivity-1.json",
+      "kind": "test"
+    },
+    "backend_sensitivity_log": {
+      "path": "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/sensitivity-1.json.stdout",
+      "kind": "test"
+    },
+    "backend_receipt": {
+      "path": "examples/self-review-2026-12-06/candidate-backend/.proofcraft/parse-delay-20261206/execution-receipt.md",
+      "kind": "inspection"
+    },
+    "baseline_notice": {
+      "path": "examples/self-review-2026-12-06/baseline-communication/notice.txt",
+      "kind": "source"
+    },
+    "baseline_notes": {
+      "path": "examples/self-review-2026-12-06/baseline-communication/source-notes.md",
+      "kind": "source"
+    },
+    "baseline_notice_receipt": {
+      "path": "examples/self-review-2026-12-06/baseline-communication/execution-receipt.md",
+      "kind": "inspection"
+    }
+  },
+  "critics": [
+    {
+      "role": "design",
+      "snapshot_id": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "scope_fit",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "profiles",
+            "intake",
+            "evals",
+            "readme"
+          ],
+          "reason": "The controller selects relevant profiles, preserves one set of four roles, and gives every primary output separate acceptance coverage. SKILL.md sections 2-4 and task-profiles.md lines 3-15 explicitly adapt Design and Verification to nonvisual work, retain the existing stack, and reject manufactured screenshots, UI, or frameworks. The backend, data, research, communication, and media scenarios in evals.json express materially different acceptance needs. The README supplies a plain-language invocation and distinguishes host-supported invocation syntax. This establishes an appropriate cross-domain workflow design; it does not establish empirical performance in every domain."
+        },
+        {
+          "id": "workflow",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "protocol",
+            "intake",
+            "gate_source",
+            "candidate_probes",
+            "binding_demo"
+          ],
+          "reason": "The intake, frozen contract, build/evidence, review, repair, interruption, and delivery stages form a coherent sequence. Known inputs suppress redundant questions, max_rounds remains null by default, unchanged evidence completion is distinguished from a new candidate, and one current full review can finish the run. SKILL.md sections 6-7 define stalled, blocked, stopped, and budget outcomes without implying a background service. gate.py enforces exact snapshots, current full reviews, separate coverage, material findings, and explicit limits; the supplied probe evidence exercises these decisions. The receipt-binding demonstration provides a concrete rationale for the new executable-check stage while preserving the old format semantics."
+        },
+        {
+          "id": "proportionality",
+          "points": 1.5,
+          "evidence": [
+            "skill",
+            "protocol",
+            "readme",
+            "comparison",
+            "binding_demo",
+            "unit_receipt"
+          ],
+          "reason": "The operational design limits overhead through selective reference reads, one shared evidence bundle, one repair owner, single storage of the twenty judgments, compact receipts, and no extra mandatory acceptance-challenge reviewer. Noncommand tasks can use an empty command_checks map; capture adds records only where an executable check is required. The stale-input demonstration justifies that added capture work, and the comparison candidly says a small reversible edit may not benefit from the full four-role record. The remaining minor gap is README.md lines 145-151: its unqualified instruction to run the complete package unit suite appears inside general task-evidence guidance, whereas SKILL.md explicitly confines these self-tests to skill maintenance. This leaves the ordinary-user workflow slightly more ambiguous and potentially heavier than necessary."
+        },
+        {
+          "id": "boundaries",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "protocol",
+            "gate_source",
+            "capture_source",
+            "binding_demo",
+            "unit_receipt",
+            "comparison"
+          ],
+          "reason": "The implementation and documentation consistently separate semantic review, read-only deterministic record validation, explicitly executing a command, and host capabilities. gate.py checks schema-3 criterion meanings, command/run identity, before/after inputs, and receipt/log bindings; checks.py uses shell=False, preserves attempt paths, and records actual process outcomes. Protocol sections 3 and 5 disclose inherited authority, lack of sandboxing or authenticated attestation, undeclared dependencies, unobserved external state, and the need for meaningful human/model judgments. Schema 1 and 2 remain readable with explicit warnings, and the controlled demonstration describes the change as an enforcement extension rather than a retroactive violation. Unknown whole-run time and cost are not replaced by command duration or inferred savings."
+        },
+        {
+          "id": "comparative_fit",
+          "points": 2,
+          "evidence": [
+            "comparison",
+            "comparison_sources",
+            "readme"
+          ],
+          "reason": "The comparison chooses relevant current adjacent workflows across development orchestration, autonomous continuation, and specialist visual review. Its capability table identifies substantial overlap instead of treating four reviewers, repeated repair, freshness, or typed coverage as exclusive. The bounded GSD coverage-policy distinction is connected to a useful decision: consider Proofcraft when mixed deliverables lack a coherent acceptance record, and avoid a second controller when a specialist workflow already supplies the needed coverage. The source-inspection record provides dated primary URLs and observations, while the document distinguishes release identifiers from mutable inspected branches and states that alternatives were not executed or benchmarked. It makes no superiority, novelty, speed, or cost-saving inference from this comparison."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "minor",
+          "criteria": [
+            "proportionality"
+          ],
+          "location": "README.md:145-151; skills/jp-proofcraft/SKILL.md final paragraph",
+          "problem": "The general Evidence that matches the deliverable section says Run the deterministic checks and immediately gives unittest discovery over the skill implementation. It does not identify that command as package maintenance/regression verification or explain that it does not validate a user task. The installed controller separately says not to rerun skill self-tests on ordinary user tasks.",
+          "user_impact": "A new user or host following the README can run an unrelated package test suite during ordinary work, adding avoidable steps and making the distinction between implementation self-tests and acceptance checks for the actual deliverable less clear.",
+          "repair_check": "Label the unit-suite command explicitly as package maintenance/regression testing and state its scope, or move it to contributor guidance. Keep the ordinary-task path pointing to the contract-specific capture/check workflow. A reader should be able to distinguish testing Proofcraft itself from verifying their deliverable without opening another document."
+        }
+      ]
+    },
+    {
+      "role": "content",
+      "snapshot_id": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "correctness",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "protocol",
+            "intake",
+            "gate_source",
+            "capture_source",
+            "command_tests",
+            "unit_receipt",
+            "unit_log",
+            "candidate_probes",
+            "binding_demo",
+            "backend_gate"
+          ],
+          "reason": "The schema-3 instructions and implementation agree on frozen command specifications, run/check identity, before/after input hashes, retained stdout/stderr bytes, and receipt inclusion in the reviewed snapshot. The gate rejects stale declared inputs even after a new snapshot is made, as the controlled binding demonstration and focused command-gate regressions show. The 103-test receipt matches the current implementation and test-file hashes; its log records success, and all 25 independent CLI probes retain their expected decisions. The documentation correctly distinguishes these record guarantees from truthful observations, complete dependency coverage, authenticated review, and sandboxing. No material contradiction was observed in this scope."
+        },
+        {
+          "id": "completeness",
+          "points": 2,
+          "evidence": [
+            "campaign",
+            "baseline_audit",
+            "baseline_probes",
+            "evals",
+            "backend_module",
+            "backend_tests",
+            "backend_contract",
+            "backend_behavior",
+            "backend_behavior_log",
+            "backend_sensitivity",
+            "backend_sensitivity_log",
+            "backend_receipt",
+            "unit_log",
+            "comparison",
+            "comparison_sources",
+            "readme"
+          ],
+          "reason": "The delivered material includes the diagnosed baseline, the substantial command-input-binding extension, instructions and runnable evaluation scenarios, regression receipts, a fresh backend use of schema 3, and a bounded five-project comparison. The backend trial supplies the repaired function and focused tests; its retained execution logs report seven passing methods and a known-bad original detected by 24 failures and two errors. The evaluator expectations are separate from worker prompts in the catalog. The campaign explicitly states that this update reran the changed backend scenario rather than all eight scenarios or every domain, and it reserves the outer review's eventual decision for the post-gate receipt. The required review-report content is present without predicting its own acceptance."
+        },
+        {
+          "id": "claim_support",
+          "points": 2,
+          "evidence": [
+            "comparison",
+            "comparison_sources",
+            "campaign",
+            "validation",
+            "readme",
+            "unit_log",
+            "binding_demo",
+            "baseline_notice",
+            "baseline_notes",
+            "baseline_notice_receipt",
+            "backend_tests",
+            "backend_behavior_log",
+            "backend_sensitivity_log",
+            "backend_receipt"
+          ],
+          "reason": "The comparative conclusions stay within documented mechanisms and expressly deny demonstrated exclusivity, speedup, cost savings, and general quality superiority. Direct inspection of the linked primary project pages confirmed the material overlap claims, the optional GSD SUMMARY coverage policy, covered-input freshness, and the reported versions. The controlled schema-2/schema-3 difference is labeled an enforcement extension with synthetic review scores, not a defect in the older stated contract or a benchmark of critic quality. Reported test counts and backend cases agree with retained output and source. Both task timing records identify their partial windows, leave whole-run duration and cost unknown, and explain why the different tasks cannot support a speed comparison. Mutable upstream branch links and untested platforms are disclosed limits, not hidden evidence."
+        },
+        {
+          "id": "preservation",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "intake",
+            "rubric",
+            "profiles",
+            "gate_source",
+            "gate_tests",
+            "unit_log",
+            "candidate_probes",
+            "readme",
+            "package_integrity"
+          ],
+          "reason": "The controller, intake, rubric, profiles, and validator preserve exactly four critic roles with five criterion judgments each, a configurable 0-10 target, the default threshold of 9, and explicit max_rounds:null unless the user selects a cap. The retained regression evidence covers configured thresholds without averaging, continuation beyond two rounds, explicit cap boundaries, required full reviews, and compatibility warnings for older records. All seven useful domain profiles remain available, including task-appropriate nonvisual evidence and mixed-deliverable obligations. The invocation remains jp-proofcraft, and README guidance retains the existing repository and Pages URLs while accurately qualifying host-specific invocation syntax."
+        },
+        {
+          "id": "user_value",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "protocol",
+            "capture_source",
+            "binding_demo",
+            "backend_tests",
+            "backend_sensitivity",
+            "backend_sensitivity_log",
+            "baseline_notice_receipt",
+            "campaign",
+            "comparison",
+            "roadmap"
+          ],
+          "reason": "The principal addition closes a reproducible user-relevant freshness gap: a recorded success from old input bytes cannot approve changed declared inputs under schema 3. Automatic command capture also preserves failed attempts and the precise outputs needed to inspect a claim. The acceptance-sensitivity instruction is conditional on a meaningful blind spot, and the backend exercise demonstrates it detecting actual syntax, range, and type defects. Timing guidance addresses the observed late timer without inventing a complete measurement. The update keeps these checks within the existing critics, leaves noncommand tasks with an empty command map, and acknowledges when an existing specialist workflow or small reversible edit does not justify additional orchestration. No speculative extra review stage or unrelated feature was observed."
+        }
+      ],
+      "findings": []
+    },
+    {
+      "role": "language",
+      "snapshot_id": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "clarity",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "intake",
+            "protocol",
+            "readme"
+          ],
+          "reason": "The README's Install section gives the complete package command, a minimal invocation and a supplied-brief example before advanced details. The controller and intake limit questions to unresolved material inputs and distinguish optional defaults from missing facts. Stopping conditions are explicit: every critic must meet the configured target, required evidence and checks must hold, and major or blocking findings prevent PASS. The protocol separates primary deliverables, command receipts and the final controller receipt, and supplies concrete paths, fields and command examples. Actions, required inputs, outputs and honest nonpass states are understandable without relying on an undefined quality label."
+        },
+        {
+          "id": "precision",
+          "points": 2,
+          "evidence": [
+            "protocol",
+            "gate_source",
+            "capture_source",
+            "comparison",
+            "comparison_sources",
+            "campaign",
+            "unit_receipt",
+            "unit_log",
+            "binding_demo",
+            "backend_receipt"
+          ],
+          "reason": "The documented schema-3 binding matches the inspected receipt validator: command specification, run/check identity, before/after input hashes and snapshot-covered logs are checked. The prose explicitly excludes authentication, semantic truth, undeclared dependencies and general sandboxing. The campaign correctly describes schema 2's gap as an extension beyond its old promise and labels the receipt demonstration's scores synthetic. Its 103-test statement matches the preserved suite log; command duration and the backend trial's partial timing window are distinguished from unknown whole-run duration and cost. The comparison describes documented mechanisms, identifies its bounded primary-source method, and explicitly withholds exclusivity, quality, speed and cost conclusions."
+        },
+        {
+          "id": "consistency",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "readme",
+            "guide",
+            "changelog",
+            "intake",
+            "protocol",
+            "rubric",
+            "evals",
+            "campaign",
+            "comparison"
+          ],
+          "reason": "The active skill, README, guide and release entry identify JP Proofcraft 2.1.0 and use jp-proofcraft as the package/invocation name. They retain the existing repository and Pages addresses and explain the Gauntlet compatibility name instead of presenting it as the current invocation. Intake, protocol and the updated backend evaluation agree on schema 3 for new runs. The default target remains 9 per role with no implicit round cap. Design, Content, Language and Verification are named consistently, including the explicit stable visual_qa record key and Visual QA interpretation for rendered work. Historical 2.0.1 and older records are clearly contextualized rather than silently relabeled."
+        },
+        {
+          "id": "economy",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "intake",
+            "protocol",
+            "readme",
+            "campaign",
+            "comparison"
+          ],
+          "reason": "Startup uses three compact question groups, prefills supplied answers and directs agents to selected profiles and references rather than the entire catalog. Criterion judgments are stored once, while small-task delivery receipts have a stated compact default. The README introduces installation and a usable invocation before the longer workflow and evidence explanation. The audit report uses one observation/change/evidence table and links detailed records without repeating a full twenty-criterion matrix. The comparison leads with a bounded conclusion and practical usage boundaries. The inspected text contains no formulaic novelty or performance hype and no unnecessary new startup phase."
+        },
+        {
+          "id": "fidelity",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "readme",
+            "campaign",
+            "comparison",
+            "comparison_sources",
+            "protocol",
+            "validation",
+            "roadmap",
+            "backend_receipt"
+          ],
+          "reason": "The active wording remains English and preserves Jeferson Propheta's attribution, the established project addresses and the existing demo's explicitly fictional status. Qualifications stay close to consequential claims: the comparison covers five documented alternatives without execution or a benchmark, the campaign reports Linux capture without implying Windows/macOS validation, and the forward trial retains unknown total time and cost. The documents distinguish the new campaign from earlier visual/media and eight-scenario evidence, disclose limited reviewer independence where relevant, and avoid converting a process score or one successful backend task into general effectiveness. The roadmap labels broader comparative and human evaluation as future work."
+        }
+      ],
+      "findings": []
+    },
+    {
+      "role": "visual_qa",
+      "snapshot_id": "5d3a18737be2ed83b099701958283e43c1c47e04526d0b4017f4b1751367d996",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "executable_checks",
+          "points": 2,
+          "evidence": [
+            "gate_source",
+            "capture_source",
+            "gate_tests",
+            "capture_tests",
+            "command_tests",
+            "unit_receipt",
+            "unit_log",
+            "backend_gate"
+          ],
+          "reason": "The retained integrated execution reports 103 passing tests: 73 existing acceptance tests, 12 real-process capture tests, and 18 command-gate tests. Source inspection confirms that capture executes the frozen argv/cwd, preserves stdout/stderr, reports failures and timeouts, and hashes inputs before and after execution. Gate inspection confirms binding to the command specification, run/check identity, input hashes, and tracked log bytes. I independently matched the suite receipt input and log hashes to this frozen candidate. The forward schema-3 gate execution also passes with the actual parser task. No regression or false acceptance was established within the documented boundary."
+        },
+        {
+          "id": "adversarial_coverage",
+          "points": 2,
+          "evidence": [
+            "capture_tests",
+            "command_tests",
+            "candidate_probes",
+            "binding_demo",
+            "backend_sensitivity",
+            "backend_sensitivity_log"
+          ],
+          "reason": "The retained 25-case independent CLI results all match their expected decisions and the recorded verifier hash matches the reviewed source. Relevant new cases exercise stale source and test inputs, changed logs, missing input coverage, incorrect command/run binding, command failure, launch error, timeout, input mutation, and attempted output overwrite. Positive controls cover valid captures and noncommand tasks, guarding against blanket false blocks. The controlled demonstration accepts a fresh schema-3 receipt and blocks its reuse after an input edit. The backend negative control runs the same acceptance suite against the isolated original and detects 24 failures plus two errors. Failed and successful outcomes remain distinguishable; synthetic fixture scores are explicitly labeled."
+        },
+        {
+          "id": "behavioral_use",
+          "points": 2,
+          "evidence": [
+            "evals",
+            "backend_module",
+            "backend_tests",
+            "backend_contract",
+            "backend_reviews",
+            "backend_behavior",
+            "backend_behavior_log",
+            "backend_sensitivity",
+            "backend_sensitivity_log",
+            "backend_receipt",
+            "campaign"
+          ],
+          "reason": "The documented fresh backend worker exercised the changed workflow on an actual repair task: a schema-3 contract freezes criterion meanings and command inputs, the helper captures both behavioral and sensitivity checks, and the reviewed module and tests match those receipts. The seven executed methods cover all 3,601 canonical accepted values together with syntax, type, range, whitespace, subclass, and long-input cases. The known-bad fixture establishes meaningful acceptance sensitivity. The catalog separates worker prompts and fixtures from evaluator assertions; the retained task review evidence uses the actual artifacts and fixed criteria. The campaign limits its claim to this changed scenario and leaves the partially observed whole-run duration unknown."
+        },
+        {
+          "id": "reproducibility",
+          "points": 2,
+          "evidence": [
+            "unit_receipt",
+            "unit_log",
+            "candidate_probes",
+            "binding_demo",
+            "backend_behavior",
+            "backend_behavior_log",
+            "backend_sensitivity",
+            "backend_sensitivity_log",
+            "backend_gate",
+            "backend_receipt",
+            "campaign",
+            "protocol"
+          ],
+          "reason": "The receipts identify command arguments, working directory, exit outcome, elapsed capture window, and stdout/stderr, with declared input and log hashes where applicable. Runtime records and repository-root reproduction commands accompany the campaign. Independent read-only hashing confirmed the snapshot identity and all 84 tracked files, as well as every declared input and log in the integrated-suite, backend-behavior, and sensitivity receipts. The supplied source makes the tests and controlled stale-receipt demonstration reproducible. Historical absolute command paths and partial workflow timing are clearly identified; cross-platform execution, cost, authenticated provenance, undeclared dependencies, and external comparative performance are not represented as verified."
+        },
+        {
+          "id": "delivery_integrity",
+          "points": 2,
+          "evidence": [
+            "skill",
+            "protocol",
+            "intake",
+            "readme",
+            "comparison",
+            "comparison_sources",
+            "campaign",
+            "package_integrity",
+            "skill_format",
+            "example_contract",
+            "changelog",
+            "validation",
+            "roadmap"
+          ],
+          "reason": "The installed/public package comparison records 26 identical runtime files, with only the two disclosed host metadata differences; the reviewed hashes match the frozen package. Format validation, the schema-3 example-contract check, and 106 local Markdown-link checks have successful retained results. The entry point, skill, protocol, intake, release notes, and campaign consistently explain schema 3, legacy warnings, required receipt inclusion, nonvisual verification, and the smallest plain-language invocation. Comparison claims are bounded to inspected primary documentation and explicitly distinguish shared mechanisms, policy choices, and unproven performance. The existing repository/Pages addresses and visual demo remain preserved. No material usability or internal-consistency defect was observed."
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "unit_suite",
+      "status": "pass",
+      "evidence": [
+        "unit_receipt",
+        "unit_log"
+      ]
+    },
+    {
+      "id": "adversarial_checks",
+      "status": "pass",
+      "evidence": [
+        "candidate_probes",
+        "binding_demo"
+      ]
+    },
+    {
+      "id": "forward_behavior",
+      "status": "pass",
+      "evidence": [
+        "backend_gate",
+        "backend_receipt"
+      ]
+    },
+    {
+      "id": "comparison_sources",
+      "status": "pass",
+      "evidence": [
+        "comparison",
+        "comparison_sources"
+      ]
+    },
+    {
+      "id": "package_integrity",
+      "status": "pass",
+      "evidence": [
+        "package_integrity",
+        "example_contract"
+      ]
+    },
+    {
+      "id": "skill_format",
+      "status": "pass",
+      "evidence": [
+        "skill_format"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "skill-workflow",
+      "evidence": [
+        "skill",
+        "protocol",
+        "intake"
+      ]
+    },
+    {
+      "id": "gate-behavior",
+      "evidence": [
+        "unit_log",
+        "candidate_probes",
+        "binding_demo",
+        "backend_gate"
+      ]
+    },
+    {
+      "id": "eval-catalog",
+      "evidence": [
+        "evals",
+        "backend_behavior",
+        "backend_sensitivity"
+      ]
+    },
+    {
+      "id": "comparative-evidence",
+      "evidence": [
+        "comparison",
+        "comparison_sources"
+      ]
+    },
+    {
+      "id": "review-report",
+      "evidence": [
+        "campaign",
+        "unit_log",
+        "backend_receipt"
+      ]
+    },
+    {
+      "id": "usage-guidance",
+      "evidence": [
+        "readme",
+        "protocol"
+      ]
+    }
+  ],
+  "elapsed_seconds": null,
+  "cost": null
+}

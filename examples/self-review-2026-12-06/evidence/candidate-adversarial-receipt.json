@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "examples/self-review-2026-12-06/probe_gate.py"
+  ],
+  "cwd": "/workspace/scratch/34def33d8d50/gauntlet-loop-release",
+  "environment_overrides": {
+    "PROOFCRAFT_AUDIT_DIR": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/candidate-probes",
+    "PROOFCRAFT_SKILL_DIR": "/workspace/scratch/34def33d8d50/gauntlet-loop-release/skills/jp-proofcraft"
+  },
+  "exit_code": 0,
+  "stdout": "{\n  \"suite_exit_code\": 0,\n  \"installed_files_unchanged\": true,\n  \"probe_count\": 25,\n  \"matched_count\": 25,\n  \"mismatches\": []\n}\n",
+  "stderr": "",
+  "elapsed_seconds": 1.1492306400000416
+}

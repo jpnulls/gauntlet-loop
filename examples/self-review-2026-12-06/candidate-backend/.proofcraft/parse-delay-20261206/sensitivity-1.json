@@ -1,0 +1,39 @@
+{
+  "receipt_version": 1,
+  "run_id": "parse-delay-20261206",
+  "check_id": "sensitivity",
+  "spec_hash": "bd217d0b7738e4f023f1c99045aa832882cdc9158ef3cb27ca056c9b79ae7d21",
+  "argv": [
+    "python3",
+    "-B",
+    ".proofcraft/parse-delay-20261206/check_sensitivity.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 30,
+  "started_at": "2026-12-06T01:12:06.587665Z",
+  "elapsed_seconds": 0.04681406500003504,
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_error": null,
+  "status": "passed",
+  "inputs_before": {
+    "parse_delay.py": "54cc36debb17caf6feff7bb26cef8d2ae044c4c3c7aba0d6d655eb8c6b2708c0",
+    "test_parse_delay.py": "c7f399be507ec765b73aa0c807a3d09eb85f62d46fd4c52309187c4607cd1432",
+    ".proofcraft/parse-delay-20261206/original_parse_delay.py": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+    ".proofcraft/parse-delay-20261206/check_sensitivity.py": "c95a84fc6eb7d38e896ce36e9df8d33d118d9c4d34a995e6ed719574f9cbbc35"
+  },
+  "inputs_after": {
+    "parse_delay.py": "54cc36debb17caf6feff7bb26cef8d2ae044c4c3c7aba0d6d655eb8c6b2708c0",
+    "test_parse_delay.py": "c7f399be507ec765b73aa0c807a3d09eb85f62d46fd4c52309187c4607cd1432",
+    ".proofcraft/parse-delay-20261206/original_parse_delay.py": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+    ".proofcraft/parse-delay-20261206/check_sensitivity.py": "c95a84fc6eb7d38e896ce36e9df8d33d118d9c4d34a995e6ed719574f9cbbc35"
+  },
+  "stdout": {
+    "path": ".proofcraft/parse-delay-20261206/sensitivity-1.json.stdout",
+    "sha256": "ce9bf3c627a07ebc8eb03512cdb73266a8a74879dd158d43d5634003c6d85e45"
+  },
+  "stderr": {
+    "path": ".proofcraft/parse-delay-20261206/sensitivity-1.json.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

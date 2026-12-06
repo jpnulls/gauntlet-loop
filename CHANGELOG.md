@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0 · 2026-12-05 (America/Sao_Paulo)
+
+- Added schema 3 with required observable criterion meanings and an explicit `command_checks` map. Tasks without executable checks use an empty map; schema-1 and schema-2 records retain compatibility with limitations warnings.
+- Added `gate.py run-check` to execute an authorized frozen argument list and capture the working directory, timeout, run/check identity, input hashes before and after execution, complete byte logs, exit result and elapsed capture window. Existing receipt paths are not overwritten; retries preserve failed attempts.
+- Bound executable-check acceptance to the frozen command specification, run identity, declared input files and recorded logs in the reviewed snapshot. Failed, timed-out, launch-error, input-mutating or stale receipts cannot satisfy their command gate. `gate.py check` remains read-only; command capture is neither a sandbox nor authenticated attestation.
+- Added a prebuild challenge for plausible wrong results that could pass the proposed checks, using meaningful known-bad fixtures where applicable. Content and Verification review this within the existing four-role workflow.
+- Clarified early timing scope and self-maintenance: preserve the earliest observable start, disclose a late timing window, and freeze the old controller/rubric/verifier while evaluating their proposed replacement.
+- Added a current primary-source comparison and explicit usage boundaries. No exclusive mechanism, comparative superiority or measured speedup is claimed.
+- The [self-review campaign](examples/self-review-2026-12-06/README.md) records baseline observations, candidate test results and review status. Its folder uses the UTC date, December 6. Final review and publication evidence are recorded separately in the campaign receipt.
+
 ## Documentation and film branding · 2026-12-05
 
 - Completed active JP Proofcraft branding across the film, captions, poster, cover, creator kit, and production docs. Updated the film’s installation selector to `jp-proofcraft`, showed until-pass as the default, and aligned the fourth critic with Verification.

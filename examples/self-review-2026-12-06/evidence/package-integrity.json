@@ -1,0 +1,181 @@
+{
+  "package_file_count": 28,
+  "identical_runtime_files": 26,
+  "allowed_host_metadata_differences": [
+    "agents/openai.yaml",
+    "assets/icon.svg"
+  ],
+  "checks": [
+    {
+      "path": "LICENSE",
+      "identical": true,
+      "installed_sha256": "98281e30469ef83ea019429719126368505cd41f77606f023f0ab90f2ef6382c",
+      "public_sha256": "98281e30469ef83ea019429719126368505cd41f77606f023f0ab90f2ef6382c"
+    },
+    {
+      "path": "SKILL.md",
+      "identical": true,
+      "installed_sha256": "3ff55877024a8255c77a25fcb525f64f885a996e9417a2154b810e652def96ee",
+      "public_sha256": "3ff55877024a8255c77a25fcb525f64f885a996e9417a2154b810e652def96ee"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "identical": false,
+      "installed_sha256": "32295fcd8fa1b478e4e27facbe3e2d8969be69ed3f7e5b91da156d13f2d00385",
+      "public_sha256": "4e307a92db1a429694441758edd31c24f78ff386eb649e7393885aa0ce266101"
+    },
+    {
+      "path": "assets/contract.example.json",
+      "identical": true,
+      "installed_sha256": "0f447873a0bf57a65cc740da59c2e58c2d72bc3f32b35387f930170713293315",
+      "public_sha256": "0f447873a0bf57a65cc740da59c2e58c2d72bc3f32b35387f930170713293315"
+    },
+    {
+      "path": "assets/icon.svg",
+      "identical": false,
+      "installed_sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee",
+      "public_sha256": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b"
+    },
+    {
+      "path": "evals/evals.json",
+      "identical": true,
+      "installed_sha256": "9b7f1ea3c98563a6d2f340fefb9a54e2df0b626f4b08fdc054a8cd463a2d2fa1",
+      "public_sha256": "9b7f1ea3c98563a6d2f340fefb9a54e2df0b626f4b08fdc054a8cd463a2d2fa1"
+    },
+    {
+      "path": "evals/files/bundle-manifest.json",
+      "identical": true,
+      "installed_sha256": "03db73fe179a428b61c7ecde6dff0145b62725ae21261f30aeb5530e1561cff3",
+      "public_sha256": "03db73fe179a428b61c7ecde6dff0145b62725ae21261f30aeb5530e1561cff3"
+    },
+    {
+      "path": "evals/files/completed-post.md",
+      "identical": true,
+      "installed_sha256": "c69f925f636292322b7dd7e684c8af9322c8401d5be35479179524fd9ab7a7bf",
+      "public_sha256": "c69f925f636292322b7dd7e684c8af9322c8401d5be35479179524fd9ab7a7bf"
+    },
+    {
+      "path": "evals/files/parse_delay.py",
+      "identical": true,
+      "installed_sha256": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+      "public_sha256": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f"
+    },
+    {
+      "path": "evals/files/product-facts.json",
+      "identical": true,
+      "installed_sha256": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1",
+      "public_sha256": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+    },
+    {
+      "path": "evals/files/source-notes.md",
+      "identical": true,
+      "installed_sha256": "630c0157c038f560034ace458015f5cac8371ec3043d95bfac069529df56179a",
+      "public_sha256": "630c0157c038f560034ace458015f5cac8371ec3043d95bfac069529df56179a"
+    },
+    {
+      "path": "evals/files/transactions.csv",
+      "identical": true,
+      "installed_sha256": "bc15ec1cc1c07dcd5d19249ef90244ddeeb15db6e9b6aef294e9dbe16f49a45d",
+      "public_sha256": "bc15ec1cc1c07dcd5d19249ef90244ddeeb15db6e9b6aef294e9dbe16f49a45d"
+    },
+    {
+      "path": "evals/files/visual-reference.html",
+      "identical": true,
+      "installed_sha256": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+      "public_sha256": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd"
+    },
+    {
+      "path": "references/craft.md",
+      "identical": true,
+      "installed_sha256": "6acbf73463e70c670f616a9a0270f27a51adc6ef105f206d7e478f29c0b8c741",
+      "public_sha256": "6acbf73463e70c670f616a9a0270f27a51adc6ef105f206d7e478f29c0b8c741"
+    },
+    {
+      "path": "references/distribution.md",
+      "identical": true,
+      "installed_sha256": "64329c43cd8c7a3d74df8c2b4bfe0bd6ee5972fdcf22156df475c2e2ca82a70c",
+      "public_sha256": "64329c43cd8c7a3d74df8c2b4bfe0bd6ee5972fdcf22156df475c2e2ca82a70c"
+    },
+    {
+      "path": "references/engineering.md",
+      "identical": true,
+      "installed_sha256": "471e61d9210fb954e665e7c883a6dca0553d9a81744cd44984d19fc7b75d085d",
+      "public_sha256": "471e61d9210fb954e665e7c883a6dca0553d9a81744cd44984d19fc7b75d085d"
+    },
+    {
+      "path": "references/intake.md",
+      "identical": true,
+      "installed_sha256": "c77080faf5e9b24c4353898fef63f15e9fb400f751cea6de1861500652be9134",
+      "public_sha256": "c77080faf5e9b24c4353898fef63f15e9fb400f751cea6de1861500652be9134"
+    },
+    {
+      "path": "references/integrations.md",
+      "identical": true,
+      "installed_sha256": "d8146147ffe9273538435ca590b9ecf9e86fc88b576ee30321d6d86446576fd3",
+      "public_sha256": "d8146147ffe9273538435ca590b9ecf9e86fc88b576ee30321d6d86446576fd3"
+    },
+    {
+      "path": "references/protocol.md",
+      "identical": true,
+      "installed_sha256": "a3b4e9c0f73e5b416b5790e94cbd776d80ec3bfdd92e4bc177e71468600b8854",
+      "public_sha256": "a3b4e9c0f73e5b416b5790e94cbd776d80ec3bfdd92e4bc177e71468600b8854"
+    },
+    {
+      "path": "references/rubric.md",
+      "identical": true,
+      "installed_sha256": "0a74bc2fde898c6d9184fec078e1a03b936a48a05641d1218d6288ec692e9bd7",
+      "public_sha256": "0a74bc2fde898c6d9184fec078e1a03b936a48a05641d1218d6288ec692e9bd7"
+    },
+    {
+      "path": "references/sources.md",
+      "identical": true,
+      "installed_sha256": "0f04f19913f88255ca7dd0d3d9176a054ba41a4bdaeb75de3fef6d3e87448bfc",
+      "public_sha256": "0f04f19913f88255ca7dd0d3d9176a054ba41a4bdaeb75de3fef6d3e87448bfc"
+    },
+    {
+      "path": "references/task-profiles.md",
+      "identical": true,
+      "installed_sha256": "c88bf8db5d3056e2dbaeacdc72d542833b9ca3cd8e685ceec127c4f6e4d6903c",
+      "public_sha256": "c88bf8db5d3056e2dbaeacdc72d542833b9ca3cd8e685ceec127c4f6e4d6903c"
+    },
+    {
+      "path": "references/visual-direction.md",
+      "identical": true,
+      "installed_sha256": "255ef44492113600cb845f6d2eff1667cde9b8814b176343f62ef27f9b1c5806",
+      "public_sha256": "255ef44492113600cb845f6d2eff1667cde9b8814b176343f62ef27f9b1c5806"
+    },
+    {
+      "path": "scripts/checks.py",
+      "identical": true,
+      "installed_sha256": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+      "public_sha256": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1"
+    },
+    {
+      "path": "scripts/gate.py",
+      "identical": true,
+      "installed_sha256": "adf1e91c2c28a8114a6931f69ec83353e03aadf8154afb753ffe39e9e4f05f11",
+      "public_sha256": "adf1e91c2c28a8114a6931f69ec83353e03aadf8154afb753ffe39e9e4f05f11"
+    },
+    {
+      "path": "scripts/test_checks.py",
+      "identical": true,
+      "installed_sha256": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+      "public_sha256": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a"
+    },
+    {
+      "path": "scripts/test_command_gate.py",
+      "identical": true,
+      "installed_sha256": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+      "public_sha256": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593"
+    },
+    {
+      "path": "scripts/test_gate.py",
+      "identical": true,
+      "installed_sha256": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4",
+      "public_sha256": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4"
+    }
+  ],
+  "local_markdown_links_checked": 106,
+  "missing_links": [],
+  "public_interface_preserved": "Original public icon and portable YAML retained; installed host metadata may differ."
+}

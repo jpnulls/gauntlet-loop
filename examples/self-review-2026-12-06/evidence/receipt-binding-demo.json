@@ -1,0 +1,107 @@
+{
+  "purpose": "Controlled record-format demonstration; synthetic scores are not real review.",
+  "limitation": "Schema 2 never promised command-input binding; this is an enforcement extension, not a discovered violation of its documented contract.",
+  "captured_command": {
+    "receipt_version": 1,
+    "run_id": "receipt-binding-demonstration",
+    "check_id": "value_check",
+    "spec_hash": "3b1c52a656826e35e5440c520cdbd75dc47ce89a30fd49aff6f6079ee463ac10",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "check_value.py"
+    ],
+    "cwd": ".",
+    "timeout_seconds": 5,
+    "started_at": "2026-12-06T01:12:43.768811Z",
+    "elapsed_seconds": 0.015125908999834792,
+    "exit_code": 0,
+    "timed_out": false,
+    "launch_error": null,
+    "status": "passed",
+    "inputs_before": {
+      "value.txt": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+      "check_value.py": "5a08ef872189f1a5cd091048addafcb04fb58857c21495369d53ec2e5444a743"
+    },
+    "inputs_after": {
+      "value.txt": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+      "check_value.py": "5a08ef872189f1a5cd091048addafcb04fb58857c21495369d53ec2e5444a743"
+    },
+    "stdout": {
+      "path": "check.json.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "check.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "fresh_schema3": {
+    "decision": "PASS",
+    "round": 1,
+    "scores": {
+      "design": 10,
+      "content": 10,
+      "language": 10,
+      "visual_qa": 10
+    },
+    "underlying_decision": "PASS",
+    "can_build_next": false,
+    "threshold": 9,
+    "reasons": [],
+    "snapshot_id": "935dea80df19876b49c4c798539cb26173ff016ce526eda92b1af84d39e738be",
+    "contract_hash": "7e66c875ad4427961e351887a0653abb28c882399a72c26e98d80b9038a39086",
+    "warnings": []
+  },
+  "edited_input_with_old_receipt_schema3": {
+    "decision": "BLOCKED",
+    "round": 1,
+    "scores": {
+      "design": 10,
+      "content": 10,
+      "language": 10,
+      "visual_qa": 10
+    },
+    "underlying_decision": "BLOCKED",
+    "can_build_next": true,
+    "threshold": 9,
+    "reasons": [
+      "Command input is missing, changed, or stale for value_check: value.txt"
+    ],
+    "snapshot_id": "8bd6b0811e1ba648b6ad559f89ab163a388c4f85f029dbd5abe55a53027f4331",
+    "contract_hash": "7e66c875ad4427961e351887a0653abb28c882399a72c26e98d80b9038a39086",
+    "warnings": []
+  },
+  "edited_input_with_old_receipt_schema2": {
+    "decision": "PASS",
+    "round": 1,
+    "scores": {
+      "design": 10,
+      "content": 10,
+      "language": 10,
+      "visual_qa": 10
+    },
+    "underlying_decision": "PASS",
+    "can_build_next": false,
+    "threshold": 9,
+    "reasons": [],
+    "snapshot_id": "8bd6b0811e1ba648b6ad559f89ab163a388c4f85f029dbd5abe55a53027f4331",
+    "contract_hash": "3b171278232b8d471ec75258bb22170290bd910360ab1a2821bd997c78c459e7",
+    "warnings": []
+  },
+  "legacy_process": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/34def33d8d50/gauntlet-loop-release/examples/self-review-2026-12-06/frozen-controller/gate.py",
+      "check",
+      "--root",
+      "/tmp/tmpcfyi_zc1",
+      "--contract",
+      "/tmp/tmpcfyi_zc1/contract.json",
+      "--report",
+      "/tmp/tmpcfyi_zc1/report.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"decision\": \"PASS\", \"round\": 1, \"scores\": {\"design\": 10, \"content\": 10, \"language\": 10, \"visual_qa\": 10}, \"underlying_decision\": \"PASS\", \"can_build_next\": false, \"threshold\": 9, \"reasons\": [], \"snapshot_id\": \"8bd6b0811e1ba648b6ad559f89ab163a388c4f85f029dbd5abe55a53027f4331\", \"contract_hash\": \"3b171278232b8d471ec75258bb22170290bd910360ab1a2821bd997c78c459e7\", \"warnings\": []}\n",
+    "stderr": ""
+  }
+}

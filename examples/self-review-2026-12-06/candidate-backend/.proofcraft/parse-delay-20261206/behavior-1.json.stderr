@@ -1,0 +1,12 @@
+test_all_values_in_inclusive_range (test_parse_delay.ParseDelayTests.test_all_values_in_inclusive_range) ... ok
+test_invalid_strings_raise_value_error (test_parse_delay.ParseDelayTests.test_invalid_strings_raise_value_error) ... ok
+test_non_strings_raise_type_error (test_parse_delay.ParseDelayTests.test_non_strings_raise_type_error) ... ok
+test_none_returns_integer_zero (test_parse_delay.ParseDelayTests.test_none_returns_integer_zero) ... ok
+test_out_of_range_strings_raise_value_error (test_parse_delay.ParseDelayTests.test_out_of_range_strings_raise_value_error) ... ok
+test_string_subclasses_are_accepted (test_parse_delay.ParseDelayTests.test_string_subclasses_are_accepted) ... ok
+test_surrounding_whitespace_and_zero_prefixes (test_parse_delay.ParseDelayTests.test_surrounding_whitespace_and_zero_prefixes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK

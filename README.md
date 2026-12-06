@@ -1,6 +1,6 @@
 # JP Proofcraft
 
-**By [Jeferson Propheta](https://github.com/jpnulls) · Version 2.0.1**
+**By [Jeferson Propheta](https://github.com/jpnulls) · Version 2.1.0**
 
 A multipurpose agent skill that builds, reviews, and repairs work against a concrete definition of done.
 
@@ -8,7 +8,7 @@ A multipurpose agent skill that builds, reviews, and repairs work against a conc
 
 Start with your goal. A short wizard resolves the essential context, selects the relevant task profile, and starts the work. Each critic must reach **9/10 by default**, with passing checks, current evidence, and no unresolved major or blocking issue. The default is **until pass**. Round and time limits are optional.
 
-[Open the visual usage guide](https://jpnulls.github.io/gauntlet-loop/) · [Read the skill](skills/jp-proofcraft/SKILL.md) · [Release notes](CHANGELOG.md)
+[Open the visual usage guide](https://jpnulls.github.io/gauntlet-loop/) · [Read the skill](skills/jp-proofcraft/SKILL.md) · [Release notes](CHANGELOG.md) · [Comparison and usage boundaries](docs/comparison.md)
 
 ## A distinctive name, the same project
 
@@ -73,6 +73,8 @@ A backend repair does not need a cinematic treatment. A launch caption does not 
 
 Each role has five task-specific criteria scored from 0–2. Freeze their concrete meaning before building. Positive scores and deductions require evidence; an average cannot hide a failed category. A serious unresolved defect prevents PASS even when the scores reach nine.
 
+Before building, map material requirements to observations and ask what plausible wrong result could still pass. Close the exposed gap. Where an executable check can reveal a real blind spot, exercise a relevant known-bad case in an isolated fixture. Content and Verification assess this mapping within their existing reviews; this does not add another mandatory critic or approval round.
+
 Independent critics run concurrently when supported, or in waves when slots are limited. A host without subagents uses four separate passes and discloses that limitation. Four headings alone are not independent review.
 
 The machine role `visual_qa` is retained for compatibility; its user-facing role is **Verification** or **Visual QA**, according to the task. The [rubric](skills/jp-proofcraft/references/rubric.md) explains the scoring anchors.
@@ -132,27 +134,31 @@ The terminal states are **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT*
 
 ## Evidence that matches the deliverable
 
-Schema 2 contracts declare primary deliverables, required coverage, and the evidence kinds required by each check. The verifier checks that the current report supplies the declared coverage and that the required critics reviewed it. A source file cannot silently stand in for a required rendered view or behavioral test.
+New contracts use **schema 3**. They declare primary deliverables, required coverage, permitted evidence kinds, and an observable meaning for every criterion in `criterion_observations`. Every contract also has `command_checks`: a map of required executable checks, or an empty object when the task needs no commands. The verifier checks declared coverage and required reviewer references. A source file cannot silently stand in for a required rendered view or behavioral test.
 
-The helper also checks scores, round limits, references, and file fingerprints. It cannot establish that an observer actually listened, that a cited document supports a claim, or that an artistic judgment is correct. Reviewers still have to inspect the evidence. Missing evidence remains **unverified**.
+For executable checks, freeze the argument list, working directory, relevant input files and timeout before running `gate.py run-check`. It captures the attempt's exit result, complete stdout/stderr byte logs, elapsed capture window and input hashes before and after execution. Failed attempts remain available; retries use new paths. The gate validates the receipt against the frozen command and run identity, then checks the declared inputs and logs against the reviewed snapshot. Missing, failed, input-mutating or stale attempts cannot satisfy that command gate.
+
+`gate.py check` is read-only. **`run-check` executes the authorized command with the host's existing permissions; it is not a sandbox or authenticated attestation.** It uses an argument list without a shell. Undeclared inputs, inherited environment and external services are not automatically fingerprinted. Include dependencies that affect the result and inspect the actual evidence. The helper cannot establish that an observer listened, a source supports a claim, or an artistic judgment is correct. Missing evidence remains **unverified**.
 
 For media, technical decoding and audio levels do not establish musical fit or intelligibility. Required listening must actually occur. Hybrid deliverables retain separate coverage obligations, so a passing post cannot conceal an unreviewed video.
 
 Run the deterministic checks:
 
 ```bash
-python3 skills/jp-proofcraft/scripts/test_gate.py
+python3 -m unittest discover -s skills/jp-proofcraft/scripts -p 'test_*.py' -v
 ```
 
-Python 3.10+ enables the optional verifier. Without it, the coordinator must apply the acceptance conditions explicitly and disclose the missing deterministic check. See the [execution protocol](skills/jp-proofcraft/references/protocol.md) for commands and compatibility behavior.
+Python 3.10+ enables the verifier and command capture. Without it, the coordinator applies the acceptance conditions explicitly and discloses the unavailable deterministic check; it must not claim that the schema-3 executable gate passed. Schema-1 and schema-2 records remain readable with explicit warnings about controls they do not enforce. See the [execution protocol](skills/jp-proofcraft/references/protocol.md) for commands, receipt inclusion and compatibility behavior.
 
-The [latest test campaign](examples/validation-2026-12-05/README.md) includes eight executed scenarios, 73 passing verifier tests, and three blind comparison ties. It found and repaired receipt, evidence, and icon defects; it did not demonstrate a speedup. The [validation record](docs/validation.md) separates recorded exercises and their limits. Historical 1.x examples remain available for traceability; they are not a comparative benchmark of version 2.0 or every supported host.
+The [current self-review campaign](examples/self-review-2026-12-06/README.md) records the 2.0.1 baseline, the 2.1.0 changes, executable checks and candidate review status. The [earlier eight-scenario campaign](examples/validation-2026-12-05/README.md) includes three blind comparison ties and disclosed evidence gaps. The [validation record](docs/validation.md) separates these exercises and their limits. No exclusive mechanism, general quality advantage or speedup has been demonstrated; see the [five-project comparison](docs/comparison.md). Historical records remain available for traceability.
 
 ## Keep the loop efficient
 
 Share one evidence bundle across critics, combine repairs by root cause, and recheck affected dependencies. Load only the applicable task profile and references. Reuse valid evidence on intermediate rounds, then complete the required full review on the final frozen candidate. Stop after a valid pass.
 
 Use concise records for small tasks. Do not manufacture visual work, extra frameworks, repeated interviews, or new speculative features to make a simple task look substantial. Report measured elapsed time and available cost data; no general speedup is claimed.
+
+Record the earliest observable start before optional reading or research. If timing began late, label that measured window and leave unknown whole-run time unknown. A captured command's duration is not the complete workflow duration. For self-maintenance, freeze the active controller, rubric and verifier before editing them, judge the update under those rules, and separately exercise its new behavior.
 
 ## Craft references and optional capabilities
 

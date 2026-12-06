@@ -1,0 +1,5 @@
+At 14:20 UTC, new CSV imports are processing normally. We are processing the 18 older jobs still in the queue and do not yet have a completion estimate to share. There is no evidence of lost data, but reconciliation of those 18 jobs is incomplete.
+
+If your import has been delayed more than 30 minutes, send its job ID through the existing support link. Please do not resubmit your import, as this can create duplicates.
+
+We will provide the next update at 15:00 UTC, even if there is no status change.

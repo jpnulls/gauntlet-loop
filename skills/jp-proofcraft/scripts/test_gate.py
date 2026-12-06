@@ -491,9 +491,10 @@ class GateV2Tests(unittest.TestCase):
                             "elapsed_seconds": None, "cost": None})
         self.rehash_contract()
 
-    def test_complete_v2_candidate_passes_without_legacy_warning(self):
+    def test_complete_v2_candidate_passes_with_capture_limit_warning(self):
         result = self.assert_decision("PASS", 0)
-        self.assertEqual([], result["warnings"])
+        self.assertEqual(1, len(result["warnings"]))
+        self.assertIn("captured command receipts are not enforced", result["warnings"][0])
         self.assertFalse(result["can_build_next"])
 
     def test_post_verdict_receipt_does_not_create_a_self_hash_cycle(self):

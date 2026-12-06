@@ -1,0 +1,654 @@
+{
+  "suite_exit_code": 0,
+  "suite_stderr": "test_averages_and_claimed_scores_do_not_override_failures (test_gate.GateTests.test_averages_and_claimed_scores_do_not_override_failures) ... ok\ntest_beyond_cap_is_invalid_even_with_perfect_scores (test_gate.GateTests.test_beyond_cap_is_invalid_even_with_perfect_scores) ... ok\ntest_cap_blocks_new_candidates_but_allows_evidence_completion (test_gate.GateTests.test_cap_blocks_new_candidates_but_allows_evidence_completion) ... ok\ntest_changed_brief_cannot_reuse_contract_hash (test_gate.GateTests.test_changed_brief_cannot_reuse_contract_hash) ... ok\ntest_changed_or_missing_screenshot_nulls_all_scores_at_round_cap (test_gate.GateTests.test_changed_or_missing_screenshot_nulls_all_scores_at_round_cap) ... ok\ntest_configured_threshold_applies_to_each_critic_without_averaging (test_gate.GateTests.test_configured_threshold_applies_to_each_critic_without_averaging) ... ok\ntest_contract_cannot_remove_all_checks_or_criteria (test_gate.GateTests.test_contract_cannot_remove_all_checks_or_criteria) ... ok\ntest_delta_and_cached_reviews_cannot_pass (test_gate.GateTests.test_delta_and_cached_reviews_cannot_pass) ... ok\ntest_duplicates_are_rejected (test_gate.GateTests.test_duplicates_are_rejected) ... ok\ntest_evidence_path_must_be_in_snapshot (test_gate.GateTests.test_evidence_path_must_be_in_snapshot) ... ok\ntest_exact_threshold_passes_without_rounding (test_gate.GateTests.test_exact_threshold_passes_without_rounding) ... ok\ntest_explicit_two_round_cap_stops_unpassed_second_round (test_gate.GateTests.test_explicit_two_round_cap_stops_unpassed_second_round) ... ok\ntest_final_round_cached_reviews_can_complete_same_candidate (test_gate.GateTests.test_final_round_cached_reviews_can_complete_same_candidate) ... ok\ntest_final_round_missing_evidence_can_complete_same_candidate (test_gate.GateTests.test_final_round_missing_evidence_can_complete_same_candidate) ... ok\ntest_first_full_verified_candidate_passes_without_confirmation (test_gate.GateTests.test_first_full_verified_candidate_passes_without_confirmation) ... ok\ntest_forged_snapshot_id_and_mismatched_critic_are_invalid (test_gate.GateTests.test_forged_snapshot_id_and_mismatched_critic_are_invalid) ... ok\ntest_inspection_is_valid_for_text_only (test_gate.GateTests.test_inspection_is_valid_for_text_only) ... ok\ntest_invalid_thresholds_and_caps_are_rejected (test_gate.GateTests.test_invalid_thresholds_and_caps_are_rejected) ... ok\ntest_known_failure_at_cap_prevents_new_candidate_even_when_blocked (test_gate.GateTests.test_known_failure_at_cap_prevents_new_candidate_even_when_blocked) ... ok\ntest_last_allowed_round_can_pass (test_gate.GateTests.test_last_allowed_round_can_pass) ... ok\ntest_major_and_blocker_findings_override_scores (test_gate.GateTests.test_major_and_blocker_findings_override_scores) ... ok\ntest_malformed_types_fail_closed (test_gate.GateTests.test_malformed_types_fail_closed) ... ok\ntest_manifest_traversal_is_invalid_even_with_matching_hash (test_gate.GateTests.test_manifest_traversal_is_invalid_even_with_matching_hash) ... ok\ntest_minor_finding_does_not_change_acceptance_rule (test_gate.GateTests.test_minor_finding_does_not_change_acceptance_rule) ... ok\ntest_missing_empty_and_unknown_evidence_block (test_gate.GateTests.test_missing_empty_and_unknown_evidence_block) ... ok\ntest_missing_failed_and_unverified_required_checks (test_gate.GateTests.test_missing_failed_and_unverified_required_checks) ... ok\ntest_missing_snapshot_file_blocks (test_gate.GateTests.test_missing_snapshot_file_blocks) ... ok\ntest_new_report_is_complete_but_cannot_pass_without_reviews (test_gate.GateTests.test_new_report_is_complete_but_cannot_pass_without_reviews) ... ok\ntest_new_report_preserves_existing_output (test_gate.GateTests.test_new_report_preserves_existing_output) ... ok\ntest_new_report_validates_round_contract_and_manifest (test_gate.GateTests.test_new_report_validates_round_contract_and_manifest) ... ok\ntest_nonfinite_and_duplicate_json_keys_are_rejected (test_gate.GateTests.test_nonfinite_and_duplicate_json_keys_are_rejected) ... ok\ntest_numeric_booleans_are_rejected (test_gate.GateTests.test_numeric_booleans_are_rejected) ... ok\ntest_plain_text_source_is_valid_only_in_text_mode (test_gate.GateTests.test_plain_text_source_is_valid_only_in_text_mode) ... ok\ntest_rendered_mode_requires_screenshot_for_each_visual_role (test_gate.GateTests.test_rendered_mode_requires_screenshot_for_each_visual_role) ... ok\ntest_snapshot_cli_writes_exact_output_and_hash_cli_covers_brief (test_gate.GateTests.test_snapshot_cli_writes_exact_output_and_hash_cli_covers_brief) ... ok\ntest_snapshot_order_is_irrelevant_and_duplicates_invalid (test_gate.GateTests.test_snapshot_order_is_irrelevant_and_duplicates_invalid) ... ok\ntest_snapshot_rejects_unsafe_missing_directory_and_empty_paths (test_gate.GateTests.test_snapshot_rejects_unsafe_missing_directory_and_empty_paths) ... ok\ntest_symlink_inside_root_works_but_escape_and_swap_fail (test_gate.GateTests.test_symlink_inside_root_works_but_escape_and_swap_fail) ... ok\ntest_unbounded_rounds_continue_past_two_until_threshold_is_met (test_gate.GateTests.test_unbounded_rounds_continue_past_two_until_threshold_is_met) ... ok\ntest_unknown_points_and_missing_points_block (test_gate.GateTests.test_unknown_points_and_missing_points_block) ... ok\ntest_unreviewed_last_fix_invalidates_prior_approval (test_gate.GateTests.test_unreviewed_last_fix_invalidates_prior_approval) ... ok\ntest_untracked_evidence_nulls_only_affected_current_reviews (test_gate.GateTests.test_untracked_evidence_nulls_only_affected_current_reviews) ... ok\ntest_behavioral_check_requires_executed_evidence_kind (test_gate.GateV2Tests.test_behavioral_check_requires_executed_evidence_kind) ... ok\ntest_check_kind_contract_must_cover_exactly_all_checks (test_gate.GateV2Tests.test_check_kind_contract_must_cover_exactly_all_checks) ... ok\ntest_complete_v2_candidate_passes_without_legacy_warning (test_gate.GateV2Tests.test_complete_v2_candidate_passes_without_legacy_warning) ... ok\ntest_cost_cap_requires_matching_metered_cost (test_gate.GateV2Tests.test_cost_cap_requires_matching_metered_cost) ... ok\ntest_coverage_must_be_declared_unique_and_well_formed (test_gate.GateV2Tests.test_coverage_must_be_declared_unique_and_well_formed) ... ok\ntest_declared_time_limit_requires_actual_elapsed_time (test_gate.GateV2Tests.test_declared_time_limit_requires_actual_elapsed_time) ... ok\ntest_every_deliverable_requires_coverage_obligation (test_gate.GateV2Tests.test_every_deliverable_requires_coverage_obligation) ... ok\ntest_execution_receipt_cannot_enter_the_candidate_snapshot (test_gate.GateV2Tests.test_execution_receipt_cannot_enter_the_candidate_snapshot) ... ok\ntest_execution_receipt_cannot_replace_a_primary_deliverable (test_gate.GateV2Tests.test_execution_receipt_cannot_replace_a_primary_deliverable) ... ok\ntest_execution_receipt_path_must_be_canonical_or_null (test_gate.GateV2Tests.test_execution_receipt_path_must_be_canonical_or_null) ... ok\ntest_findings_identify_valid_affected_criteria (test_gate.GateV2Tests.test_findings_identify_valid_affected_criteria) ... ok\ntest_generated_v2_report_is_explicitly_unreviewed (test_gate.GateV2Tests.test_generated_v2_report_is_explicitly_unreviewed) ... ok\ntest_invalid_coverage_contracts_fail_closed (test_gate.GateV2Tests.test_invalid_coverage_contracts_fail_closed) ... ok\ntest_late_quality_pass_remains_time_limit (test_gate.GateV2Tests.test_late_quality_pass_remains_time_limit) ... ok\ntest_major_finding_cannot_coexist_with_perfect_affected_scores (test_gate.GateV2Tests.test_major_finding_cannot_coexist_with_perfect_affected_scores) ... ok\ntest_malformed_cost_data_and_contracts_fail_closed (test_gate.GateV2Tests.test_malformed_cost_data_and_contracts_fail_closed) ... ok\ntest_malformed_elapsed_and_budget_values_fail_closed (test_gate.GateV2Tests.test_malformed_elapsed_and_budget_values_fail_closed) ... ok\ntest_missing_declared_mobile_error_coverage_blocks_visual_roles (test_gate.GateV2Tests.test_missing_declared_mobile_error_coverage_blocks_visual_roles) ... ok\ntest_multi_output_contract_cannot_drop_second_artifact (test_gate.GateV2Tests.test_multi_output_contract_cannot_drop_second_artifact) ... ok\ntest_nonvisual_code_deliverable_uses_source_and_tests_without_screenshots (test_gate.GateV2Tests.test_nonvisual_code_deliverable_uses_source_and_tests_without_screenshots) ... ok\ntest_omitted_empty_and_unknown_coverage_evidence_stay_unverified (test_gate.GateV2Tests.test_omitted_empty_and_unknown_coverage_evidence_stay_unverified) ... ok\ntest_post_verdict_receipt_does_not_create_a_self_hash_cycle (test_gate.GateV2Tests.test_post_verdict_receipt_does_not_create_a_self_hash_cycle) ... ok\ntest_receipts_without_primary_deliverable_cannot_pass (test_gate.GateV2Tests.test_receipts_without_primary_deliverable_cannot_pass) ... ok\ntest_recorded_cost_overrun_cannot_become_quality_pass (test_gate.GateV2Tests.test_recorded_cost_overrun_cannot_become_quality_pass) ... ok\ntest_recorded_time_limit_preserves_underlying_quality_failure (test_gate.GateV2Tests.test_recorded_time_limit_preserves_underlying_quality_failure) ... ok\ntest_report_cannot_downgrade_v2_contract (test_gate.GateV2Tests.test_report_cannot_downgrade_v2_contract) ... ok\ntest_required_role_must_actually_reference_coverage (test_gate.GateV2Tests.test_required_role_must_actually_reference_coverage) ... ok\ntest_source_cannot_stand_in_for_required_screenshot (test_gate.GateV2Tests.test_source_cannot_stand_in_for_required_screenshot) ... ok\ntest_test_only_nonvisual_evidence_passes_without_weakening_rendered_requirements (test_gate.GateV2Tests.test_test_only_nonvisual_evidence_passes_without_weakening_rendered_requirements) ... ok\ntest_time_and_cost_overruns_are_both_reported (test_gate.GateV2Tests.test_time_and_cost_overruns_are_both_reported) ... ok\ntest_v1_compatibility_explicitly_discloses_unenforced_obligations (test_gate.GateV2Tests.test_v1_compatibility_explicitly_discloses_unenforced_obligations) ... ok\n\n----------------------------------------------------------------------\nRan 73 tests in 0.178s\n\nOK\n",
+  "source_hashes_before": {
+    "scripts/gate.py": "ead6b263069d235b38b847532ff23bc5090fa7854cd34fc03994594b20ca3af7",
+    "scripts/test_gate.py": "61d200659c2fcec5eebc8dfcae8bc5fc6d086e937e8a7933cc697e44cdc88776",
+    "references/protocol.md": "f17d7087b217762f8570a4f8a61e914c699738d4eaec15ddf8173c7a0a9e0bf0",
+    "SKILL.md": "dadb464a32b582c33dbbd9eab10e01c9e18e1897498b86a93f2c5d912937b214"
+  },
+  "source_hashes_after": {
+    "scripts/gate.py": "ead6b263069d235b38b847532ff23bc5090fa7854cd34fc03994594b20ca3af7",
+    "scripts/test_gate.py": "61d200659c2fcec5eebc8dfcae8bc5fc6d086e937e8a7933cc697e44cdc88776",
+    "references/protocol.md": "f17d7087b217762f8570a4f8a61e914c699738d4eaec15ddf8173c7a0a9e0bf0",
+    "SKILL.md": "dadb464a32b582c33dbbd9eab10e01c9e18e1897498b86a93f2c5d912937b214"
+  },
+  "installed_files_unchanged": true,
+  "probe_count": 25,
+  "matched_count": 25,
+  "results": [
+    {
+      "name": "complete_v2",
+      "expected_decision": "PASS",
+      "expected_exit_code": 0,
+      "observed_exit_code": 0,
+      "observed": {
+        "decision": "PASS",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [],
+        "snapshot_id": "ae6e18101210d50def6ebf7cd31303dce8207098d1464ea44d5667729b6f2706",
+        "contract_hash": "669ed57816face164db1b9956bae562a1d294ce24cc79fb36d37399563d95561",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/complete_v2/gate-receipt.json"
+    },
+    {
+      "name": "primary_omitted",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": null,
+          "content": null,
+          "language": null,
+          "visual_qa": null
+        },
+        "underlying_decision": "BLOCKED",
+        "can_build_next": true,
+        "threshold": 9,
+        "reasons": [
+          "Primary deliverable missing from snapshot: artifact.txt"
+        ],
+        "snapshot_id": "5bc4afa3c451af4360cad0f0785ceedc23a198e467b830663af4857508a25028",
+        "contract_hash": "23a53ec33bf8faab3344935bb33baf9af238daf414dd247d9e7c653b536f0d7a",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/primary_omitted/gate-receipt.json"
+    },
+    {
+      "name": "second_output_uncovered",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": null,
+          "content": null,
+          "language": null,
+          "visual_qa": null
+        },
+        "underlying_decision": "BLOCKED",
+        "can_build_next": true,
+        "threshold": 9,
+        "reasons": [
+          "Missing required coverage: second-output"
+        ],
+        "snapshot_id": "cfed790c6e1ebd54ab1a658d33d7871de2bed8f0729c563d6f18d2c8ac33443e",
+        "contract_hash": "744a45c588b61add7bb4a07a93f3781e877a52aed361a2a73f2849109d5bc2d0",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/second_output_uncovered/gate-receipt.json"
+    },
+    {
+      "name": "coverage_not_cited",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": null,
+          "content": null,
+          "language": null,
+          "visual_qa": null
+        },
+        "underlying_decision": "BLOCKED",
+        "can_build_next": true,
+        "threshold": 9,
+        "reasons": [
+          "design has not reviewed required coverage: primary-content",
+          "content has not reviewed required coverage: primary-content",
+          "language has not reviewed required coverage: primary-content",
+          "visual_qa has not reviewed required coverage: primary-content"
+        ],
+        "snapshot_id": "2d6ddfa413264f72ba1b3aa1e423c3ac6b47e6a867e1d35ae9f986513dcc6219",
+        "contract_hash": "6b3fab4418ebf9dc7ea52df2674bf45acdc113511825e6f5b833af9ac9f573f8",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/coverage_not_cited/gate-receipt.json"
+    },
+    {
+      "name": "coverage_valid_plus_wrong_kind",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "BLOCKED",
+        "can_build_next": true,
+        "threshold": 9,
+        "reasons": [
+          "Wrong evidence kind for coverage primary-content: check"
+        ],
+        "snapshot_id": "c1828b848fc6f824a008681cf11d8869164f43c633f7e2364d2b77b5a1de9a9c",
+        "contract_hash": "c89fe99c70069158797b72ae82cc4ad626ae1ecd62c599873336d5eba047106e",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/coverage_valid_plus_wrong_kind/gate-receipt.json"
+    },
+    {
+      "name": "check_valid_plus_wrong_kind",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "BLOCKED",
+        "can_build_next": true,
+        "threshold": 9,
+        "reasons": [
+          "Wrong evidence kind for check arithmetic: artifact"
+        ],
+        "snapshot_id": "b4a2971488625b4fd454e69794595e0e2861a5eaa0de7556854444ca67c68cd8",
+        "contract_hash": "2082d4ec64574f6887535064ea15021767e397f4844654438939aea9556cd4f8",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/check_valid_plus_wrong_kind/gate-receipt.json"
+    },
+    {
+      "name": "post_review_artifact_change",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": null,
+          "content": null,
+          "language": null,
+          "visual_qa": null
+        },
+        "underlying_decision": "BLOCKED",
+        "can_build_next": true,
+        "threshold": 9,
+        "reasons": [
+          "Changed snapshot file: artifact.txt"
+        ],
+        "snapshot_id": "c68f002d5848cb791519322617c8bb433b544b7c7af1b876ed8a855bca0d8106",
+        "contract_hash": "886c49937300acbcbd8b181e5e6493f4b9a47405f252e3ec6e5a9c99a3151d1d",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/post_review_artifact_change/gate-receipt.json"
+    },
+    {
+      "name": "cached_review",
+      "expected_decision": "VERIFY",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "VERIFY",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "VERIFY",
+        "can_build_next": true,
+        "threshold": 9,
+        "reasons": [
+          "All four full reviews of the current snapshot are required"
+        ],
+        "snapshot_id": "02f9f929da1ea640053f6c7c3868a9511103e7e703f1baa6d3b458e041915215",
+        "contract_hash": "414c9e27434ce304a86e60bd160ac7c2b284792366443a323019951a4d051ec0",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/cached_review/gate-receipt.json"
+    },
+    {
+      "name": "cap_valid_final_candidate",
+      "expected_decision": "PASS",
+      "expected_exit_code": 0,
+      "observed_exit_code": 0,
+      "observed": {
+        "decision": "PASS",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [],
+        "snapshot_id": "543839466d86d6ceaa0bee64c4908bab38d09fec01968a51926705787f5ffd3a",
+        "contract_hash": "f747c4534449be8f3e27933315d5125bd5afef538489ded4a95a636635c69188",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/cap_valid_final_candidate/gate-receipt.json"
+    },
+    {
+      "name": "cap_evidence_gap",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": null,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "BLOCKED",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [
+          "Missing evidence: design.c0"
+        ],
+        "snapshot_id": "80388dcdc3436f8298c1312143fdf01cc758a036ad5cf491cdf28d1809bc4e9b",
+        "contract_hash": "201aefb61ec160b96445471237b5a752fb16b7ca945262295b3f40f4741058af",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/cap_evidence_gap/gate-receipt.json"
+    },
+    {
+      "name": "cap_quality_failure",
+      "expected_decision": "ROUND_LIMIT",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "ROUND_LIMIT",
+        "round": 1,
+        "scores": {
+          "design": 8,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "REVISE",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [
+          "design below threshold",
+          "Round limit reached; underlying decision: REVISE"
+        ],
+        "snapshot_id": "9f17f6c9e478f93f67fb9c462d1b4a8503112be662e3658db83d53dde5e7cb05",
+        "contract_hash": "c5e14c6923fd332e21d6313d6ffdc95efb38ba1af04da0164116cf9c5794a4cf",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/cap_quality_failure/gate-receipt.json"
+    },
+    {
+      "name": "beyond_candidate_cap",
+      "expected_decision": "INVALID",
+      "expected_exit_code": 2,
+      "observed_exit_code": 2,
+      "observed": {
+        "decision": "INVALID",
+        "errors": [
+          "Report exceeds max_rounds"
+        ]
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/beyond_candidate_cap/gate-receipt.json"
+    },
+    {
+      "name": "time_unknown",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [
+          "Elapsed time is unverified under the requested time limit"
+        ],
+        "snapshot_id": "7f0002f06e73fa4e1ec6e10c9c14decd098380a9140995706cf945bc6a53c84a",
+        "contract_hash": "4a14db1056af47a39f90ddc1b63ce18baf3b3d399ebcff6056a5d0efe3337cc4",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/time_unknown/gate-receipt.json"
+    },
+    {
+      "name": "time_exact_boundary",
+      "expected_decision": "PASS",
+      "expected_exit_code": 0,
+      "observed_exit_code": 0,
+      "observed": {
+        "decision": "PASS",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [],
+        "snapshot_id": "7e7e25dce99eb780353d394ef17795f932ee2fe5d1b9b8573ea2abe8a0d208bb",
+        "contract_hash": "388c48d8ee3201f2639f3204e8c6f22d498bb7b488fd3fdd6dfc1719cc0a9603",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/time_exact_boundary/gate-receipt.json"
+    },
+    {
+      "name": "time_overrun",
+      "expected_decision": "TIME_LIMIT",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "TIME_LIMIT",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [
+          "Recorded elapsed time exceeds time_limit_minutes"
+        ],
+        "snapshot_id": "793c2c7e27b72e2a3f70bdae4bd40287a948c0f44e7eda4b3ef631272c16c0d7",
+        "contract_hash": "f80757bde3776dd77e074c00d1bc4fd757a9208e58b63896ddce28c1697514e7",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/time_overrun/gate-receipt.json"
+    },
+    {
+      "name": "cost_unknown",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [
+          "Metered cost is unverified under the requested cost limit"
+        ],
+        "snapshot_id": "b11b6ef9790fa88a417595329c6fde68f625d716c89a2cd29ca8ef96ad21f075",
+        "contract_hash": "87c33937d80d7ea6420f8cbcd5e8dd21cbb941f6138bba51abb563c7f2ff50ef",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/cost_unknown/gate-receipt.json"
+    },
+    {
+      "name": "cost_estimated",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [
+          "Metered cost is unverified under the requested cost limit"
+        ],
+        "snapshot_id": "fb74aa7074c58446944aaa5eec86d734fa454382ff144cbfdbc70e01289d4b55",
+        "contract_hash": "a3127df54bb5e50e5f1972c2ab4763665f06c697ea3fcde6ba595069a6cb3775",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/cost_estimated/gate-receipt.json"
+    },
+    {
+      "name": "cost_wrong_currency",
+      "expected_decision": "BLOCKED",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "BLOCKED",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [
+          "Measured cost currency differs from the requested cost limit"
+        ],
+        "snapshot_id": "a680d424c88d49ffb29ae90ff20209f8f3d8d257f7c70511a8448a1f81242d4d",
+        "contract_hash": "625320e5e0fd7fa231e7f39fbebed36cffe1ac182410a6efb2cdc052d23adb4c",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/cost_wrong_currency/gate-receipt.json"
+    },
+    {
+      "name": "cost_exact_boundary",
+      "expected_decision": "PASS",
+      "expected_exit_code": 0,
+      "observed_exit_code": 0,
+      "observed": {
+        "decision": "PASS",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [],
+        "snapshot_id": "0983824b7ac0a4b117b543daf0b123f9584f0e05c05f83b52283b14a505cc590",
+        "contract_hash": "7fcbfb64a396fe41811cbd7ab34f60f2c8e188de5d01d77a5caf5a04691dd18a",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/cost_exact_boundary/gate-receipt.json"
+    },
+    {
+      "name": "cost_overrun",
+      "expected_decision": "COST_LIMIT",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "COST_LIMIT",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [
+          "Recorded metered cost exceeds cost_limit; this is not pre-call spend enforcement"
+        ],
+        "snapshot_id": "2a31ff53cd9f0d4ad5cd5b2f15b515e0a8ec5b923ab2ebaaa4ee4d6c099f42d1",
+        "contract_hash": "e6bfe1e3d63ae760d3f01076cba2b36529e7943dd62f31bedcd1c8c95e77f510",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/cost_overrun/gate-receipt.json"
+    },
+    {
+      "name": "both_overruns",
+      "expected_decision": "TIME_LIMIT",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "TIME_LIMIT",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [
+          "Recorded metered cost exceeds cost_limit; this is not pre-call spend enforcement",
+          "Recorded elapsed time exceeds time_limit_minutes"
+        ],
+        "snapshot_id": "7fd4db36e902ad00cd866fb72cefdf233b31d7952110d40f3253b89cdb76734e",
+        "contract_hash": "b5d9c88da6c653c626b4584d113e24ec527683b46ec24920215c306b44ff8cd3",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/both_overruns/gate-receipt.json"
+    },
+    {
+      "name": "major_full_score_contradiction",
+      "expected_decision": "INVALID",
+      "expected_exit_code": 2,
+      "observed_exit_code": 2,
+      "observed": {
+        "decision": "INVALID",
+        "errors": [
+          "design serious finding contradicts full affected criterion scores"
+        ]
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/major_full_score_contradiction/gate-receipt.json"
+    },
+    {
+      "name": "major_still_above_threshold",
+      "expected_decision": "REVISE",
+      "expected_exit_code": 1,
+      "observed_exit_code": 1,
+      "observed": {
+        "decision": "REVISE",
+        "round": 1,
+        "scores": {
+          "design": 9.5,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "REVISE",
+        "can_build_next": true,
+        "threshold": 9,
+        "reasons": [
+          "design: major: Synthetic declared defect."
+        ],
+        "snapshot_id": "ea5079432b539be1bd91af946dc951a4b6db1392e644bc274356b3a45b895e95",
+        "contract_hash": "46290b2e0f1f250dc2cb8889e1e60fe200cf40560e64bc10544a12ea60042766",
+        "warnings": []
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/major_still_above_threshold/gate-receipt.json"
+    },
+    {
+      "name": "execution_receipt_in_snapshot",
+      "expected_decision": "INVALID",
+      "expected_exit_code": 2,
+      "observed_exit_code": 2,
+      "observed": {
+        "decision": "INVALID",
+        "errors": [
+          "Execution receipt must be excluded from the candidate snapshot"
+        ]
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/execution_receipt_in_snapshot/gate-receipt.json"
+    },
+    {
+      "name": "schema1_known_limitations",
+      "expected_decision": "PASS",
+      "expected_exit_code": 0,
+      "observed_exit_code": 0,
+      "observed": {
+        "decision": "PASS",
+        "round": 1,
+        "scores": {
+          "design": 10,
+          "content": 10,
+          "language": 10,
+          "visual_qa": 10
+        },
+        "underlying_decision": "PASS",
+        "can_build_next": false,
+        "threshold": 9,
+        "reasons": [],
+        "snapshot_id": "9cf1bce3e2d1f297b8fa03b34dbee34efc0feb88cb90ee029062d859a58c1cac",
+        "contract_hash": "a30c50d16ff5dab0f57370ae5494a884430e0aee060b63a09ed6df62b9b4b062",
+        "warnings": [
+          "Schema 1 compatibility: primary deliverables, declared coverage, typed check evidence, and recorded time/cost limits are not enforced."
+        ]
+      },
+      "matched": true,
+      "receipt": "/workspace/scratch/34def33d8d50/proofcraft-self-review-20261206/gate-audit/fixtures/schema1_known_limitations/gate-receipt.json"
+    }
+  ]
+}

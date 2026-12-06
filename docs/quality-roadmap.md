@@ -1,6 +1,20 @@
 # Quality roadmap
 
-This is planned evaluation work. The [validation record](validation.md) describes what has actually been checked. Passing verifier tests and reviewing the instructions establish useful foundations; they do not establish superior results across projects, models, or hosts.
+This roadmap separates implemented controls from planned evaluation work. The [validation record](validation.md) and [current self-review campaign](../examples/self-review-2026-12-06/README.md) describe what has actually been checked. Passing verifier tests and reviewing the instructions establish useful foundations; they do not establish superior results across projects, models, or hosts.
+
+## Current groundwork: 2.1.0
+
+Version 2.1.0 implements structured criterion meanings, frozen executable-check specifications, captured command receipts and validation against declared inputs and logs. It also adds a plausible-wrong-result challenge before building, early timing-scope discipline and a frozen evaluator during self-maintenance. These are implemented controls, not evidence that generated work is faster or better. Regression and backend trial outcomes belong to the current campaign.
+
+The [primary-source comparison](comparison.md) establishes no exclusive mechanism. Prioritize evidence that the existing policy earns its overhead rather than adding features to support a novelty claim. The next focused experiments should measure:
+
+- **Check sensitivity:** seed a plausible incorrect result in code, a calculation and factual writing; verify that the acceptance observations detect it, and preserve false passes as failures. Use isolated known-bad fixtures when executable checks are meaningful. Do not replace semantic review with tests that only repeat preferred wording.
+- **Stable completion and resume:** interrupt a run, resume the same candidate and contract, and confirm that valid completed work is not rebuilt. During self-maintenance, hold the old controller fixed while testing the proposed replacement; a changed judge must not silently approve itself.
+- **Startup and record overhead:** compare a small task with ordinary agent work under the same budget. Measure from the earliest operation through delivery, count duplicate reads and records, and report partial timing windows and unknown costs honestly. Retain necessary evidence while removing demonstrated duplication.
+
+These experiments extend the campaign; they are not claimed completed results. A captured receipt cannot by itself prove that a check detects the wrong answer or that its declared dependencies are complete.
+
+## Earlier evidence and broader milestones
 
 Version 2 adds seven task profiles, typed per-deliverable coverage, and explicit visual direction. The [December 5 campaign](../examples/validation-2026-12-05/README.md) executed all eight catalog scenarios, passed 73 verifier tests, and included three blind comparisons in writing, backend repair, and research. All three comparisons tied; no speed advantage was demonstrated. Actual browser inspections also compared distinct visual directions.
 
