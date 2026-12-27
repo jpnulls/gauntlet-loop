@@ -1,5 +1,9 @@
 # Validation record
 
+## JP Proofcraft 2.2.0 · 2026-12-27 (America/Sao_Paulo)
+
+The [paired comparison and reproduction steps](../examples/review-integrity-2.2/README.md) cover eight synthetic verifier cases and two assignment layouts. Both versions accepted the complete control. With bound reviews enabled, 2.2.0 caught seven of seven deliberately flawed records, up from three. Sending role-specific descriptions removed 4,979 bytes from the four assignments in this fixture. The measurements cover review integrity and dispatch size. Earlier evaluations below address other questions.
+
 ## JP Proofcraft 2.1.0 · 2026-12-05 (America/Sao_Paulo)
 
 The [self-review campaign](../examples/self-review-2026-12-06/README.md) records the frozen 2.0.1 baseline, implemented 2.1.0 changes, candidate trials, regression results and current review status. The directory uses December 6 in UTC; the review began on December 5 in São Paulo. This section separates baseline observations and implementation from the campaign's eventual acceptance decision.

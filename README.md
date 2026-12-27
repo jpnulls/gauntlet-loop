@@ -152,13 +152,21 @@ python3 -m unittest discover -s skills/jp-proofcraft/scripts -p 'test_*.py' -v
 
 Python 3.10+ enables the verifier and command capture. Without it, the coordinator applies the acceptance conditions explicitly and discloses the unavailable deterministic check; it must not claim that the schema-3 executable gate passed. Schema-1 and schema-2 records remain readable with explicit warnings about controls they do not enforce. See the [execution protocol](skills/jp-proofcraft/references/protocol.md) for commands, receipt inclusion and compatibility behavior.
 
-The [2.1.0 self-review campaign](examples/self-review-2026-12-06/README.md) records the 2.0.1 baseline, the 2.1.0 changes, executable checks and candidate review status. The [earlier eight-scenario campaign](examples/validation-2026-12-05/README.md) includes three blind comparison ties and disclosed evidence gaps. The [validation record](docs/validation.md) separates these exercises and their limits. No exclusive mechanism, general quality advantage or speedup has been demonstrated; see the [five-project comparison](docs/comparison.md). Historical records remain available for traceability.
+## What improved in 2.2.0
+
+**Four review errors that passed in 2.1.0 were caught in 2.2.0.** In a [reproducible comparison](examples/review-integrity-2.2/README.md), both versions accepted the complete control. With bound reviews enabled, 2.2.0 prevented all seven deliberately flawed records from passing. The earlier verifier caught three.
+
+The difference matters when the files stay the same but the task changes. A reviewer can approve a translation into Spanish, for example. If the brief changes to Portuguese, that review no longer applies. The new verifier also detects a reused round, reassigned evidence IDs and a score paired with the default “Not reviewed yet.” message.
+
+**Four reviewer assignments used 39.9% fewer bytes** when each critic received only its own rubric. The [measurement](examples/review-integrity-2.2/README.md#how-much-context-goes-to-reviewers) compares two ways of sending the same task, from 12,465 to 7,486 bytes of compact JSON. It measures the messages themselves. Whole-task time, cost and output quality require separate measurements.
+
+[Run the comparison](examples/review-integrity-2.2/compare.py) · [113 passing tests](https://github.com/jpnulls/gauntlet-loop/actions/runs/52174980264) · [Earlier evaluations and limits](docs/validation.md) · [Related approaches](docs/comparison.md)
 
 ## Keep the loop efficient
 
 Share one evidence bundle across critics, combine repairs by root cause, and recheck affected dependencies. Load only the applicable task profile and references. Reuse valid evidence on intermediate rounds, then complete the required full review on the final frozen candidate. Stop after a valid pass.
 
-Use concise records for small tasks. Do not manufacture visual work, extra frameworks, repeated interviews, or new speculative features to make a simple task look substantial. Report measured elapsed time and available cost data; no general speedup is claimed.
+Use concise records for small tasks. Do not manufacture visual work, extra frameworks, repeated interviews, or new speculative features to make a simple task look substantial. For a speed comparison, keep the task and acceptance checks fixed. Include setup, waiting, repairs and final review in elapsed time, and record the cost when available.
 
 Record the earliest observable start before optional reading or research. If timing began late, label that measured window and leave unknown whole-run time unknown. A captured command's duration is not the complete workflow duration. For self-maintenance, freeze the active controller, rubric and verifier before editing them, judge the update under those rules, and separately exercise its new behavior.
 
