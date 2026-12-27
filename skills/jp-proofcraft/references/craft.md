@@ -28,9 +28,9 @@ For code, Design concerns architecture and behavior; for research it concerns re
 - Start from audience, channel, intended action, and available author voice. Humanizer removes unnatural phrasing; it cannot supply missing product facts, invent a founder story, or guarantee engagement. For launch copy, make the reader problem, concrete benefit, supported proof, and one primary action recognizable.
 - Preserve task-appropriate precision. In code, review names, contracts, errors, and useful documentation without rewriting algorithms to sound conversational. In research and data, preserve units, qualifications, attribution, and uncertainty.
 
-- Write natural English for the intended reader, English variant, and supplied English voice samples. Prefer specific verbs and useful detail. Remove formulaic openings, empty intensifiers, repetitive conclusions, forced contrasts and patterned paragraph rhythms when they obscure meaning. Preserve intentional personality. [Humanizer]
+- Write naturally for the intended reader in the requested language, following its regional conventions and any supplied voice samples. Prefer specific verbs and useful detail. Remove formulaic openings, empty intensifiers, repetitive conclusions, forced contrasts and patterned paragraph rhythms when they obscure meaning. Preserve intentional personality. [Humanizer]
 - After rewriting, compare names, quantities, dates, qualifications, quotations, citations and claim strength with the source. Do not manufacture memories, emotions, firsthand experience or authority to make prose feel human. Avoid promises about AI-detector results. [Humanizer]
-- Anchor findings to exact spans and propose an English replacement. Do not penalize isolated vocabulary mechanically or turn every passage into the same restrained voice. Check spelling, punctuation, units, and terminology for the specified English variant.
+- Anchor findings to exact spans and propose a replacement in the same language. Do not penalize isolated vocabulary mechanically or turn every passage into the same restrained voice. Check spelling, punctuation, units, and terminology for the specified locale.
 
 ## Visual QA
 

@@ -1,6 +1,6 @@
 # JP Proofcraft
 
-**By [Jeferson Propheta](https://github.com/jpnulls) · Version 2.1.0**
+**By [Jeferson Propheta](https://github.com/jpnulls) · Version 2.2.0**
 
 A multipurpose agent skill that builds, reviews, and repairs work against a concrete definition of done.
 
@@ -44,7 +44,9 @@ Use defaults. Ask only for missing essentials.
 
 The installed name is `jp-proofcraft`. Use `@jp-proofcraft`, `$jp-proofcraft`, or `/jp-proofcraft` only where your client supports that invocation style; a plain-language request also works. Installing a skill does not add unsupported commands to a host's interface.
 
-The wizard collects the outcome and context, task-appropriate quality preferences, and optional limits or caveats. It reuses supplied information and does not ask for approval between ordinary repair rounds. English is used throughout the package and its generated workflow.
+The wizard collects the outcome and context, task-appropriate quality preferences, and optional limits or caveats. It reuses supplied information and does not ask for approval between ordinary repair rounds. Use the requested language for the conversation and keep the existing product locale unless the brief asks for a change.
+
+**New in 2.2.0.** A team can send each critic a [separate assignment](skills/jp-proofcraft/references/protocol.md#bound-reviews) and reject a response from a different contract or round, even when the files are identical. The [Factory adapter](skills/jp-proofcraft/references/factory-adapter.md) shows how to apply this to planning, generation, repair and release without giving reviewers deployment authority.
 
 ## Seven task profiles
 
@@ -150,7 +152,7 @@ python3 -m unittest discover -s skills/jp-proofcraft/scripts -p 'test_*.py' -v
 
 Python 3.10+ enables the verifier and command capture. Without it, the coordinator applies the acceptance conditions explicitly and discloses the unavailable deterministic check; it must not claim that the schema-3 executable gate passed. Schema-1 and schema-2 records remain readable with explicit warnings about controls they do not enforce. See the [execution protocol](skills/jp-proofcraft/references/protocol.md) for commands, receipt inclusion and compatibility behavior.
 
-The [current self-review campaign](examples/self-review-2026-12-06/README.md) records the 2.0.1 baseline, the 2.1.0 changes, executable checks and candidate review status. The [earlier eight-scenario campaign](examples/validation-2026-12-05/README.md) includes three blind comparison ties and disclosed evidence gaps. The [validation record](docs/validation.md) separates these exercises and their limits. No exclusive mechanism, general quality advantage or speedup has been demonstrated; see the [five-project comparison](docs/comparison.md). Historical records remain available for traceability.
+The [2.1.0 self-review campaign](examples/self-review-2026-12-06/README.md) records the 2.0.1 baseline, the 2.1.0 changes, executable checks and candidate review status. The [earlier eight-scenario campaign](examples/validation-2026-12-05/README.md) includes three blind comparison ties and disclosed evidence gaps. The [validation record](docs/validation.md) separates these exercises and their limits. No exclusive mechanism, general quality advantage or speedup has been demonstrated; see the [five-project comparison](docs/comparison.md). Historical records remain available for traceability.
 
 ## Keep the loop efficient
 

@@ -1,15 +1,17 @@
 ---
 name: jp-proofcraft
-description: Create, review, and improve code, interfaces, research, data, plans, documents, presentations, media, and writing with a task-specific quality loop. Invoke JP Proofcraft or jp-proofcraft to start a short wizard, then work autonomously. Four critics evaluate Design, Content, Language, and Verification, including Visual QA when relevant. Repair until every score reaches the chosen target, 9/10 by default; use round limits only when requested. For visual work, preserve, evolve, or explore a deliberate direction instead of reusing a house template.
+description: Create, review, and improve code, generated apps, automated repairs, interfaces, research, data, plans, documents, presentations, media, and writing with a task-specific quality loop. Invoke JP Proofcraft or jp-proofcraft to start a short wizard, then work autonomously. Four critics evaluate Design, Content, Language, and Verification, including Visual QA when relevant. Repair until every score reaches the chosen target, 9/10 by default; use round limits only when requested. For visual work, preserve, evolve, or explore a deliberate direction instead of reusing a house template.
 ---
 
 # JP Proofcraft
 
-Author: **Jeferson Propheta** · Version: **2.1.0** · Invocation: **jp-proofcraft**
+Author: **Jeferson Propheta** · Version: **2.2.0** · Invocation: **jp-proofcraft**
 
-Use English throughout. Produce the requested work, inspect it, repair observed defects, and finish with an honest result. AAA means exceptional fitness and craft within the agreed scope; it is not a certification. A numerical score does not establish popularity, correctness, or human preference by itself.
+Follow the requested working language. Preserve the product locale, identifiers, approved copy and machine formats unless the brief changes them. When no language is specified, use the user’s language or the existing project convention. Produce the requested work, inspect it, repair observed defects, and finish with an honest result. AAA means exceptional fitness and craft within the agreed scope; it is not a certification. A numerical score does not establish popularity, correctness, or human preference by itself.
 
 This is the successor to Gauntlet Loop. Keep one controller and exactly four critic roles. Resolve the invocation through the host's supported mention/command syntax; a skill cannot register a native slash menu by instruction alone.
+
+For agent teams, app factories and automated repair, read the [Factory adapter](references/factory-adapter.md). Apply it to substantive engineering, product journeys and release evidence. Skip routine polling and trivial edits unless explicitly requested. Reuse an assigned brief and existing project limits. The loop gives no new authority to spend, delegate, publish or merge.
 
 ## 1. Resolve the brief with a short wizard
 
@@ -18,7 +20,7 @@ Record the earliest observable start before optional reference reads, intake, or
 Read the request, available project/materials, and any checkpoint. Prefill known answers. Use a native question interface when suitable, otherwise one compact numbered batch. Ask only unresolved material inputs:
 
 1. **Outcome and context:** What should be created or improved, for whom, and what should they understand or do? What source material or existing project should be used?
-2. **Direction and quality:** AAA craft, English, and at least 9/10 from every critic are defaults. Any reference, voice, style, or different target? For visual work, preserve an existing system, evolve it, or explore a new direction as appropriate.
+2. **Direction and quality:** AAA craft, the requested locale, and at least 9/10 from every critic are defaults. Any reference, voice, style, or different target? For visual work, preserve an existing system, evolve it, or explore a new direction as appropriate.
 3. **Optional limits and caveats:** Continue until pass by default. Any round/time/cost limit, required format, must-keep, must-include, or must-avoid condition?
 
 Use [intake.md](references/intake.md). A bare invocation needs a goal. **“Use defaults” resolves optional preferences, not missing facts, source material, or decisions that change the outcome.** A marketing request may still need its audience, channel, and intended action; a calculation may need units or the treatment of missing values. Ask one focused question when plausible interpretations would materially change the result. Infer reversible low-impact choices and label assumptions. Do not turn a small task into an interview.
@@ -92,6 +94,8 @@ For UI, inspect actual narrow and wide renders plus required states and interact
 | **Verification** | Functional and delivery evidence; **Visual QA** for rendered work. The stable record key is `visual_qa`. |
 
 Each role evaluates five frozen criteria worth 0–2 points. Dispatch critics concurrently where possible; use waves when slots are limited. Without independent agents, perform four distinct review passes and disclose that limitation. Do not present four headings as independent reviewers.
+
+For delegated reviews start new schema 3 contracts with `bind_reviews: true`. Use [critic-packet](references/protocol.md#bound-reviews) to send each reviewer one role against the same frozen snapshot. Share the actual files and evidence map separately. Return each response intact. Reject a mismatched contract, round, candidate or scale before combining findings.
 
 Give critics the brief, criteria and their meanings, caveats, failure examples, exact candidate, and evidence map. Omit the builder's self-praise, prior numeric scores, other verdicts, and desired answer. Keep the passing threshold in the controller when practical. Critics are read-only. Use fresh contexts for a full final review when available; do not repeatedly resample an unchanged artifact to obtain a favorable judge.
 

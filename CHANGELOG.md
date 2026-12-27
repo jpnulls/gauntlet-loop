@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0 · 2026-12-27 (America/Sao_Paulo)
+
+- A team could reuse the same artifact under a changed brief and carry over the wrong review. New schema 3 contracts can set `bind_reviews` to true. Each response must then match the contract, snapshot and round. The example enables it. Existing contracts keep their behavior.
+- Added `critic-packet` to prepare one role at a time without distributing the other verdicts. The command runs locally and requires no model. Reviewer identity and production quality still need independent evidence.
+- Removed the English-only instruction that could overwrite a product's language during repairs. The wizard and guide now distinguish the working language from the product locale.
+- Added a portable Factory adapter. It explains when to apply specialist guidance, how to batch corrections and how to test for data loss that leaves counts unchanged.
+- Fixed a false rejection when the Python API received a project root through a directory alias, including temporary folders on macOS. Files outside the resolved root remain rejected.
+
+
 ## 2.1.0 · 2026-12-05 (America/Sao_Paulo)
 
 - Added schema 3 with required observable criterion meanings and an explicit `command_checks` map. Tasks without executable checks use an empty map; schema-1 and schema-2 records retain compatibility with limitations warnings.

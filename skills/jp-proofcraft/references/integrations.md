@@ -51,11 +51,11 @@ Source: [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman), speci
 
 ### Default dispatch adapter
 
-Remove repeated background, filler, and explanations that the assigned role does not need. Keep one canonical brief and send each critic its relevant scope with a source pointer. Use compact English; retain complete sentences where shorthand could change meaning.
+Remove repeated background, filler, and explanations that the assigned role does not need. Keep one canonical brief and send each critic its relevant scope with a source pointer. Use the working language concisely. Retain complete sentences where shorthand could change meaning.
 
 Preserve negations, obligations, exceptions, caveats, uncertainty, names, dates, numbers, units, budgets, severity, identifiers, evidence links, and the exact rubric. Keep code, hashes, receipts, criterion points, report schemas, and the canonical contract untouched. Shortening a message never permits omitting a material finding. If meaning is uncertain, expand the original before acting.
 
-Do this within normal dispatch. Do not spend a separate model call compressing a short packet. Keep final prose natural English and let the Language critic review the actual deliverable. Report token savings only from comparable measured telemetry.
+Do this within normal dispatch. Do not spend a separate model call compressing a short packet. Keep final prose natural in the requested language and let the Language critic review the actual deliverable. Report token savings only from comparable measured telemetry.
 
 ### Optional file compressor
 

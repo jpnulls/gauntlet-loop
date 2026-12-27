@@ -1,8 +1,12 @@
 # Quality roadmap
 
-This roadmap separates implemented controls from planned evaluation work. The [validation record](validation.md) and [current self-review campaign](../examples/self-review-2026-12-06/README.md) describe what has actually been checked. Passing verifier tests and reviewing the instructions establish useful foundations; they do not establish superior results across projects, models, or hosts.
+This roadmap separates implemented controls from planned evaluation work. The [validation record](validation.md) and [2.1.0 self-review campaign](../examples/self-review-2026-12-06/README.md) describe what has actually been checked. Passing verifier tests and reviewing the instructions establish useful foundations; they do not establish superior results across projects, models, or hosts.
 
-## Current groundwork: 2.1.0
+## Current groundwork in 2.2.0
+
+Schema 3 teams can bind each critic to the contract, candidate and round. The [Factory adapter](../skills/jp-proofcraft/references/factory-adapter.md) describes how to check effects on a user journey. The benefit across models, providers and production workloads still needs paired measurements.
+
+## Previous groundwork in 2.1.0
 
 Version 2.1.0 implements structured criterion meanings, frozen executable-check specifications, captured command receipts and validation against declared inputs and logs. It also adds a plausible-wrong-result challenge before building, early timing-scope discipline and a frozen evaluator during self-maintenance. These are implemented controls, not evidence that generated work is faster or better. Regression and backend trial outcomes belong to the current campaign.
 

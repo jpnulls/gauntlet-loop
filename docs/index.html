@@ -217,7 +217,7 @@
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="title">
       <div>
-        <p class="eyebrow">A practical guide to version 2.1.0</p>
+        <p class="eyebrow">A practical guide to version 2.2.0</p>
         <h1 id="title">How to use<br>JP Proofcraft.</h1>
         <p class="intro">Start with a goal. Four critics adapt to your task and guide each repair. Continue until pass, or choose a limit.</p>
         <a class="button" href="#start">Build your prompt <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -312,7 +312,7 @@
           </div>
           <div class="defaults" aria-label="Default settings">
             <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>AAA craft</span>
-            <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>English throughout</span>
+            <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Requested language</span>
             <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Every critic ≥ 9/10</span>
           </div>
         </form>
@@ -326,7 +326,7 @@ Quality: AAA craft appropriate to this task. Define concrete acceptance conditio
 Budget: Continue until all four critics pass.
 Quality bar: At least 9/10 from every critic, with all required checks passed.
 
-Use English throughout. Ask only for missing essentials.</pre>
+Use the requested language and preserve the product locale. Ask only for missing essentials.</pre>
         </div>
         <p class="small prompt-help">Attach your project, content, or references in the same conversation. Your agent resolves essential gaps, selects task-specific checks, and starts working. <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/references/task-profiles.md">See the seven task profiles</a>.</p>
         <noscript><p>The example prompt works without JavaScript. To customize it, copy the text and edit the goal, budget, and requirements in your agent.</p></noscript>
@@ -436,7 +436,7 @@ Use English throughout. Ask only for missing essentials.</pre>
         lines.push(`Budget: ${budget}.`);
         lines.push('Quality bar: At least 9/10 from every critic, with all required checks passed.');
         if (requirements.value.trim()) lines.push(`Requirements: ${requirements.value.trim()}`);
-        lines.push('', 'Use English throughout. Ask only for missing essentials.');
+        lines.push('', 'Use the requested language and preserve the product locale. Ask only for missing essentials.');
         prompt.textContent = lines.join('\n');
         return validTime && validGoal;
       }

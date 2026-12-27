@@ -1,5 +1,6 @@
 {
   "schema_version": 3,
+  "bind_reviews": true,
   "run_id": "replace-with-this-run-id",
   "template_note": "Illustrative rendered-UI contract. Replace its brief, paths, obligations, and rubric before use. These are requirements, not evidence or passing results. Declare each required executable command in command_checks before use; this template invents no project command.",
   "working_language": "en",

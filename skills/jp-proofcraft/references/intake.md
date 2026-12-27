@@ -1,12 +1,12 @@
 # Setup wizard and defaults
 
-Use one short question batch, with supplied answers already filled in. Native questions are optional; plain chat must work. A bare JP Proofcraft invocation starts the wizard, not an invented task. Start timing before reading/setup. Keep English throughout.
+Use one short question batch, with supplied answers already filled in. Native questions are optional; plain chat must work. A bare JP Proofcraft invocation starts the wizard, not an invented task. Start timing before reading/setup. Use the requested language for the discussion. Record the product locale separately and preserve it unless a change is requested.
 
 ## Three groups
 
 > **1. Goal and context:** What should we create or improve, for whom, and what should they understand or do? Share the project or source material.
 >
-> **2. Direction and quality:** Defaults are AAA craft, English, and at least 9/10 from each critic. Any style, voice, reference, or different target? For visual work, should the existing direction be preserved, evolved, or replaced with a new exploration?
+> **2. Direction and quality:** Defaults are AAA craft, the requested locale, and at least 9/10 from each critic. Any style, voice, reference, or different target? For visual work, should the existing direction be preserved, evolved, or replaced with a new exploration?
 >
 > **3. Optional limits and caveats:** Continue until all four critics pass by default. For a shorter run, choose 1, 2, or another number of rounds, or add a time/cost limit. What must be preserved, included, or avoided?
 
@@ -35,7 +35,7 @@ Select a relevant [task profile](task-profiles.md), then ask: would two plausibl
 | Audience/channel | Use supplied context; resolve material ambiguity before persuasive or instructional work. |
 | Sources and facts | Identify available inputs, claim boundaries, and uncertainty. |
 | Direction | Preserve, evolve, or explore where visual; architecture/information design otherwise. |
-| Voice | Natural English, task-appropriate precision, supplied author/brand samples when available. |
+| Voice | Natural wording in the requested language, task-appropriate precision, supplied author/brand samples when available. |
 | Criteria | Five concrete criteria for each of four critics; freeze their meanings before building. |
 | Threshold | 9 per critic by default; explicit user targets from 0 to 10 are accepted. |
 | Rounds | `max_rounds: null` by default; positive cap only when the user chooses one. |

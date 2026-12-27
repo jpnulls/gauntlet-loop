@@ -1,6 +1,6 @@
 # JP Proofcraft and adjacent workflows
 
-Research date: **2026-12-05 (America/Sao_Paulo; December 6 UTC)**. Proofcraft baseline: **2.0.1**; current implementation: **2.1.0**.
+Research date: **2026-12-05 (America/Sao_Paulo; December 6 UTC)**. Proofcraft baseline: **2.0.1**; implementation at the time: **2.1.0**.
 
 ## Conclusion
 

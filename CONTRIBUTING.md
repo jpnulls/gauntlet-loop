@@ -10,7 +10,7 @@ Remove credentials, private customer material, and sensitive production data. Sh
 
 ## Propose a change
 
-Keep the change focused and explain the problem it solves. Preserve the four critics, evidence requirements, English-only workflow, and honest budget outcomes. New capabilities should have a clear trigger and fit the existing controller. Avoid adding a mandatory installation, interview, or review loop when an adapter will suffice.
+Keep the change focused and explain the problem it solves. Preserve the four critics, evidence requirements, requested language and product locale, and honest budget outcomes. New capabilities should have a clear trigger and fit the existing controller. Avoid adding a mandatory installation, interview, or review loop when an adapter will suffice.
 
 For instructions and documentation, check that examples match the current behavior and links resolve. For the visual guide, check a narrow and wide viewport, keyboard access, and every changed control. For changes to the verifier or report format, run:
 
@@ -29,4 +29,4 @@ Include the starting artifact, brief, budget, actual scores and status, and the 
 
 Keep attribution for upstream work and describe adaptations accurately. The [license](LICENSE) assigns CC BY 4.0 to documentation and skill instructions, and MIT to the original implementation files it names. Contributions use the corresponding existing license. Added dependencies and copied material must retain their own applicable notices.
 
-Use English throughout and write for the person trying to complete a task.
+Write repository documentation in English. In generated work, follow the brief and the product locale.
