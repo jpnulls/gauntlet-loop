@@ -44,7 +44,9 @@ class PacketTests(unittest.TestCase):
     def packet(self, role):
         snap = self.root / "snapshot.json"
         snap.write_text(json.dumps(self.report["snapshot"]))
-        return self.run_cli(["critic-packet", "--contract", str(self.root / "contract.json"),
+        evidence = self.root / "evidence.json"
+        evidence.write_text(json.dumps(self.report["evidence"]))
+        return self.run_cli(["critic-packet", "--evidence", str(evidence), "--contract", str(self.root / "contract.json"),
                              "--snapshot", str(snap), "--round", "1", "--role", role])
 
     def test_scope_and_language_one_role_only(self):
@@ -62,6 +64,7 @@ class PacketTests(unittest.TestCase):
         self.assertEqual(form["contract_hash"], gate.digest(self.contract))
         self.assertEqual(form["snapshot_id"], self.report["snapshot"]["id"])
         self.assertEqual(form["round"], 1)
+        self.assertEqual(form["evidence_hash"], gate.digest(self.report["evidence"]))
         self.assertTrue(all(item["points"] is None for item in form["criteria"]))
 
     def bind(self):
@@ -91,7 +94,9 @@ class PacketTests(unittest.TestCase):
             self.assertEqual(self.packet("content")[0], 2)
         self.contract["bind_reviews"] = True
         self.report["snapshot"] = gate.snapshot(self.root, ["test.log"])
-        self.assertEqual(self.packet("content")[0], 2)
+        code, result = self.packet("content")
+        self.assertEqual(code, 2)
+        self.assertIn("artifact.txt", result["errors"][0])
 
     def test_binding_does_not_override_existing_checks(self):
         self.bind()
@@ -106,3 +111,30 @@ class PacketTests(unittest.TestCase):
         self.contract["schema_version"] = 2
         with self.assertRaisesRegex(gate.Invalid, "bind_reviews"):
             gate.validate_contract(self.contract)
+
+    def test_scored_placeholder_is_not_a_review(self):
+        self.bind()
+        criterion = self.report["critics"][0]["criteria"][0]
+        criterion["reason"] = "Not reviewed yet."
+        self.assert_decision("INVALID", 2)
+        criterion["points"] = None
+        self.assert_decision("BLOCKED")
+        criterion.update(points=2, reason="The button opens the expected project.")
+        self.assert_decision("PASS", 0)
+
+    def test_evidence_ids_cannot_be_reassigned_between_files(self):
+        entries = self.report["evidence"]
+        entries["first"] = {"kind": "source", "path": "artifact.txt"}
+        entries["second"] = {"kind": "source", "path": "verify_artifact.py"}
+        self.bind()
+        self.report["critics"][1]["criteria"][0]["evidence"] = ["first"]
+        self.assert_decision("PASS", 0)
+        entries["first"], entries["second"] = entries["second"], entries["first"]
+        self.assert_decision("INVALID", 2)
+
+    def test_missing_evidence_binding_and_untracked_source(self):
+        self.bind()
+        del self.report["critics"][0]["evidence_hash"]
+        self.assert_decision("INVALID", 2)
+        self.report["evidence"]["extra"] = {"kind": "source", "path": "untracked.txt"}
+        self.assertEqual(self.packet("design")[0], 2)

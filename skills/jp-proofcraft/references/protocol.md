@@ -59,7 +59,7 @@ Hash relevant artifact inputs and evidence; exclude mutable reports and state. F
 
 For a new delegated review, use the example contract with `"bind_reviews": true` and JP Proofcraft 2.2.0 or newer on the controller. Older verifiers do not enforce this field. Leaving it out preserves the existing report format. Do not add bindings to an old verdict after the fact.
 
-After freezing the snapshot and creating the report, prepare one assignment per role. The paths below refer to the same files as the preceding example.
+After freezing the snapshot and creating the report, prepare one assignment per role. Save a JSON object mapping evidence IDs to their records in `evidence-1.json` and use the identical object for the report’s `evidence`. For example, `{"mobile":{"path":".proofcraft/run/evidence/mobile.png","kind":"screenshot"}}` describes a single entry. Include every other source, check receipt and evidence record you intend to cite. Freeze this map before dispatch. The paths below refer to the same files as the preceding example.
 
 ```bash
 for role in design content language visual_qa
@@ -67,6 +67,7 @@ do
   python3 "$SKILL_DIR/scripts/gate.py" critic-packet \
     --contract "$PROJECT_DIR/.proofcraft/run/contract.json" \
     --snapshot "$PROJECT_DIR/.proofcraft/run/snapshot-1.json" \
+    --evidence "$PROJECT_DIR/.proofcraft/run/evidence-1.json" \
     --round 1 --role "$role" \
     --out "$PROJECT_DIR/.proofcraft/run/$role-1.json" || exit 1
 done
@@ -74,7 +75,7 @@ done
 
 The command prepares JSON locally. It neither calls a model nor reads the underlying artifact. Share one verified snapshot, its files and an evidence ID map alongside the assignment. Include project limits, relevant dependencies and applicable check receipts. Keep previous verdicts and expected scores out of shared material. The packet selects one rubric, leaves scores empty and omits the controller’s threshold and command definitions. Inspect the brief before sharing it.
 
-Each critic returns the complete `response` object. Replace the matching entry in `critics` with that object verbatim. Never copy points into a fresh template or reconstruct missing identifiers. For a bound contract, `check` requires each response to carry its original `contract_hash`, integer `round` and `snapshot_id`. Run the normal full check with current files, evidence, coverage and receipts. A change to the brief invalidates all bound responses even when the artifact is unchanged. A delta or cached review still cannot establish final acceptance.
+Each critic returns the complete `response` object. Replace the matching entry in `critics` with that object verbatim. Never copy points into a fresh template or reconstruct missing identifiers. For a bound contract, `check` requires each response to carry its original `contract_hash`, integer `round`, `snapshot_id` and, for scored reviews, `evidence_hash`. Changing which file a citation names invalidates the response. Replace the default reason with an actual observation for every scored criterion. Run the normal full check with current files, evidence, coverage and receipts. A change to the brief invalidates all bound responses even when the artifact is unchanged. A delta or cached review still cannot establish final acceptance.
 
 These fields catch accidental mix-ups. They cannot authenticate a reviewer, prevent deliberate relabeling, or demonstrate that a reviewer ran a tool.
 

@@ -6,7 +6,7 @@ Use this profile for substantive work by agents building a factory and by the fa
 
 1. Freeze the consumer, an observable success, a plausible near miss, the behavior to preserve and the applicable limits. Reuse existing tests where they really cover the outcome. Never change a locked test to accommodate the candidate.
 2. Run cheap deterministic checks first. Keep one candidate and evidence bundle. Include the revision or digest, original inputs, command receipts, expected and observed behavior, and relevant source locations. Keep private evidence outside shipped apps.
-3. Use [bound reviews](protocol.md#bound-reviews) for new delegated assignments. Give a small model one role, five concrete observations, the shared evidence map and only the context needed to inspect them. Require five judgments worth 0–2 each in half-point steps, or null for missing proof. Reject the wrong candidate, brief, round or scale. Reproduce contested failures against the base.
+3. Use [bound reviews](protocol.md#bound-reviews) for new delegated assignments. Give a small model one role, five concrete observations, the shared evidence map and only the context needed to inspect them. Require five judgments worth 0–2 each in half-point steps, or null for missing proof. Reject the wrong candidate, brief, round, evidence map or scale. Reproduce contested failures against the base.
 4. Batch confirmed fixes by cause. Repeat the affected checks and review the exact new candidate. Reuse unchanged evidence only when its inputs and dependencies still match. One complete current four-role review suffices. If the host allows only a single turn, keep four short internal passes and disclose that they are advisory. Never start nested workers from a critic.
 
 ## Where to apply the loop

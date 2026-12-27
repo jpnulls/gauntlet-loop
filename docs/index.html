@@ -326,7 +326,7 @@ Quality: AAA craft appropriate to this task. Define concrete acceptance conditio
 Budget: Continue until all four critics pass.
 Quality bar: At least 9/10 from every critic, with all required checks passed.
 
-Use the requested language and preserve the product locale. Ask only for missing essentials.</pre>
+Use the requested language and preserve the product locale unless the brief requests a change. Ask only for missing essentials.</pre>
         </div>
         <p class="small prompt-help">Attach your project, content, or references in the same conversation. Your agent resolves essential gaps, selects task-specific checks, and starts working. <a href="https://github.com/jpnulls/gauntlet-loop/blob/main/skills/jp-proofcraft/references/task-profiles.md">See the seven task profiles</a>.</p>
         <noscript><p>The example prompt works without JavaScript. To customize it, copy the text and edit the goal, budget, and requirements in your agent.</p></noscript>
@@ -436,7 +436,7 @@ Use the requested language and preserve the product locale. Ask only for missing
         lines.push(`Budget: ${budget}.`);
         lines.push('Quality bar: At least 9/10 from every critic, with all required checks passed.');
         if (requirements.value.trim()) lines.push(`Requirements: ${requirements.value.trim()}`);
-        lines.push('', 'Use the requested language and preserve the product locale. Ask only for missing essentials.');
+        lines.push('', 'Use the requested language and preserve the product locale unless the brief requests a change. Ask only for missing essentials.');
         prompt.textContent = lines.join('\n');
         return validTime && validGoal;
       }

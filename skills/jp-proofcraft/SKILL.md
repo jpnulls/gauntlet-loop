@@ -95,7 +95,7 @@ For UI, inspect actual narrow and wide renders plus required states and interact
 
 Each role evaluates five frozen criteria worth 0–2 points. Dispatch critics concurrently where possible; use waves when slots are limited. Without independent agents, perform four distinct review passes and disclose that limitation. Do not present four headings as independent reviewers.
 
-For delegated reviews start new schema 3 contracts with `bind_reviews: true`. Use [critic-packet](references/protocol.md#bound-reviews) to send each reviewer one role against the same frozen snapshot. Share the actual files and evidence map separately. Return each response intact. Reject a mismatched contract, round, candidate or scale before combining findings.
+For delegated reviews start new schema 3 contracts with `bind_reviews: true`. Use [critic-packet](references/protocol.md#bound-reviews) to send each reviewer one role against the same frozen snapshot. Share the actual files and evidence map separately. Return each response intact. Reject a mismatched contract, round, candidate, evidence map or scale before combining findings.
 
 Give critics the brief, criteria and their meanings, caveats, failure examples, exact candidate, and evidence map. Omit the builder's self-praise, prior numeric scores, other verdicts, and desired answer. Keep the passing threshold in the controller when practical. Critics are read-only. Use fresh contexts for a full final review when available; do not repeatedly resample an unchanged artifact to obtain a favorable judge.
 

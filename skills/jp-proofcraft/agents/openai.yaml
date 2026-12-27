@@ -1,6 +1,6 @@
 interface:
   display_name: "JP Proofcraft"
   short_description: "Build, review, and refine work until the evidence passes"
-  default_prompt: "Use $jp-proofcraft to create or improve this work in the requested language. Keep the product locale. Reuse the brief, resolve essential gaps and respect project limits."
+  default_prompt: "Use $jp-proofcraft to create or improve this work in the requested language. Keep the product locale unless the brief requests a change. Reuse the brief, resolve essential gaps and respect project limits."
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"

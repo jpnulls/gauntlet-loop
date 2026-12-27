@@ -46,7 +46,7 @@ The installed name is `jp-proofcraft`. Use `@jp-proofcraft`, `$jp-proofcraft`, o
 
 The wizard collects the outcome and context, task-appropriate quality preferences, and optional limits or caveats. It reuses supplied information and does not ask for approval between ordinary repair rounds. Use the requested language for the conversation and keep the existing product locale unless the brief asks for a change.
 
-**New in 2.2.0.** A team can send each critic a [separate assignment](skills/jp-proofcraft/references/protocol.md#bound-reviews) and reject a response from a different contract or round, even when the files are identical. The [Factory adapter](skills/jp-proofcraft/references/factory-adapter.md) shows how to apply this to planning, generation, repair and release without giving reviewers deployment authority.
+**New in 2.2.0.** A team can send each critic a [separate assignment](skills/jp-proofcraft/references/protocol.md#bound-reviews) and reject a response from a different contract, evidence map or round, even when the files are identical. The [Factory adapter](skills/jp-proofcraft/references/factory-adapter.md) shows how to apply this to planning, generation, repair and release without giving reviewers deployment authority.
 
 ## Seven task profiles
 
